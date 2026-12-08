@@ -7,7 +7,7 @@
 <style>
   @font-face { font-family: 'Nunito'; src: url('assets/fonts/Nunito.woff2') format('woff2'); font-weight: 200 1000; }
   :root { --bg: #f4f2ee; --card: #fff; --ink: #20263a; --soft: #6b7186; --line: #e4e1da; --chip: #f0eee9;
-    --a: #14a39a; --b: #e0952f; --c: #8c7bff; --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07); }
+    --a: #14a39a; --b: #e0952f; --c: #8c7bff; --d: #1c2032; --e: #b14bff; --f: #138577; --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Apple SD Gothic Neo', 'Pretendard', system-ui, sans-serif; }
   .wrap { max-width: 1680px; margin: 0 auto; padding: 40px 24px 64px; }
@@ -21,6 +21,7 @@
   .who { display: flex; flex-direction: column; gap: 8px; }
   .tag { align-self: flex-start; font-weight: 900; font-size: 13px; letter-spacing: .08em; color: #fff; border-radius: 999px; padding: 3px 11px; }
   .row.a .tag, .row.a .open { background: var(--a); } .row.b .tag, .row.b .open { background: var(--b); } .row.c .tag, .row.c .open { background: var(--c); }
+  .row.d .tag, .row.d .open { background: var(--d); } .row.e .tag, .row.e .open { background: linear-gradient(90deg, #7b3cff, #ff4fa3); } .row.f .tag, .row.f .open { background: var(--f); }
   .who b { font-size: 19px; line-height: 1.3; }
   .who small { color: var(--soft); font-size: 13px; line-height: 1.55; }
   .who .refs { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -59,14 +60,14 @@
 <div class="wrap">
   <header>
     <h1>With Family · 시안별 흐름</h1>
-    <p>세 시안을 로그인부터 완료·프로필·학부모 화면까지 같은 순서로 놓았습니다. 아래에는 폰 세로·가로 화면이 있습니다. 학부모용 시작 가이드와 사용 가이드도 들어 있습니다. 그림을 누르면 크게 보이고, “이 화면 열기”로 그 화면이 바로 열립니다.
-      학습 엔진과 레슨 3(Ss) 내용은 같고, 화면 구성과 스타일만 각 레퍼런스를 따릅니다. 학습 화면은 세 시안 모두 흰 바탕입니다.</p>
+    <p>여섯 시안을 로그인부터 완료·프로필·학부모 화면까지 같은 순서로 놓았습니다. 아래에는 폰 세로·가로 화면이 있습니다. 학부모용 시작 가이드와 사용 가이드도 들어 있습니다. 그림을 누르면 크게 보이고, “이 화면 열기”로 그 화면이 바로 열립니다.
+      학습 엔진과 레슨 3(Ss) 내용은 같고, 화면 구성과 스타일만 각 레퍼런스를 따릅니다. 학습 화면은 모든 시안이 흰 바탕입니다. D · E · F는 Phonics Friends A · B · D 디자인을 입힌 시안입니다.</p>
   </header>
   <div class="legend"><span></span><div class="steps" id="legend"></div></div>
   <div id="rows"></div>
   <h2 class="ph-h">폰에서 <small>세로(로그인 · 학부모 · 홈 · 학습 · 시작 가이드)와 가로(홈 · 학습) 모두 맞춤 배치</small></h2>
   <div id="phones"></div>
-  <p class="note">레퍼런스 ① Hello Arjun 앱 · ② Hi Emma 앱 · ③ Kidzoo 애니메이션 · ④ Trace / Word Builder / Match / My Streak · ⑤ 가로형 What's the word?
+  <p class="note">레퍼런스 ① Hello Arjun 앱 · ② Hi Emma 앱 · ③ Kidzoo 애니메이션 · ④ Trace / Word Builder / Match / My Streak · ⑤ 가로형 What's the word? · D · E · F = Phonics Friends A · B · D 디자인
     — 3D 정원 길은 시안에서 뺐습니다(<code>garden.html</code>에 이전 안으로만 남김). 콘텐츠 주소는 Constella <b>개발 서버</b>입니다.
     캡처 다시 하기: <code>uv run --with playwright --with pillow python tools/flows.py</code></p>
 </div>
@@ -76,6 +77,9 @@ const C = {
   a: { name: 'Today · 오늘의 학습', refs: ['① Hello Arjun', '② Hi Emma'], desc: '앱형: 하단 탭(홈·레슨·리워드·프로필·학부모), 추천 레슨 배너 홈, Letter of the Day + 칸 목록(칸마다 목표 한 줄). 학습 화면은 칸 나뉜 진행 바 + 화면 폭 아래 버튼 바, 완료는 아래에서 올라오는 시트. 학부모 탭에 목표·흐름·도와주는 법·대시보드.' },
   b: { name: 'Kidzoo · 키즈주', refs: ['③ Kidzoo'], desc: '그림책형: 크림 + 주황 GO, 타일 홈 허브, 글자 기둥, 카드 넘기기 + 번호 점, 전환 모션. 학습 화면은 테두리 없는 책 페이지(번호 점 · 둥근 화살표 · 정답 스티커), 완료는 화면 가득 축하. 학부모 페이지는 메뉴에서.' },
   c: { name: 'Studio · 스튜디오', refs: ['④ Trace·Builder·Match·Streak', '⑤ 가로형 What’s the word?'], desc: '지도형: 첫 화면이 평면 2D 길 지도, 진한 보라 밤하늘 + 노랑, 왼쪽 레일(지도·연속 학습·노래·게임·학부모·나). 학습 화면은 보라 캐릭터 블록 + 활동, 칸 시작은 작은 길, 완료는 지도 위에 겹쳐 뜨는 카드.' },
+  d: { name: 'Cards · 캐릭터 카드', refs: ['Phonics Friends A'], desc: '카드형: 흰 캔버스 위 키 큰 그라데이션 카드에서 캐릭터가 튀어나옴. 홈은 칸 카드 넘기기(전체·학습·찬트·확인·게임 칩, 이전·다음), 카드를 누르면 상세로 바뀜. 학습 화면은 왼쪽 캐릭터 카드 + 진한 남색 버튼, 학부모는 가운데 창 + 위 탭.' },
+  e: { name: 'Arcade · 네온 아케이드', refs: ['Phonics Friends B'], desc: '아케이드형: 어두운 네온 바닥 + 보라·분홍 그라데이션. 홈은 3단(내 레슨 목록 · TODAY’S STOP + PLAY · 노래와 찬트), 아래 전체 칸 줄. 학습 화면은 흰 바탕에 네온 버튼·진행 바, 완료는 STAGE CLEAR. 학부모는 왼쪽 메뉴 창.' },
+  f: { name: 'Room · 캐릭터 룸', refs: ['Phonics Friends D'], desc: '룸형: 밝은 노랑 바닥 + 민트 버튼 + 남색 글자. 홈은 큰 내 캐릭터 카드(레벨·가방) + 오늘의 칸 1·2·3 번호 카드 + 노래·전체 칸 카드. 학습 화면은 캐릭터 색 카드 + 번호 동그라미, 완료는 노랑 방에서 축하. 학부모는 민트 머리띠 창.' },
 };
 const OPEN = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>';
 fetch('assets/flows/flows.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(data => {
@@ -90,7 +94,7 @@ fetch('assets/flows/flows.json', { cache: 'no-store' }).then(r => r.ok ? r.json(
   }).join('');
   document.getElementById('phones').innerHTML = Object.entries(C).map(([k, c]) => {
     const ph = data[k + '_phone'] || [];
-    return `<section class="prow2 ${k}"><div class="who"><span class="tag" style="background:var(--${k})">${k.toUpperCase()}</span><b>${c.name}</b></div>
+    return `<section class="prow2 ${k}"><div class="who"><span class="tag" style="background:${k === 'e' ? 'linear-gradient(90deg,#7b3cff,#ff4fa3)' : `var(--${k})`}">${k.toUpperCase()}</span><b>${c.name}</b></div>
       <div class="pshots">${ph.length ? ph.map(s => `<a class="pshot step ${s.portrait ? 'p' : 'l'}" href="${s.link}" data-img="${s.img}" data-cap="${k.toUpperCase()} · ${s.title}"><img src="${s.img}?v=${Date.now() % 1e6}" alt=""><b>${s.title}</b></a>`).join('') : '<p class="empty">캡처 준비 중</p>'}</div></section>`;
   }).join('');
   const lb = document.getElementById('lb');

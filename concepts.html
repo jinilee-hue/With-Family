@@ -7,7 +7,7 @@
 <style>
   @font-face { font-family: 'Nunito'; src: url('assets/fonts/Nunito.woff2') format('woff2'); font-weight: 200 1000; }
   :root { --bg: #f4f2ee; --card: #fff; --ink: #20263a; --soft: #6b7186; --line: #e4e1da; --chip: #f0eee9;
-    --a: #14a39a; --b: #e0952f; --c: #8c7bff; --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07); }
+    --a: #14a39a; --b: #e0952f; --c: #8c7bff; --d: #1c2032; --e: #b14bff; --f: #138577; --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Apple SD Gothic Neo', 'Pretendard', system-ui, sans-serif; }
   a { color: inherit; }
@@ -29,6 +29,7 @@
   .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .tag { align-self: flex-start; font-weight: 900; font-size: 12.5px; letter-spacing: .08em; color: #fff; border-radius: 999px; padding: 3px 11px; }
   .card.a .tag, .card.a .btn.main { background: var(--a); color: #fff; } .card.b .tag, .card.b .btn.main { background: var(--b); color: #fff; } .card.c .tag, .card.c .btn.main { background: var(--c); color: #fff; }
+  .card.d .tag, .card.d .btn.main { background: var(--d); color: #fff; } .card.e .tag, .card.e .btn.main { background: linear-gradient(90deg, #7b3cff, #ff4fa3); color: #fff; } .card.f .tag, .card.f .btn.main { background: var(--f); color: #fff; }
   h3 { margin: 0; font-size: 22px; line-height: 1.25; }
   .refs { display: flex; flex-wrap: wrap; gap: 5px; }
   .refs em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--soft); }
@@ -55,7 +56,7 @@
   <header>
     <div>
       <h1>With Family · 시안</h1>
-      <p class="sub">가정학습 앱 — Constella Lesson Plan(레슨 3 · Ss) 본학습 + 찬트·노래 + 파닉스 게임. 세 시안은 학습 엔진과 내용이 같고,
+      <p class="sub">가정학습 앱 — Constella Lesson Plan(레슨 3 · Ss) 본학습 + 찬트·노래 + 파닉스 게임. 여섯 시안은 학습 엔진과 내용이 같고,
         화면 구성과 스타일이 각자 레퍼런스를 따릅니다. 학습 화면은 모두 흰 바탕입니다.</p>
     </div>
     <a class="btn dark" href="flows.html"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/></svg>시안별 흐름 보기</a>
@@ -63,6 +64,9 @@
 
   <h2>현재 시안 <small>2026-12-08 · 레퍼런스 ①–⑤ 반영</small></h2>
   <div class="grid" id="grid"></div>
+
+  <h2>Phonics Friends 디자인 적용 <small>2026-12-08 · 파닉스 프렌즈 A · B · D 안을 With Family 학습 흐름에 입힘</small></h2>
+  <div class="grid" id="grid2"></div>
 
   <p class="note">“처음부터”는 로그인부터, “홈”은 레슨 3의 앞 4칸을 끝낸 상태로 엽니다. 콘텐츠 주소는 Constella <b>개발 서버</b>입니다.
     흐름 캡처 다시 하기: <code>uv run --with playwright --with pillow python tools/flows.py</code></p>
@@ -73,13 +77,20 @@ const C = [
   ['b', 'Kidzoo · 키즈주', ['③ Kidzoo'], '그림책형: 크림 + 주황 GO, 타일 홈 허브, 글자 기둥, 카드 넘기기 + 번호 점, 전환 모션. 학습 화면은 테두리 없는 책 페이지(번호 점 · 둥근 화살표 · 정답 스티커), 완료는 화면 가득 축하. 학부모 페이지는 메뉴에서.'],
   ['c', 'Studio · 스튜디오', ['④ Trace · Builder · Match · Streak', '⑤ 가로형 What’s the word?'], '지도형: 첫 화면이 평면 2D 길 지도, 진한 보라 밤하늘 + 노랑, 왼쪽 레일(지도·연속 학습·노래·게임·학부모·나). 학습 화면은 보라 캐릭터 블록 + 활동, 칸 시작은 작은 길, 완료는 지도 위에 겹쳐 뜨는 카드.'],
 ];
+const C2 = [
+  ['d', 'Cards · 캐릭터 카드', ['Phonics Friends A'], '카드형: 흰 캔버스 위 키 큰 그라데이션 카드에서 캐릭터가 튀어나옴. 홈은 칸 카드 넘기기(전체·학습·찬트·확인·게임 칩, 04 / 18, 이전·다음), 카드를 누르면 상세로 바뀜. 학습 화면은 왼쪽 캐릭터 카드 + 진한 남색 버튼, 학부모는 가운데 창 + 위 탭.'],
+  ['e', 'Arcade · 네온 아케이드', ['Phonics Friends B'], '아케이드형: 어두운 네온 바닥 + 보라·분홍 그라데이션. 홈은 3단(내 레슨 목록 · TODAY’S STOP 큰 카드 + PLAY · 노래와 찬트), 아래 전체 칸 줄. 학습 화면은 흰 바탕에 네온 버튼·진행 바, 완료는 STAGE CLEAR. 학부모는 왼쪽 메뉴 창.'],
+  ['f', 'Room · 캐릭터 룸', ['Phonics Friends D'], '룸형: 밝은 노랑 한 색 바닥 + 민트 버튼 + 남색 글자. 홈은 왼쪽 큰 내 캐릭터 카드(레벨·가방), 오른쪽 오늘의 칸 1·2·3 번호 카드, 아래 노래·전체 칸 카드. 학습 화면은 캐릭터 색 카드 + 번호 동그라미, 완료는 노랑 방에서 축하. 학부모는 민트 머리띠 창.'],
+];
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 const v = Date.now() % 1e6;
-document.getElementById('grid').innerHTML = C.map(([k, name, refs, lead]) => `<article class="card ${k}">
+const card = ([k, name, refs, lead]) => `<article class="card ${k}">
   <div class="shots"><img src="assets/flows/${k}-04.webp?v=${v}" alt="${k.toUpperCase()} 홈"><img src="assets/flows/${k}-05.webp?v=${v}" alt="레슨 길"><img src="assets/flows/${k}-07.webp?v=${v}" alt="활동"><img src="assets/flows/${k}-08.webp?v=${v}" alt="정답"></div>
   <div class="body"><span class="tag">${k.toUpperCase()}</span><h3>${name}</h3>
     <div class="refs">${refs.map(r => `<em>${r}</em>`).join('')}</div><p class="lead">${lead}</p>
-    <div class="acts"><a class="btn main" href="${k}.html?login">${PLAY}처음부터</a><a class="btn" href="${k}.html?at=home&demo=4&lesson=3">홈</a><a class="btn" href="flows.html#${k}">흐름</a></div></div></article>`).join('');
+    <div class="acts"><a class="btn main" href="${k}.html?login">${PLAY}처음부터</a><a class="btn" href="${k}.html?at=home&demo=4&lesson=3">홈</a><a class="btn" href="flows.html#${k}">흐름</a></div></div></article>`;
+document.getElementById('grid').innerHTML = C.map(card).join('');
+document.getElementById('grid2').innerHTML = C2.map(card).join('');
 </script>
 </body>
 </html>

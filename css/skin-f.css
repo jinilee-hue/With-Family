@@ -1,0 +1,408 @@
+/* With Family concept F — Room (Phonics Friends D "Character Room" design) — learning screens + the way in, on top of css/learn.css.
+   Learning stays on WHITE: the guide = Tata on an orange colour card in the left column (like home's big buddy card, Tata popping out
+   of its top), the header = round back chip · stop name · NUMBERED circles 1 2 3 … (#ldots) · For parents · stars, chunky mint
+   primary with a solid edge, white "slot" answer cards with a solid bottom edge. Plan = numbered colour cards; result = the yellow room
+   (white card + Tata celebrating + rounded stars + the next numbered card). Way in = tilted wall of stop cards on yellow (FLOW_SKIN). */
+body.skin-f .lesson, body.skin-f .result, body.skin-f .flow {
+  --ink: #1a2b48; --soft: #56657e; --line: #e3e9f1; --line-2: #cfd8e4;
+  --go: #1fae8f; --go-d: #0d7a63; --go-l: #e2f7f0; --sel: #3b7cf0; --sel-d: #2856b8; --sel-l: #e6efff; --s: #ff6f3d;
+  --bad: #ff8a3d; --bad-d: #d9621c; --bad-l: #fff1e6;
+  --gcol: var(--c-tata); --gdeep: color-mix(in srgb, var(--gcol) 72%, var(--black));
+  font-family: var(--fd);
+}
+body.skin-f .area, body.skin-f .plan .pt small { font-family: 'Nunito', 'Baloo 2', system-ui, sans-serif; }
+
+/* chunky buttons (PF D .gbtn / .round) */
+.skin-f .primary { height: 66px; border-radius: 20px; font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: .04em;
+  background: linear-gradient(180deg, var(--b1), var(--b2)); box-shadow: inset 0 3px 0 var(--w35), 0 6px 0 var(--b-edge); text-shadow: 0 2px 0 var(--b-edge); }
+.skin-f .primary:active { box-shadow: inset 0 3px 0 var(--w35), 0 2px 0 var(--b-edge); }
+.skin-f .primary.off { background: var(--paper2); color: #a9b4c4; box-shadow: inset 0 -5px 0 var(--fline); text-shadow: none; }
+.skin-f .primary svg { stroke-width: 3; }
+.skin-f .rb { width: 58px; height: 58px; border: 0; background: var(--white); color: var(--band1); box-shadow: inset 0 0 0 2px var(--line), inset 0 -5px 0 var(--line); }
+.skin-f .rb svg { stroke-width: 2.8; }
+.skin-f .rb.hint { color: var(--a-ink); background: linear-gradient(180deg, var(--a1), var(--a2)); box-shadow: inset 0 3px 0 var(--w60), 0 4px 0 var(--a-edge); }
+.skin-f .ghostbtn { height: 62px; border: 0; border-radius: 20px; font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .03em; color: var(--navy);
+  background: linear-gradient(180deg, var(--white), var(--paper2)); box-shadow: inset 0 0 0 2px var(--line), 0 5px 0 var(--line-2); }
+.skin-f .ghostbtn svg { color: var(--band1); stroke-width: 2.6; }
+
+/* ---------------------------------------------------------------- lesson stage */
+.skin-f .lstage { grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: 86px minmax(0, 1fr); column-gap: 34px; padding: 0 36px 26px; }
+/* ONE header row: back chip · stop name + count · numbered circles · For parents · stars (left edge = Tata card, right edge = activity) */
+.skin-f .ltop { gap: 16px; }
+.skin-f .ltop #btnExit { width: 54px; height: 54px; border-radius: 16px; color: var(--navy); }
+.skin-f .prog { flex: 0 1 auto; flex-direction: row; align-items: center; gap: 14px; max-width: 340px; min-width: 0; }
+.skin-f .pl { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.1; min-width: 0; }
+.skin-f #lname { font-family: var(--display); font-weight: 400; font-size: 25px; letter-spacing: .02em; color: var(--navy); max-width: 300px; }
+.skin-f #lcount { font-weight: 600; font-size: 15px; color: var(--soft); }
+.skin-f .pbar { display: none; width: 150px; height: 14px; background: var(--paper3); }
+.skin-f .pbar i { background: linear-gradient(90deg, var(--b1), var(--band1)); }
+.skin-f .ltop:has(.ldots:empty) .pbar { display: block; }
+.skin-f .ldots { display: flex; align-items: center; gap: 10px; position: relative; padding: 0 4px; }
+.skin-f .ldots:empty { display: none; }
+.skin-f .ldots::before { content: ''; position: absolute; left: 20px; right: 20px; top: 50%; height: 5px; translate: 0 -50%; border-radius: 99px; background: var(--paper3); }
+.skin-f .ldots i { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-style: normal; font-size: 19px;
+  color: var(--soft); background: var(--paper2); box-shadow: inset 0 0 0 2px var(--line), inset 0 -4px 0 var(--line); transition: transform .3s, background .3s; }
+.skin-f .ldots i.done { color: var(--white); background: linear-gradient(180deg, var(--b1), var(--b2)); box-shadow: inset 0 -4px 0 var(--b-edge); }
+.skin-f .ldots i.now { width: 46px; height: 46px; font-size: 23px; color: var(--band-deep); background: var(--white); box-shadow: inset 0 0 0 4px var(--band2), 0 4px 0 var(--line-2); }
+.skin-f .pbtn { margin-left: auto; height: 54px; padding: 0 18px 0 14px; border: 0; border-radius: 99px; font-family: var(--fd); font-weight: 600; font-size: 17px;
+  background: var(--white); box-shadow: inset 0 0 0 2px var(--line), inset 0 -5px 0 var(--line); }
+.skin-f .pbtn svg { stroke: var(--band1); width: 26px; height: 26px; }
+.skin-f .lives { margin-left: 0; height: 54px; padding: 0 16px; gap: 2px; background: var(--white); box-shadow: inset 0 0 0 2px var(--line), inset 0 -5px 0 var(--line); }
+.skin-f .lives i { width: 30px; height: 30px; }
+.skin-f #lesson.free .ldots, .skin-f #lesson.free .lives, .skin-f #lesson.no-lives .lives { display: none; }
+.skin-f .psheet:not(.on) { box-shadow: none; }
+
+/* the guide: Tata pops out of an orange colour card (PF D "me" card) */
+.skin-f .guide { padding-top: 108px; gap: 16px; }
+.skin-f .gcard { overflow: visible; border: 0; border-radius: 28px; background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol));
+  box-shadow: inset 0 -8px 0 var(--gdeep); }
+.skin-f .gcard::before { width: 100%; height: auto; aspect-ratio: 1; top: 46%; translate: -50% -50%; background: radial-gradient(closest-side, var(--w75), var(--w35) 58%, var(--w0)); }
+.skin-f .gcard::after { top: auto; bottom: 46px; width: 64%; height: 40px; translate: -50% 50%; background: radial-gradient(closest-side, var(--k15), transparent); filter: none; }
+.skin-f .gcard .tata { position: absolute; left: 50%; bottom: 50px; translate: -50% 0; height: min(calc(100% + 34px), 500px); margin: 0; }
+.skin-f .gtag { left: 14px; top: auto; bottom: 16px; padding: 7px 14px; font-family: var(--display); font-weight: 400; font-size: 17px; letter-spacing: .04em; color: var(--gdeep); box-shadow: 0 3px 0 var(--k15); }
+.skin-f .listen { height: 64px; border: 0; border-radius: 20px; font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .03em; color: var(--navy);
+  background: linear-gradient(180deg, var(--white), var(--paper2)); box-shadow: inset 0 0 0 2px var(--line), 0 5px 0 var(--line-2); }
+.skin-f .listen svg { stroke: var(--band1); width: 26px; height: 26px; }
+
+/* the activity column: title + sub centred over the activity, white answer "slots" with a solid edge */
+.skin-f .act { padding-top: 4px; }
+.skin-f .lesson .ltitle { font-family: var(--fd); font-weight: 700; font-size: 38px; letter-spacing: 0; color: var(--navy); }
+.skin-f .lesson .lsub { font-family: var(--fd); font-weight: 500; font-size: 18px; color: var(--soft); }
+.skin-f .card, .skin-f .pc, .skin-f .ltile, .skin-f .oxb, .skin-f .wcard, .skin-f .btile, .skin-f .chip, .skin-f .scard, .skin-f .wc, .skin-f .mpic, .skin-f .mword, .skin-f .lrow, .skin-f .bask, .skin-f .tile {
+  border: 0; box-shadow: inset 0 0 0 2px var(--line), inset 0 -7px 0 var(--line); }
+.skin-f .page, .skin-f .tpad, .skin-f .lcard, .skin-f .forcard, .skin-f .sortpic, .skin-f .bpic { box-shadow: inset 0 0 0 2px var(--line), inset 0 -7px 0 var(--line); }
+.skin-f .opt.sel { box-shadow: inset 0 0 0 4px var(--sel), inset 0 -7px 0 color-mix(in srgb, var(--sel) 45%, var(--white)); background: var(--sel-l); }
+.skin-f .opt.right { box-shadow: inset 0 0 0 4px var(--go), inset 0 -7px 0 color-mix(in srgb, var(--go) 55%, var(--white)); background: var(--go-l); }
+.skin-f .opt.wrong { box-shadow: inset 0 0 0 4px var(--bad), inset 0 -7px 0 color-mix(in srgb, var(--bad) 45%, var(--white)); }
+.skin-f .opt.wrong:not(.shake) { box-shadow: inset 0 0 0 2px var(--line), inset 0 -7px 0 var(--line); }
+.skin-f .opt.hint { box-shadow: inset 0 0 0 4px var(--a2), 0 0 0 5px #fff3c4; }
+.skin-f .ltile.right, .skin-f .wcard.right { color: var(--go-d); }
+.skin-f .slot { border-color: var(--line-2); }
+.skin-f .say { background: var(--go-l); color: var(--band1); }
+
+/* bottom row: round retry · chunky mint main · round warm hint */
+.skin-f .bot { gap: 22px; }
+.skin-f .bot .primary { min-width: 380px; }
+.skin-f .help { font-family: var(--fd); font-weight: 500; font-size: 16px; }
+
+/* feedback banner: mint band with Tata jumping out, Lilita title */
+.skin-f .fbar { width: min(100%, 820px); height: 92px; border-radius: 26px; background: linear-gradient(90deg, var(--band1), var(--band2) 75%); box-shadow: inset 0 -6px 0 var(--band-deep); }
+.skin-f .fbar b { font-family: var(--display); font-weight: 400; font-size: 32px; letter-spacing: .03em; text-shadow: 0 3px 0 var(--band-deep); }
+.skin-f .fbar span { font-family: var(--fd); font-weight: 500; font-size: 17px; }
+.skin-f .fbar .bi { background: var(--white); } .skin-f .fbar .bi svg { stroke: var(--band1); }
+.skin-f .fbar .fb-char { height: 136px; right: 22px; }
+.skin-f .fbar.bad { background: linear-gradient(90deg, var(--a2), var(--a1) 80%); color: var(--a-ink); box-shadow: inset 0 -6px 0 var(--a-edge); }
+.skin-f .fbar.bad b { text-shadow: 0 2px 0 var(--w60); } .skin-f .fbar.bad .bi svg { stroke: var(--a-edge); }
+.skin-f .lesson.fb .area { padding-bottom: 110px; }
+
+/* frame (songs / chants) + game shelf */
+.skin-f .fz-in { border: 0; border-radius: 26px; box-shadow: inset 0 0 0 2px var(--line), 0 7px 0 var(--line-2); background: var(--paper2); }
+.skin-f .ver { border: 0; font-family: var(--fd); font-weight: 600; box-shadow: inset 0 0 0 2px var(--line), inset 0 -4px 0 var(--line); }
+.skin-f .ver.on { background: linear-gradient(180deg, var(--b1), var(--b2)); color: var(--white); box-shadow: inset 0 -4px 0 var(--b-edge); }
+.skin-f .gcard2 { border: 0; box-shadow: inset 0 0 0 2px var(--line), inset 0 -7px 0 var(--line); }
+.skin-f .gcard2 b { font-family: var(--fd); font-weight: 600; }
+.skin-f .gcard2.played { box-shadow: inset 0 0 0 4px var(--go), inset 0 -7px 0 color-mix(in srgb, var(--go) 55%, var(--white)); }
+
+/* plan: the parts as NUMBERED colour cards (like home's 1 · 2 · 3), icon in a white circle, the current one with the halo */
+.skin-f .plan, .skin-f .plan.card { width: auto; max-width: 100%; flex-direction: row; justify-content: center; gap: 26px; padding: 26px 10px 14px; background: none; border: 0; box-shadow: none; }
+.skin-f .prow { --gdeep: color-mix(in srgb, var(--gcol) 72%, var(--black)); position: relative; width: 230px; height: 250px; padding: 18px 18px 22px; border-radius: 26px;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px; color: var(--white);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol)); box-shadow: inset 0 -8px 0 var(--gdeep); }
+.skin-f .prow.t-mint { --gcol: var(--c-story); } .skin-f .prow.t-pink { --gcol: var(--c-song); } .skin-f .prow.t-blue { --gcol: var(--c-learn); }
+.skin-f .prow.t-yel { --gcol: var(--c-review); } .skin-f .prow.t-lav { --gcol: var(--c-chant); }
+.skin-f .prow .pi, .skin-f .prow.now .pi { position: absolute; left: 50%; top: 40px; translate: -50% 0; width: 104px; height: 104px; border-radius: 50%; background: var(--w92); color: var(--gdeep);
+  box-shadow: 0 5px 0 var(--k15); }
+.skin-f .prow .pi svg { width: 54px; height: 54px; stroke-width: 2.2; }
+.skin-f .prow .pt b { font-family: var(--display); font-weight: 400; font-size: 27px; letter-spacing: .02em; line-height: 1.05; color: var(--white); text-shadow: 0 3px 0 var(--gdeep); }
+.skin-f .prow .pt small { display: block; margin-top: 4px; font-weight: 700; font-size: 15px; color: var(--white); opacity: .95; }
+.skin-f .prow .ps { position: absolute; left: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: var(--gdeep); font-family: var(--display); font-weight: 400; font-size: 24px;
+  box-shadow: 0 3px 0 var(--k15); }
+.skin-f .prow.done .ps { background: var(--gdeep); color: var(--white); }
+.skin-f .prow.done .pt b { color: var(--white); }
+.skin-f .prow.done { filter: saturate(.7); }
+.skin-f .prow.now { background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol)); box-shadow: inset 0 -8px 0 var(--gdeep); transform: translateY(-8px); }
+.skin-f .prow.now::after { content: ''; position: absolute; inset: -12px; border-radius: 36px; border: 4px solid var(--band1); opacity: 0; animation: f-halo 1.8s ease-out infinite; pointer-events: none; }
+.skin-f .prow.now .ps { background: var(--white); color: var(--band1); }
+.skin-f .prow.later { opacity: 1; filter: saturate(.8); }
+.skin-f .plan-goal { margin-top: 10px; max-width: 760px; padding: 12px 18px; border-radius: 18px; background: var(--go-l); color: var(--ink); font-family: var(--kr); font-size: 16px; }
+.skin-f .plan-goal span { color: var(--band-deep); font-family: var(--fd); font-weight: 600; font-size: 15px; }
+.skin-f .plan-goal svg { stroke: var(--band1); }
+@keyframes f-halo { 0% { opacity: .9; transform: scale(.97); } 100% { opacity: 0; transform: scale(1.06); } }
+
+/* the in-lesson parent panel: PF D sheet — mint band header, white sections */
+.skin-f .psheet { border-radius: 28px 0 0 28px; background: var(--paper2); font-family: var(--kr); }
+.skin-f .ps-head { padding: 0 16px 0 20px; height: 76px; border: 0; border-radius: 28px 0 0 0; background: linear-gradient(90deg, var(--band1), var(--band2) 70%); color: var(--white); }
+.skin-f .ps-head b { font-family: var(--display); font-weight: 400; font-style: italic; font-size: 26px; letter-spacing: .05em; text-shadow: 0 2px 0 var(--band-deep); }
+.skin-f .ps-ic { background: var(--w20); color: var(--white); }
+.skin-f .ps-head .rb { width: 50px; height: 50px; background: var(--w20); color: var(--white); box-shadow: inset 0 0 0 3px var(--w60); }
+.skin-f .ps-body { padding: 18px 18px 24px; gap: 12px; }
+.skin-f .ps-body section { padding: 14px 16px; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 3px 0 var(--line); }
+.skin-f .ps-body h4 { color: var(--band-deep); font-size: 14px; }
+.skin-f .ps-help { box-shadow: 0 0 0 2px var(--a1), 0 3px 0 var(--a2) !important; }
+.skin-f .ps-help h4 { color: var(--a-edge); }
+.skin-f .ps-words button, .skin-f .rp-miss button { background: var(--go-l); color: var(--band-deep); font-family: var(--fd); font-weight: 600; box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--go) 30%, var(--white)); }
+.skin-f .ps-parts li.done { color: var(--band1); }
+
+/* ---------------------------------------------------------------- result: the yellow room */
+body.skin-f .result { background: var(--ground); }
+.skin-f .rstage { gap: 30px; }
+.skin-f .res-card { width: 620px; border: 0; border-radius: 32px; background: var(--white); box-shadow: inset 0 -8px 0 var(--fline), 0 10px 0 var(--ground-edge); padding: 0 34px 28px; margin-top: 108px; gap: 10px; }
+.skin-f .res-char { width: 210px; height: 210px; margin-top: -118px; border: 0; border-radius: 50%; background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol));
+  box-shadow: inset 0 -8px 0 var(--gdeep), 0 0 0 8px var(--white); overflow: visible; }
+.skin-f .res-char .tata { height: 250px; margin: 0 0 12px; }
+.skin-f .res-title { font-family: var(--display); font-weight: 400; font-style: italic; font-size: 46px; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
+.skin-f .res-sub { font-family: var(--fd); font-weight: 500; color: var(--soft); }
+.skin-f .res-week { border-radius: 20px; background: var(--paper2); }
+.skin-f .res-week small { font-family: var(--fd); font-weight: 600; }
+.skin-f .res-next { --gcol: var(--c-learn); --gdeep: color-mix(in srgb, var(--gcol) 72%, var(--black)); position: relative; grid-template-columns: 62px 1fr 50px; border: 0; border-radius: 22px; padding: 14px 14px 18px 16px;
+  background: var(--paper2); box-shadow: inset 0 -6px 0 var(--fline); }
+.skin-f .res-next .pi { width: 62px; height: 62px; border-radius: 50%; background: var(--white); color: var(--soft); }
+.skin-f .res-next .pt small { font-family: var(--display); font-weight: 400; letter-spacing: .08em; }
+.skin-f .res-next .pt b { font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: .02em; }
+.skin-f .res-next.open { background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol)); box-shadow: inset 0 -6px 0 var(--gdeep); color: var(--white); }
+.skin-f .res-next.open .pt small { color: var(--white); opacity: .9; } .skin-f .res-next.open .pt b { text-shadow: 0 2px 0 var(--gdeep); }
+.skin-f .res-next.open .pi { color: var(--gdeep); }
+.skin-f .res-next.open .lk { background: var(--white); color: var(--gdeep); }
+.skin-f .res-btns .ghostbtn { box-shadow: inset 0 0 0 2px var(--line), 0 5px 0 var(--ground-edge); }
+.skin-f .res-btns .primary { min-width: 300px; box-shadow: inset 0 3px 0 var(--w35), 0 6px 0 var(--b-edge), 0 10px 0 var(--ground-edge); }
+.skin-f .res-parent { border: 0; background: var(--white); box-shadow: 0 0 0 2px var(--a1); font-family: var(--kr); }
+
+/* tablet / PC / landscape phone: two columns — res-card becomes `display: contents`, its pieces sit on the stage grid */
+body.skin-f:not(.phone-portrait) .rstage { display: grid; grid-template-columns: 360px 580px; grid-template-rows: repeat(7, auto); column-gap: 40px; row-gap: 10px; align-content: center; justify-content: center; }
+body.skin-f:not(.phone-portrait) .res-card { display: contents; }
+body.skin-f:not(.phone-portrait) .rstage::before { content: ''; grid-column: 2; grid-row: 1 / 7; z-index: 0; align-self: stretch; justify-self: stretch; border-radius: 32px; background: var(--white); box-shadow: inset 0 -8px 0 var(--fline), 0 10px 0 var(--ground-edge); }
+body.skin-f:not(.phone-portrait) .rstage > .res-card > *, body.skin-f:not(.phone-portrait) .res-btns { position: relative; z-index: 1; grid-column: 2; }
+body.skin-f:not(.phone-portrait) .res-char { grid-column: 1 !important; grid-row: 1 / 8; width: auto; height: auto; margin: 70px 0 0; border-radius: 32px; align-self: stretch; align-items: flex-end;
+  box-shadow: inset 0 -9px 0 var(--gdeep), 0 9px 0 var(--ground-edge); }
+body.skin-f:not(.phone-portrait) .res-char::before { content: ''; position: absolute; left: 50%; top: 42%; width: 100%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--w75), var(--w35) 58%, var(--w0)); }
+body.skin-f:not(.phone-portrait) .res-char .tata { position: absolute; left: 50%; bottom: 40px; translate: -50% 0; height: calc(100% + 40px); max-height: 600px; margin: 0; }
+body.skin-f:not(.phone-portrait) .res-title { margin: 30px 34px 0; text-align: center; }
+body.skin-f:not(.phone-portrait) .res-sub { margin: 0 34px; text-align: center; }
+body.skin-f:not(.phone-portrait) .res-stars { justify-self: center; margin: 4px 0; }
+body.skin-f:not(.phone-portrait) .res-week, body.skin-f:not(.phone-portrait) .res-next { width: auto; margin: 0 34px; }
+body.skin-f:not(.phone-portrait) .res-parent { width: auto; margin: 0 34px 34px; }
+body.skin-f:not(.phone-portrait) .res-parent:empty { display: block; height: 0; margin: 0 0 24px; padding: 0; border: 0; box-shadow: none; }
+body.skin-f:not(.phone-portrait) .res-btns { grid-row: 7; justify-self: center; margin-top: 16px; }
+body.skin-f:not(.phone-portrait) .res-title { grid-row: 1; } body.skin-f:not(.phone-portrait) .res-sub { grid-row: 2; } body.skin-f:not(.phone-portrait) .res-stars { grid-row: 3; }
+body.skin-f:not(.phone-portrait) .res-week { grid-row: 4; } body.skin-f:not(.phone-portrait) .res-next { grid-row: 5; } body.skin-f:not(.phone-portrait) .res-parent { grid-row: 6; }
+
+/* ================================================================ the way in (FLOW_SKIN in js/shell-f.js) */
+body.skin-f .flow { background: var(--ground); }
+.skin-f .flow .sp-load { width: 360px; height: 16px; background: var(--w60); box-shadow: inset 0 0 0 3px var(--white); }
+.skin-f .flow .sp-load i { background: linear-gradient(90deg, var(--b1), var(--band1)); }
+.skin-f .fine { color: var(--ground-deep); font-family: var(--fd); font-weight: 600; }
+/* the tilted wall of stop cards (PF D login) */
+.f-wall { position: absolute; inset: -40px -50px; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 170px; align-content: space-evenly; gap: 40px 38px; padding: 40px 20px 0; pointer-events: none; }
+.f-wc { --gdeep: color-mix(in srgb, var(--gcol) 72%, var(--black)); position: relative; height: 170px; border-radius: 24px; rotate: var(--r); display: flex; align-items: flex-end; padding: 0 14px 16px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol)); box-shadow: inset 0 -7px 0 var(--gdeep), 0 7px 0 var(--ground-edge);
+  animation: f-cardin .55s cubic-bezier(.2, 1.4, .4, 1) backwards; animation-delay: var(--dl); }
+.f-wc.k-song { --gcol: var(--c-song); } .f-wc.k-chant { --gcol: var(--c-chant); } .f-wc.k-learn { --gcol: var(--c-learn); } .f-wc.k-story { --gcol: var(--c-story); }
+.f-wc.k-review { --gcol: var(--c-review); } .f-wc.k-game { --gcol: var(--c-game); }
+.f-wch { position: absolute; right: 4%; bottom: 40px; height: 120%; width: 76%; object-fit: contain; object-position: 100% 100%; filter: drop-shadow(0 5px 5px var(--k25)); }
+.f-wwd { position: absolute; left: 10px; top: 14px; width: 54px; height: 54px; object-fit: contain; rotate: -10deg; filter: drop-shadow(0 3px 3px var(--ink25)); }
+.f-wc b { position: relative; font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--white); text-shadow: 0 3px 0 var(--gdeep); }
+@keyframes f-cardin { from { transform: translateY(40px) scale(.8); opacity: 0; } }
+.f-splash .f-wall, .f-login .f-wall { opacity: .9; }
+/* splash: the brand in the middle of the wall */
+.skin-f .f-splash { align-items: center; justify-content: center; overflow: hidden; }
+.f-spc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 64px 34px; border-radius: 36px; background: var(--white);
+  box-shadow: 0 10px 0 var(--ground-edge); }
+.f-spb wf-brand { --s: 118px; }
+.f-tag { margin: 0; font-family: var(--fd); font-weight: 600; font-size: 22px; color: var(--navy); }
+.skin-f #spGo { min-width: 320px; }
+/* sign in: brand + white card over the wall */
+.skin-f .f-login { align-items: center; justify-content: center; overflow: hidden; padding: 24px 64px; }
+.f-lcol { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.f-lbrand { padding: 10px 24px 12px; border-radius: 26px; background: var(--white); box-shadow: 0 6px 0 var(--ground-edge); }
+.skin-f .f-lcard { width: 500px; gap: 0; overflow: hidden; border-radius: 28px; background: var(--white); box-shadow: 0 10px 0 var(--ground-edge), 0 18px 30px var(--shade); font-family: var(--kr); justify-content: flex-start; }
+.f-lcard .f-shead { height: 62px; }
+.f-lcard .f-sh-sub { margin-left: auto; font-size: 15px; font-weight: 600; opacity: .9; }
+.f-lbody { display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 18px; }
+.skin-f .f-lcard .fld > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.skin-f .f-lcard .inp { height: 56px; border: 0; border-radius: 16px; background: var(--paper2); box-shadow: inset 0 0 0 2px var(--line); color: var(--band1); }
+.skin-f .f-lcard .inp:focus-within { background: var(--white); box-shadow: inset 0 0 0 3px var(--band2); }
+.skin-f .f-lcard .inp input { font-family: var(--kr); font-weight: 600; font-size: 17px; }
+.skin-f .f-lcard .err { min-height: 0; font-family: var(--kr); }
+.skin-f .f-lcard .err:empty { display: none; }
+.skin-f .f-lcard .primary.wide { height: 58px; font-family: var(--kr); font-weight: 800; font-size: 19px; letter-spacing: 0; text-shadow: none; }
+.f-lor { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; color: var(--soft); font-weight: 600; font-size: 13px; }
+.f-lor::before, .f-lor::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.f-sbtn { height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--kr); font-weight: 700; font-size: 16px; }
+.f-sbtn svg { width: 20px; height: 20px; }
+.f-sbtn.kakao { background: #fee500; color: #191600; }
+.f-sbtn.apple { background: #111; color: #fff; }
+.f-lalt { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+.f-lalt .link { font-family: var(--kr); font-weight: 700; font-size: 15px; color: var(--band1); }
+.f-lalt .link svg { width: 20px; height: 20px; }
+.skin-f .f-lcard #lgDemo { align-self: auto; margin: 0; }
+.skin-f .f-lcard .code .cells input { border: 0; background: var(--paper2); box-shadow: inset 0 0 0 2px var(--line); height: 52px; }
+.skin-f .f-lcard .code .primary.sm { height: 52px; min-width: 64px; padding: 0 16px; }
+
+/* who's learning: PF D "WHO'S PLAYING?" — tall buddy-colour cards, the buddy popping out above the card */
+.skin-f .fs.who { justify-content: center; }
+.skin-f .fs.who h1 { position: absolute; left: 64px; top: 40px; font-family: var(--display); font-weight: 400; font-style: italic; font-size: 46px; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--on-ground); text-shadow: 0 4px 0 var(--on-ground-sh); }
+.skin-f .fs.who .lsub { display: none; }
+.skin-f .fs-top { left: auto; right: 64px; top: 44px; gap: 14px; }
+.skin-f .fs-top .hi { padding: 10px 16px; border-radius: 99px; background: var(--w60); color: var(--navy-soft); font-family: var(--fd); font-weight: 500; }
+.skin-f .fs-top .hi b { color: var(--navy); }
+.skin-f .fs-top .link { height: 48px; padding: 0 18px; border-radius: 99px; background: var(--white); color: var(--navy); font-family: var(--fd); font-weight: 600; box-shadow: 0 4px 0 var(--ground-edge); }
+.skin-f .whos { gap: 44px; margin-top: 110px; align-items: flex-end; }
+.skin-f .wcard2 { --gcol: var(--c-tata); --gdeep: color-mix(in srgb, var(--gcol) 72%, var(--black)); position: relative; width: 250px; height: 320px; justify-content: flex-end; gap: 8px; padding: 0 16px 26px; border: 0; border-radius: 28px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol)); box-shadow: inset 0 -8px 0 var(--gdeep), 0 8px 0 var(--ground-edge); }
+.skin-f .wcard2:has(img[src*="bobo"]) { --gcol: var(--c-bobo); } .skin-f .wcard2:has(img[src*="nunu"]) { --gcol: var(--c-nunu); }
+.skin-f .wcard2::before { content: ''; position: absolute; left: 50%; top: 22%; width: 110%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--w75), var(--w35) 58%, var(--w0)); pointer-events: none; }
+.skin-f .wcard2 .av { position: absolute; left: 50%; bottom: 126px; translate: -50% 0; width: 104%; height: 290px; margin: 0; border-radius: 0; background: none; overflow: visible; }
+.skin-f .wcard2 .av img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 8px 8px var(--ink25)); }
+.skin-f .wcard2 b { position: relative; font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: .02em; color: var(--white); text-shadow: 0 3px 0 var(--gdeep); }
+.skin-f .wcard2 small { position: relative; padding: 4px 12px; border-radius: 99px; background: var(--w92); color: var(--navy); font-family: var(--fd); font-weight: 600; font-size: 15px; }
+.skin-f .wcard2 .mini { position: relative; height: 12px; background: var(--k15); }
+.skin-f .wcard2 .mini i { background: var(--white); }
+.skin-f .wcard2:hover { transform: translateY(-6px); }
+.skin-f .wcard2.picked { transform: translateY(-10px) scale(1.04); box-shadow: inset 0 -8px 0 var(--gdeep), 0 0 0 6px var(--white), 0 14px 0 6px var(--ground-edge); }
+.skin-f .wcard2.add { background: var(--w35); box-shadow: none; border: 4px dashed var(--ground-edge); justify-content: center; gap: 16px; padding: 0 16px; }
+.skin-f .wcard2.add::before { display: none; }
+.skin-f .wcard2.add .av { position: static; translate: none; width: 104px; height: 104px; border-radius: 50%; background: var(--white); color: var(--on-ground); box-shadow: 0 6px 0 var(--ground-edge); display: grid; place-items: center; }
+.skin-f .wcard2.add .av svg { width: 50px; height: 50px; stroke-width: 3; }
+.skin-f .wcard2.add b { font-size: 30px; color: var(--on-ground); text-shadow: 0 3px 0 var(--on-ground-sh); }
+.skin-f .wcard2.add small { background: none; color: var(--ground-deep); }
+/* add a learner: PF D "아이 추가" sheet on the yellow ground */
+.skin-f .fs.add { inset: 50px 230px; border-radius: 30px; background: var(--white); box-shadow: 0 12px 0 var(--ground-edge), 0 20px 36px var(--shade); padding: 34px 48px 30px; }
+.skin-f .fs.add h1 { font-family: var(--display); font-weight: 400; font-style: italic; font-size: 40px; letter-spacing: .05em; text-transform: uppercase; }
+.skin-f .fs.add .lsub { font-family: var(--fd); }
+.skin-f .bigin input { border: 0; background: var(--paper2); box-shadow: inset 0 0 0 2px var(--line); font-family: var(--fd); font-weight: 600; height: 70px; }
+.skin-f .bigin input:focus { background: var(--white); box-shadow: inset 0 0 0 3px var(--band2); }
+.skin-f .buddies { gap: 22px; margin-top: 50px; }
+.skin-f .buddy { --gcol: var(--c-tata); --gdeep: color-mix(in srgb, var(--gcol) 72%, var(--black)); position: relative; width: 170px; height: 170px; justify-content: flex-end; padding: 0 10px 14px; border: 0; border-radius: 24px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gcol) 70%, var(--white)), var(--gcol)); box-shadow: inset 0 -7px 0 var(--gdeep); }
+.skin-f .buddy[data-b="bobo"] { --gcol: var(--c-bobo); } .skin-f .buddy[data-b="nunu"] { --gcol: var(--c-nunu); }
+.skin-f .buddy .bimg { position: absolute; left: 50%; bottom: 46px; translate: -50% 0; width: 120px; height: 160px; border-radius: 0; background: none; overflow: visible; }
+.skin-f .buddy .bimg img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 5px 5px var(--ink25)); }
+.skin-f .buddy b { position: relative; font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .06em; text-transform: uppercase; color: var(--white); text-shadow: 0 2px 0 var(--gdeep); }
+.skin-f .buddy.on { transform: translateY(-6px); box-shadow: inset 0 -7px 0 var(--gdeep), 0 0 0 5px var(--band2); }
+.skin-f .buddy.on::after { content: ''; position: absolute; right: -12px; top: -12px; width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--white);
+  background: var(--band1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 24px no-repeat; }
+.skin-f .fs-btns { margin-top: 30px; }
+/* start guide: PF D "처음 사용 안내" sheet */
+.skin-f .fs.pguide { inset: 34px 120px; border-radius: 30px; background: var(--white); box-shadow: 0 12px 0 var(--ground-edge), 0 20px 36px var(--shade); padding: 0 0 22px; gap: 14px; overflow: hidden; }
+.skin-f .gd-top { height: 70px; padding: 0 20px 0 22px; background: linear-gradient(90deg, var(--band1), var(--band2) 70%); }
+.skin-f .gd-tag { background: var(--w20); color: var(--white); font-family: var(--kr); font-weight: 800; font-size: 17px; }
+.skin-f .gd-top .link { height: 44px; padding: 0 16px; border-radius: 99px; background: var(--w20); color: var(--white); font-family: var(--fd); font-weight: 600; }
+.skin-f .gd-slides { margin: 0 28px; }
+.skin-f .gd-vis { background: var(--ground); border: 0; box-shadow: inset 0 -7px 0 var(--ground-deep); }
+.skin-f .gd-slide h1 { color: var(--navy); }
+.skin-f .gd-slide p { color: var(--navy-soft); }
+.skin-f .gd-bot { padding: 0 28px; }
+.skin-f .gd-dots i.on { background: var(--band1); }
+.skin-f .gv-path i { border: 0; box-shadow: inset 0 -4px 0 var(--line); }
+.skin-f .gv-path i.done { background: linear-gradient(180deg, var(--b1), var(--b2)); box-shadow: inset 0 -4px 0 var(--b-edge); }
+.skin-f .gv-path i.now { background: var(--white); box-shadow: inset 0 0 0 4px var(--band2); color: var(--band-deep); }
+.skin-f .gv-flow .nd, .skin-f .gv-help .sheet, .skin-f .gv-help .pill, .skin-f .gv-more .pill { border: 0; box-shadow: 0 5px 0 var(--ground-edge); }
+.skin-f .gv-help .pill svg, .skin-f .gv-more .pill svg { color: var(--band1); }
+.skin-f .gv-help .sheet small { color: var(--band-deep); } .skin-f .gv-help .sheet .w span { background: var(--go-l); color: var(--band-deep); }
+/* loading */
+.skin-f .ld-char .blob { background: var(--w60); box-shadow: 0 8px 0 var(--ground-edge); }
+.skin-f .load b { font-family: var(--display); font-weight: 400; font-size: 32px; letter-spacing: .03em; color: var(--on-ground); text-shadow: 0 3px 0 var(--on-ground-sh); }
+.skin-f .ld-dots i { background: var(--white); } .skin-f .ld-dots i:nth-child(2) { background: var(--band1); } .skin-f .ld-dots i:nth-child(3) { background: var(--c-song); }
+
+/* ================================================================ phones */
+/* landscape (600-high stage): a shorter Tata card, a slimmer header */
+body.skin-f.phone-land .lstage { grid-template-columns: 230px minmax(0, 1fr); grid-template-rows: 76px minmax(0, 1fr); }
+body.skin-f.phone-land .guide { padding-top: 52px; }
+body.skin-f.phone-land .gcard .tata { height: calc(100% + 20px); }
+body.skin-f.phone-land .ldots i { width: 34px; height: 34px; } body.skin-f.phone-land .ldots i.now { width: 42px; height: 42px; }
+body.skin-f.phone-land #lname { font-size: 22px; max-width: 220px; }
+body.skin-f.phone-land .prow { width: 200px; height: 210px; } body.skin-f.phone-land .prow .pi { width: 84px; height: 84px; top: 30px; } body.skin-f.phone-land .prow .pi svg { width: 44px; height: 44px; }
+body.skin-f.phone-land .rstage { grid-template-columns: 300px 560px; row-gap: 6px; column-gap: 34px; }
+body.skin-f.phone-land .res-char { margin-top: 50px; }
+body.skin-f.phone-land .res-title { font-size: 34px; margin-top: 18px; }
+body.skin-f.phone-land .res-sub { font-size: 16px; }
+body.skin-f.phone-land .res-stars { margin: 0; } body.skin-f.phone-land .res-stars i { width: 56px; height: 56px; } body.skin-f.phone-land .res-stars i:nth-child(2) { width: 70px; height: 70px; translate: 0 -8px; }
+body.skin-f.phone-land .res-week { padding: 6px 14px; }
+body.skin-f.phone-land .res-next { padding: 8px 12px 12px 12px; } body.skin-f.phone-land .res-next .pi { width: 50px; height: 50px; } body.skin-f.phone-land .res-next .pt b { font-size: 22px; }
+body.skin-f.phone-land .res-parent { margin-bottom: 18px; padding: 8px 12px; }
+body.skin-f.phone-land .res-btns { margin-top: 4px; } body.skin-f.phone-land .res-btns > * { height: 58px; }
+body.skin-f.phone-land .f-wc { height: 140px; }
+body.skin-f.phone-land .f-spc { padding: 24px 48px 20px; gap: 14px; }
+body.skin-f.phone-land .f-login { padding: 10px 40px; }
+body.skin-f.phone-land .f-lcol { flex-direction: row; align-items: center; gap: 30px; }
+body.skin-f.phone-land .f-lcard { width: 520px; }
+body.skin-f.phone-land .f-lbody { padding: 14px 20px 14px; gap: 8px; }
+body.skin-f.phone-land .f-sbtn { height: 46px; }
+body.skin-f.phone-land .fs.who h1 { top: 26px; font-size: 38px; }
+body.skin-f.phone-land .whos { margin-top: 120px; } body.skin-f.phone-land .wcard2 { height: 260px; } body.skin-f.phone-land .wcard2 .av { height: 250px; bottom: 96px; }
+body.skin-f.phone-land .fs.add { inset: 16px 200px; padding: 20px 40px 18px; }
+body.skin-f.phone-land .fs.add .buddies { margin-top: 36px; } body.skin-f.phone-land .fs.add .buddy { height: 130px; }
+body.skin-f.phone-land .fs.add .buddy .bimg { height: 130px; bottom: 40px; }
+body.skin-f.phone-land .fs.pguide { inset: 12px 60px; }
+
+/* portrait (430-wide stage): one column — header · a slim orange Tata strip · title · activity · buttons */
+body.skin-f.phone-portrait .lstage { grid-template-rows: 64px auto minmax(0, 1fr); padding: 0 14px 16px; }
+body.skin-f.phone-portrait .ltop { gap: 8px; }
+body.skin-f.phone-portrait .ltop #btnExit { width: 48px; height: 48px; border-radius: 14px; }
+body.skin-f.phone-portrait .prog { max-width: 150px; } body.skin-f.phone-portrait #lname { font-size: 19px; max-width: 150px; }
+body.skin-f.phone-portrait #lcount { font-size: 13px; }
+body.skin-f.phone-portrait .ldots { position: absolute; left: 14px; right: 14px; top: 66px; justify-content: center; gap: 8px; }
+body.skin-f.phone-portrait .ldots i { width: 30px; height: 30px; font-size: 16px; } body.skin-f.phone-portrait .ldots i.now { width: 36px; height: 36px; font-size: 19px; }
+body.skin-f.phone-portrait .lstage:has(.ldots:not(:empty)) { grid-template-rows: 108px auto minmax(0, 1fr); }
+body.skin-f.phone-portrait .lstage:has(.ldots:not(:empty)) .ltop { align-self: start; height: 64px; }
+body.skin-f.phone-portrait .pbtn { width: 48px; height: 48px; padding: 0; justify-content: center; }
+body.skin-f.phone-portrait .lives { height: 48px; padding: 0 10px; } body.skin-f.phone-portrait .lives i { width: 22px; height: 22px; }
+body.skin-f.phone-portrait .ltop:has(.ldots:empty) .pbar { width: 70px; }
+body.skin-f.phone-portrait .guide { padding-top: 26px; height: 112px; gap: 12px; }
+body.skin-f.phone-portrait .gcard { flex: 0 0 104px; height: 86px; align-self: flex-end; border-radius: 22px; }
+body.skin-f.phone-portrait .gcard::before { width: 110px; }
+body.skin-f.phone-portrait .gcard .tata { height: 128px; max-height: none; bottom: 8px; }
+body.skin-f.phone-portrait .gcard::after { bottom: 8px; }
+body.skin-f.phone-portrait .listen { align-self: flex-end; height: 64px; font-size: 19px; }
+body.skin-f.phone-portrait .lesson .ltitle { font-size: 28px; }
+body.skin-f.phone-portrait .lesson .lsub { font-size: 15px; }
+body.skin-f.phone-portrait .bot .primary { min-width: 0; height: 60px; font-size: 22px; }
+body.skin-f.phone-portrait .bot .rb { width: 52px; height: 52px; }
+body.skin-f.phone-portrait .fbar { height: 76px; } body.skin-f.phone-portrait .fbar b { font-size: 24px; } body.skin-f.phone-portrait .fbar .fb-char { height: 100px; right: 8px; }
+body.skin-f.phone-portrait .plan { flex-direction: column; align-items: stretch; gap: 14px; padding: 10px 0; width: 100%; }
+body.skin-f.phone-portrait .prow { width: 100%; height: 104px; flex-direction: row; align-items: center; justify-content: flex-start; padding: 12px 16px 16px 70px; gap: 0; }
+body.skin-f.phone-portrait .prow .pi, body.skin-f.phone-portrait .prow.now .pi { position: absolute; left: auto; right: 14px; top: 50%; translate: 0 -54%; width: 64px; height: 64px; }
+body.skin-f.phone-portrait .prow .pi svg { width: 34px; height: 34px; }
+body.skin-f.phone-portrait .prow .ps { top: 50%; translate: 0 -54%; left: 14px; }
+body.skin-f.phone-portrait .prow .pt b { font-size: 23px; }
+body.skin-f.phone-portrait .prow.now { transform: none; }
+body.skin-f.phone-portrait .prow.now::after { inset: -8px; border-radius: 32px; }
+body.skin-f.phone-portrait .res-card { width: 100%; padding: 0 16px 18px; margin-top: 96px; }
+body.skin-f.phone-portrait .res-char { width: 160px; height: 160px; margin-top: -96px; } body.skin-f.phone-portrait .res-char .tata { height: 196px; }
+body.skin-f.phone-portrait .res-title { font-size: 34px; }
+body.skin-f.phone-portrait .res-next .pt b { font-size: 21px; }
+body.skin-f.phone-portrait .res-btns .primary { min-width: 0; }
+/* the way in on a portrait phone */
+body.skin-f.phone-portrait .f-wall { grid-template-columns: repeat(3, 1fr); gap: 40px 22px; }
+body.skin-f.phone-portrait .f-wc { height: 130px; }
+body.skin-f.phone-portrait .f-splash { justify-content: center !important; align-items: center !important; }
+body.skin-f.phone-portrait .f-spc { padding: 28px 18px 22px; width: 100%; border-radius: 30px; }
+body.skin-f.phone-portrait .f-spb wf-brand { --s: 78px; }
+body.skin-f.phone-portrait .f-tag { font-size: 18px; text-align: center; }
+body.skin-f.phone-portrait .f-spc .sp-load { width: 100%; }
+body.skin-f.phone-portrait .f-login { justify-content: center !important; }
+body.skin-f.phone-portrait .f-lcol { width: 100%; }
+body.skin-f.phone-portrait .f-lbrand wf-brand { --s: 52px; }
+body.skin-f.phone-portrait .f-lcard { width: 100% !important; background: var(--white) !important; box-shadow: 0 10px 0 var(--ground-edge) !important; }
+body.skin-f.phone-portrait .f-lbody { padding: 16px 16px 14px; }
+body.skin-f.phone-portrait .fs.who { padding-top: 24px; }
+body.skin-f.phone-portrait .fs.who h1 { position: static; font-size: 32px; text-align: left; }
+body.skin-f.phone-portrait .fs-top { order: -1; justify-content: space-between; }
+body.skin-f.phone-portrait .whos { margin-top: 110px !important; gap: 110px 14px !important; }
+body.skin-f.phone-portrait .wcard2 { height: 210px; padding: 0 10px 18px; }
+body.skin-f.phone-portrait .wcard2 .av { height: 200px; bottom: 82px; }
+body.skin-f.phone-portrait .wcard2 b { font-size: 28px; } body.skin-f.phone-portrait .wcard2 small { font-size: 13px; }
+body.skin-f.phone-portrait .wcard2.add { height: 210px; } body.skin-f.phone-portrait .wcard2.add .av { width: 80px; height: 80px; }
+body.skin-f.phone-portrait .fs.add { inset: 0; border-radius: 0; padding: 28px 18px 24px; }
+body.skin-f.phone-portrait .fs.add .buddies { margin-top: 70px; }
+body.skin-f.phone-portrait .fs.add .buddy { width: 31%; height: 130px; } body.skin-f.phone-portrait .fs.add .buddy .bimg { width: 96px; height: 130px; bottom: 40px; }
+body.skin-f.phone-portrait .fs.add .buddy b { font-size: 19px; }
+body.skin-f.phone-portrait .fs.pguide { inset: 0; border-radius: 0; padding: 0 0 18px; }
+body.skin-f.phone-portrait .gd-top { height: 64px; }
+body.skin-f.phone-portrait .gd-slides { margin: 0 16px; } body.skin-f.phone-portrait .gd-bot { padding: 0 16px; }
+
+/* portrait: a step without Listen again (plan, video, games) drops the Tata strip — the activity takes the room under the header */
+body.skin-f.phone-portrait .lstage:has(.listen.gone) { grid-template-rows: 64px minmax(0, 1fr); }
+body.skin-f.phone-portrait .lstage:has(.listen.gone):has(.ldots:not(:empty)) { grid-template-rows: 108px minmax(0, 1fr); }
+body.skin-f.phone-portrait .res-btns .primary { font-size: 22px; white-space: nowrap; padding: 0 14px; }

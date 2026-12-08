@@ -10,13 +10,19 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
 빌드 없음(ES 모듈 + `vendor/three`, Phonics Run과 같은 r180). `python3 -m http.server 5311 --bind 127.0.0.1` → http://127.0.0.1:5311/ (`file://` 은 안 됨)
 
 - **시안 v4 (2026-12-08 오후) — `flows.html`** (Phonics Friends 흐름 페이지 방식: 시안마다 한 줄 = 스플래시 → 로그인 → 학습자 → 홈 → 레슨 길 →
-  칸 시작 → 활동 → 정답 → 찬트 → 완료 → 프로필 → 추가 화면, 누르면 크게, "이 화면 열기"로 그 화면). 캡처 `tools/flows.py [a b c]` → `assets/flows/`.
+  칸 시작 → 활동 → 정답 → 찬트 → 완료 → 프로필 → 추가 화면, 누르면 크게, "이 화면 열기"로 그 화면). 캡처 `tools/flows.py [a b c d e f]` → `assets/flows/`.
   사용자: "내가 래퍼런스 준건 왜 다 반영을 안해?" + "학습과 학습 연결하는 화면도 내가 3d로 픽스 한게 아니잖아" → 레퍼런스(`~/.cache/agent-scratch/
   phonics-path/refs/user/` ①–⑤)를 시안별로 그대로, 3D 정원은 시안에서 뺌(`index.html`에 이전 안으로만).
   - **A Today** = ① Hello Arjun + ② Hi Emma (흰+청록) · **B Kidzoo** = ③ (크림+주황, 전환 모션) · **C Studio** = ④ Trace/Builder/Match/Streak + ⑤ 가로형 (흰+라벤더, 2D 길)
   - 파일: `X.html` + `js/shell-X.js`(window.SHELL, window.FLOW_SKIN) + `css/shell-X.css` + `css/skin-X.css`(공통 학습 화면을 그 시안 모양으로). 계약서:
     `~/.cache/agent-scratch/phonics-path/V4_CONTRACT.md`. 딥링크 `?at=splash|login|who|add|load|home|path|me|…`, `?stop=<칸 id>`, `?demo=4&lesson=3`.
   - 반려·보관: 오전 셸 시안 `_archive/v3-shells/`, v1 `_archive/v1/`, `concepts.html` 은 흐름 페이지로 안내.
+- **시안 D · E · F (2026-12-08 저녁) — Phonics Friends A · B · D 디자인을 입힘** (사용자: "파닉스패밀리꺼 a,b,d안 써서 적용" → concepts.html에 추가).
+  A/B/C는 그대로 두고 같은 엔진·계약(라운드 1–5 규칙 + 라운드 6)으로 만듦. 로고 = `js/wf-brand.js`(`<wf-brand>`, 친구들이 타일에서 튀어나오는 심볼 + With Family).
+  - **D Cards** = PF A Character Cards (흰 캔버스, 키 큰 그라데이션 카드 넘기기 홈, 카드 → 상세, 학부모 = 가운데 창 + 위 탭), 추가 화면 `?at=songs`
+  - **E Arcade** = PF B Neon Arcade (네온 바닥, 3단 홈 TODAY'S STOP + PLAY, STAGE SELECT, 완료 STAGE CLEAR, 학부모 = 왼쪽 메뉴 창), 추가 화면 `?at=games`
+  - **F Room** = PF D Character Room (노랑 바닥 + 민트, 큰 캐릭터 카드 + 오늘의 칸 1·2·3, 가방, 학부모 = 민트 머리띠 창), 추가 화면 `?at=bag`
+  - 카카오·Apple 로그인 버튼은 모양만(둘러보기와 같음). 글꼴은 Google Fonts(Outfit·Fredoka) + Pretendard CDN. 캡처 `tools/flows.py d e f`.
 - 레퍼런스: `~/.cache/agent-scratch/phonics-path/refs/` (경쟁 앱 22 + 핀터레스트 24, `notes.md`). v2 기준 = pin_clay-island-path ·
   pin_pastel-hill-path-landscape · pin_clay-boardgame-path (3D 점토 정원, 위에서 본 ¾ 시점, 파스텔 무광)
 
@@ -80,4 +86,4 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
 - 렌더 확인 페이지: `dev/home.html?done=3`
 
 ## 남은 것
-시안 A/B/C 중 선택, 별을 쓸 곳(타타 꾸미기 — Phonics Run 옷장 재사용 가능), 배경음악, 문제 유형별 손 시범, 폰 가로, 콘텐츠 주소를 운영 서버로, 배포·런처 등록.
+시안 A–F 중 선택, 별을 쓸 곳(타타 꾸미기 — Phonics Run 옷장 재사용 가능), 배경음악, 문제 유형별 손 시범, 폰 가로, 콘텐츠 주소를 운영 서버로, 배포·런처 등록.

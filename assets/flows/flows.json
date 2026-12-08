@@ -406,5 +406,413 @@
    "link": "c.html?demo=4&lesson=3&nohint&stop=build",
    "portrait": false
   }
+ ],
+ "e": [
+  {
+   "n": 1,
+   "title": "Splash",
+   "img": "assets/flows/e-01.webp",
+   "link": "e.html?at=splash"
+  },
+  {
+   "n": 2,
+   "title": "Sign in",
+   "img": "assets/flows/e-02.webp",
+   "link": "e.html?at=login"
+  },
+  {
+   "n": 3,
+   "title": "Who's learning",
+   "img": "assets/flows/e-03.webp",
+   "link": "e.html?at=who"
+  },
+  {
+   "n": 4,
+   "title": "Home",
+   "img": "assets/flows/e-04.webp",
+   "link": "e.html?at=home&demo=4&lesson=3"
+  },
+  {
+   "n": 5,
+   "title": "Lesson path",
+   "img": "assets/flows/e-05.webp",
+   "link": "e.html?at=path&demo=4&lesson=3"
+  },
+  {
+   "n": 6,
+   "title": "Stop start",
+   "img": "assets/flows/e-06.webp",
+   "link": "e.html?demo=4&lesson=3&stop=line2"
+  },
+  {
+   "n": 7,
+   "title": "Activity · build",
+   "img": "assets/flows/e-07.webp",
+   "link": "e.html?demo=4&lesson=3&stop=build"
+  },
+  {
+   "n": 8,
+   "title": "Right answer",
+   "img": "assets/flows/e-08.webp",
+   "link": "e.html?demo=4&lesson=3&stop=learn-blend"
+  },
+  {
+   "n": 9,
+   "title": "Chant",
+   "img": "assets/flows/e-09.webp",
+   "link": "e.html?demo=4&lesson=3&stop=lsc"
+  },
+  {
+   "n": 10,
+   "title": "Complete",
+   "img": "assets/flows/e-10.webp",
+   "link": "e.html?demo=4&lesson=3&stop=song-dance"
+  },
+  {
+   "n": 11,
+   "title": "Profile",
+   "img": "assets/flows/e-11.webp",
+   "link": "e.html?at=me&demo=4&lesson=3"
+  },
+  {
+   "n": 12,
+   "title": "All games",
+   "img": "assets/flows/e-12.webp",
+   "link": "e.html?at=games&demo=4&lesson=3"
+  },
+  {
+   "n": 13,
+   "title": "For parents",
+   "img": "assets/flows/e-13.webp",
+   "link": "e.html?at=parents&demo=4&lesson=3"
+  },
+  {
+   "n": 14,
+   "title": "Parent panel",
+   "img": "assets/flows/e-14.webp",
+   "link": "e.html?demo=4&lesson=3&stop=build"
+  },
+  {
+   "n": 15,
+   "title": "Start guide",
+   "img": "assets/flows/e-15.webp",
+   "link": "e.html?at=guide"
+  }
+ ],
+ "e_phone": [
+  {
+   "title": "폰 세로 · 로그인",
+   "img": "assets/flows/e-p-login.webp",
+   "link": "e.html?at=login",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 학부모",
+   "img": "assets/flows/e-p-parents.webp",
+   "link": "e.html?at=parents&demo=4&lesson=3&nohint",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 홈",
+   "img": "assets/flows/e-p-home.webp",
+   "link": "e.html?at=home&demo=4&lesson=3&nohint",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 학습",
+   "img": "assets/flows/e-p-build.webp",
+   "link": "e.html?demo=4&lesson=3&nohint&stop=build",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 시작 가이드",
+   "img": "assets/flows/e-p-guide.webp",
+   "link": "e.html?at=guide",
+   "portrait": true
+  },
+  {
+   "title": "폰 가로 · 홈",
+   "img": "assets/flows/e-p-lhome.webp",
+   "link": "e.html?at=home&demo=4&lesson=3&nohint",
+   "portrait": false
+  },
+  {
+   "title": "폰 가로 · 학습",
+   "img": "assets/flows/e-p-lbuild.webp",
+   "link": "e.html?demo=4&lesson=3&nohint&stop=build",
+   "portrait": false
+  }
+ ],
+ "f": [
+  {
+   "n": 1,
+   "title": "Splash",
+   "img": "assets/flows/f-01.webp",
+   "link": "f.html?at=splash"
+  },
+  {
+   "n": 2,
+   "title": "Sign in",
+   "img": "assets/flows/f-02.webp",
+   "link": "f.html?at=login"
+  },
+  {
+   "n": 3,
+   "title": "Who's learning",
+   "img": "assets/flows/f-03.webp",
+   "link": "f.html?at=who"
+  },
+  {
+   "n": 4,
+   "title": "Home",
+   "img": "assets/flows/f-04.webp",
+   "link": "f.html?at=home&demo=4&lesson=3"
+  },
+  {
+   "n": 5,
+   "title": "Lesson path",
+   "img": "assets/flows/f-05.webp",
+   "link": "f.html?at=path&demo=4&lesson=3"
+  },
+  {
+   "n": 6,
+   "title": "Stop start",
+   "img": "assets/flows/f-06.webp",
+   "link": "f.html?demo=4&lesson=3&stop=line2"
+  },
+  {
+   "n": 7,
+   "title": "Activity · build",
+   "img": "assets/flows/f-07.webp",
+   "link": "f.html?demo=4&lesson=3&stop=build"
+  },
+  {
+   "n": 8,
+   "title": "Right answer",
+   "img": "assets/flows/f-08.webp",
+   "link": "f.html?demo=4&lesson=3&stop=learn-blend"
+  },
+  {
+   "n": 9,
+   "title": "Chant",
+   "img": "assets/flows/f-09.webp",
+   "link": "f.html?demo=4&lesson=3&stop=lsc"
+  },
+  {
+   "n": 10,
+   "title": "Complete",
+   "img": "assets/flows/f-10.webp",
+   "link": "f.html?demo=4&lesson=3&stop=song-dance"
+  },
+  {
+   "n": 11,
+   "title": "Profile",
+   "img": "assets/flows/f-11.webp",
+   "link": "f.html?at=me&demo=4&lesson=3"
+  },
+  {
+   "n": 12,
+   "title": "My Bag",
+   "img": "assets/flows/f-12.webp",
+   "link": "f.html?at=bag&demo=4&lesson=3"
+  },
+  {
+   "n": 13,
+   "title": "For parents",
+   "img": "assets/flows/f-13.webp",
+   "link": "f.html?at=parents&demo=4&lesson=3"
+  },
+  {
+   "n": 14,
+   "title": "Parent panel",
+   "img": "assets/flows/f-14.webp",
+   "link": "f.html?demo=4&lesson=3&stop=build"
+  },
+  {
+   "n": 15,
+   "title": "Start guide",
+   "img": "assets/flows/f-15.webp",
+   "link": "f.html?at=guide"
+  }
+ ],
+ "f_phone": [
+  {
+   "title": "폰 세로 · 로그인",
+   "img": "assets/flows/f-p-login.webp",
+   "link": "f.html?at=login",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 학부모",
+   "img": "assets/flows/f-p-parents.webp",
+   "link": "f.html?at=parents&demo=4&lesson=3&nohint",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 홈",
+   "img": "assets/flows/f-p-home.webp",
+   "link": "f.html?at=home&demo=4&lesson=3&nohint",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 학습",
+   "img": "assets/flows/f-p-build.webp",
+   "link": "f.html?demo=4&lesson=3&nohint&stop=build",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 시작 가이드",
+   "img": "assets/flows/f-p-guide.webp",
+   "link": "f.html?at=guide",
+   "portrait": true
+  },
+  {
+   "title": "폰 가로 · 홈",
+   "img": "assets/flows/f-p-lhome.webp",
+   "link": "f.html?at=home&demo=4&lesson=3&nohint",
+   "portrait": false
+  },
+  {
+   "title": "폰 가로 · 학습",
+   "img": "assets/flows/f-p-lbuild.webp",
+   "link": "f.html?demo=4&lesson=3&nohint&stop=build",
+   "portrait": false
+  }
+ ],
+ "d": [
+  {
+   "n": 1,
+   "title": "Splash",
+   "img": "assets/flows/d-01.webp",
+   "link": "d.html?at=splash"
+  },
+  {
+   "n": 2,
+   "title": "Sign in",
+   "img": "assets/flows/d-02.webp",
+   "link": "d.html?at=login"
+  },
+  {
+   "n": 3,
+   "title": "Who's learning",
+   "img": "assets/flows/d-03.webp",
+   "link": "d.html?at=who"
+  },
+  {
+   "n": 4,
+   "title": "Home",
+   "img": "assets/flows/d-04.webp",
+   "link": "d.html?at=home&demo=4&lesson=3"
+  },
+  {
+   "n": 5,
+   "title": "Lesson path",
+   "img": "assets/flows/d-05.webp",
+   "link": "d.html?at=path&demo=4&lesson=3"
+  },
+  {
+   "n": 6,
+   "title": "Stop start",
+   "img": "assets/flows/d-06.webp",
+   "link": "d.html?demo=4&lesson=3&stop=line2"
+  },
+  {
+   "n": 7,
+   "title": "Activity · build",
+   "img": "assets/flows/d-07.webp",
+   "link": "d.html?demo=4&lesson=3&stop=build"
+  },
+  {
+   "n": 8,
+   "title": "Right answer",
+   "img": "assets/flows/d-08.webp",
+   "link": "d.html?demo=4&lesson=3&stop=learn-blend"
+  },
+  {
+   "n": 9,
+   "title": "Chant",
+   "img": "assets/flows/d-09.webp",
+   "link": "d.html?demo=4&lesson=3&stop=lsc"
+  },
+  {
+   "n": 10,
+   "title": "Complete",
+   "img": "assets/flows/d-10.webp",
+   "link": "d.html?demo=4&lesson=3&stop=song-dance"
+  },
+  {
+   "n": 11,
+   "title": "Profile",
+   "img": "assets/flows/d-11.webp",
+   "link": "d.html?at=me&demo=4&lesson=3"
+  },
+  {
+   "n": 12,
+   "title": "Songs",
+   "img": "assets/flows/d-12.webp",
+   "link": "d.html?at=songs&demo=4&lesson=3"
+  },
+  {
+   "n": 13,
+   "title": "For parents",
+   "img": "assets/flows/d-13.webp",
+   "link": "d.html?at=parents&demo=4&lesson=3"
+  },
+  {
+   "n": 14,
+   "title": "Parent panel",
+   "img": "assets/flows/d-14.webp",
+   "link": "d.html?demo=4&lesson=3&stop=build"
+  },
+  {
+   "n": 15,
+   "title": "Start guide",
+   "img": "assets/flows/d-15.webp",
+   "link": "d.html?at=guide"
+  }
+ ],
+ "d_phone": [
+  {
+   "title": "폰 세로 · 로그인",
+   "img": "assets/flows/d-p-login.webp",
+   "link": "d.html?at=login",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 학부모",
+   "img": "assets/flows/d-p-parents.webp",
+   "link": "d.html?at=parents&demo=4&lesson=3&nohint",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 홈",
+   "img": "assets/flows/d-p-home.webp",
+   "link": "d.html?at=home&demo=4&lesson=3&nohint",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 학습",
+   "img": "assets/flows/d-p-build.webp",
+   "link": "d.html?demo=4&lesson=3&nohint&stop=build",
+   "portrait": true
+  },
+  {
+   "title": "폰 세로 · 시작 가이드",
+   "img": "assets/flows/d-p-guide.webp",
+   "link": "d.html?at=guide",
+   "portrait": true
+  },
+  {
+   "title": "폰 가로 · 홈",
+   "img": "assets/flows/d-p-lhome.webp",
+   "link": "d.html?at=home&demo=4&lesson=3&nohint",
+   "portrait": false
+  },
+  {
+   "title": "폰 가로 · 학습",
+   "img": "assets/flows/d-p-lbuild.webp",
+   "link": "d.html?demo=4&lesson=3&nohint&stop=build",
+   "portrait": false
+  }
  ]
 }

@@ -1,6 +1,6 @@
 """Capture every concept's flow (like Phonics Friends flows.html): splash → login → who's learning → home → lesson path → stop start →
 activity → right answer → chant → complete → profile → extra page. Writes assets/flows/<x>-<nn>.webp (960 px) + assets/flows/flows.json.
-uv run --with playwright --with pillow python tools/flows.py [a b c] [--size 1280x800]"""
+uv run --with playwright --with pillow python tools/flows.py [a b c d e f] [--size 1280x800]"""
 import argparse, io, json, pathlib
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -9,7 +9,7 @@ OUT = ROOT / 'assets/flows'; OUT.mkdir(parents=True, exist_ok=True)
 ap = argparse.ArgumentParser(); ap.add_argument('concepts', nargs='*', default=['a', 'b', 'c']); ap.add_argument('--size', default='1280x800')
 a = ap.parse_args(); W, H = map(int, a.size.split('x'))
 BASE = 'http://127.0.0.1:5311'
-EXTRA = {'a': ('rewards', 'Rewards'), 'b': ('letters', 'Letters'), 'c': ('streak', 'My Streak')}
+EXTRA = {'a': ('rewards', 'Rewards'), 'b': ('letters', 'Letters'), 'c': ('streak', 'My Streak'), 'd': ('songs', 'Songs'), 'e': ('games', 'All games'), 'f': ('bag', 'My Bag')}
 SEED = """() => { localStorage.setItem('pp.auth', JSON.stringify({ id: 'parent01', via: 'account', at: 1 }));
   localStorage.setItem('pp.learners', JSON.stringify([{ id: 'demo1', name: 'Mina', buddy: 'bobo' }, { id: 'demo2', name: 'Joon', buddy: 'nunu' }]));
   localStorage.setItem('pp.who', JSON.stringify('demo1')); }"""
