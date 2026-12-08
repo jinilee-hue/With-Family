@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>home3d check</title>
+<style>@font-face { font-family: 'Baloo 2'; src: url('../assets/fonts/Baloo2.woff2') format('woff2'); font-weight: 400 800; } html,body{margin:0;height:100%;overflow:hidden;background:#cfeaf3} #gl{position:fixed;inset:0}</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three/build/three.module.min.js", "three/addons/": "../vendor/three/addons/" } }</script>
+</head><body><div id="gl"></div>
+<script type="module">
+import { setActive, fontsReady } from '../js/gfx.js';
+import { buildHome } from '../js/home3d.js';
+import { COURSE } from '../js/course.js';
+await fontsReady;
+const q = new URLSearchParams(location.search), done = +(q.get('done') ?? 3);
+const items = [];
+COURSE.lessons.forEach(L => { items.push({ kind: 'sign', L }); (L.open ? L.nodes : L.nodes.map(id => ({ id, name: id, icon: id === 'meet' ? 'letter' : id, stub: true }))).forEach(n => items.push({ kind: 'node', L, n })); });
+let k = 0; const states = items.map(it => it.kind === 'sign' ? 'sign' : (!it.L.open ? 'lock' : (k++ < done ? 'done' : (k - 1 === done ? 'cur' : 'lock'))));
+const stars = items.map((it, i) => states[i] === 'done' ? [3, 2, 3, 3, 2, 3][i % 6] : 0);
+const H = buildHome({ items, states, stars, onTap: (it, st) => console.log('tap', it.n.id, st) });
+setActive(H); window.H = H;
+</script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><title>letter chars</title>
+<style>body{margin:0;background:#f4ede4;display:flex;gap:20px;padding:20px;flex-wrap:wrap} img{width:260px;height:260px;background:#fff;border-radius:24px} #gl{display:none}</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three/build/three.module.min.js", "three/addons/": "../vendor/three/addons/" } }</script>
+</head><body><div id="gl"></div><script type="module">
+import { letterChar } from '../js/letterchar.js';
+for (const ch of ['S','s','M','m']) { const i = new Image(); i.src = letterChar(ch); document.body.appendChild(i); }
+</script></body></html>

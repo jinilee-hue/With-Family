@@ -1,0 +1,117 @@
+/* Concept C — Sticker Board. Flat, saturated, every part a die-cut sticker: white rim + flat dark-violet shadow, slight
+   tilt. Violet ground with a confetti pattern. Labels in Lilita One; the letters the child learns stay Baloo. */
+@font-face { font-family: 'Lilita One'; src: url('../../../assets/fonts/LilitaOne.woff2') format('woff2'); font-display: swap; }
+:root {
+  --bg: #6a4cf2; --bg2: #5a3de0;
+  --ink: #2a1676; --ink-soft: #7d6cc4; --white: #ffffff;
+  --pri: #6a4cf2; --pri-d: #4a2fc4; --pri-l: #ece6ff;
+  --acc: #ffd23f; --acc-d: #e9a800; --acc-ink: #3b2a00;
+  --good: #2fcf8b; --good-d: #17a56a; --good-l: #dcfaeb;
+  --miss: #a59bd0; --miss-d: #7f74ad;
+  --card: #ffffff; --card-d: #3a22a8; --card-line: #efeaff;
+  --lock: rgba(255, 255, 255, .12); --lock-d: rgba(255, 255, 255, .55); --lock-ink: rgba(255, 255, 255, .7);
+  --road: #5a3de0; --road-d: #4b30c9; --road-done: #ffd23f; --dash: rgba(255, 255, 255, .55);
+  --shadow: rgba(30, 10, 90, .35);
+  --disp: 'Lilita One', 'Baloo 2', sans-serif;
+  --rim: calc(.9 * var(--u)) solid #fff;
+  --flat: 0 calc(1.1 * var(--u)) 0 rgba(30, 10, 90, .38);
+  --confetti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23856bff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 30q6-8 12 0t12 0'/%3E%3Ccircle cx='120' cy='40' r='5'/%3E%3Cpath d='M70 120l8 8m0-8l-8 8'/%3E%3Cpath d='M150 130q6-8 12 0t12 0'/%3E%3C/g%3E%3Cg fill='%23856bff'%3E%3Ccircle cx='40' cy='150' r='4'/%3E%3Ccircle cx='160' cy='80' r='3'/%3E%3Ccircle cx='95' cy='70' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+body { background: var(--bg); color: var(--ink); }
+.home-bg, .lesson-bg { background: var(--confetti), radial-gradient(120% 90% at 50% 0%, #7a5dff, var(--bg) 60%); background-size: calc(30 * var(--u)) calc(30 * var(--u)), auto; }
+.c-deco { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* stickers */
+.pill, .sys, .lang-tog, .hud-c, .sign, .nd-start, .skip, .feedback, .card, .tile, .ox-b, .letter-card, .trace-box, .res-card, .chip.pic, .smic {
+  border: var(--rim); box-shadow: var(--flat); }
+.sys { background: var(--white); border-width: calc(.5 * var(--u)); }
+.sys svg { stroke: var(--pri); stroke-width: 2.6; }
+.pill { font-family: var(--disp); font-weight: 400; font-size: calc(4 * var(--u)); color: var(--ink); border-width: calc(.5 * var(--u)); }
+.lang-tog { border-width: calc(.5 * var(--u)); }
+.hud-c { padding: calc(.8 * var(--u)) calc(4 * var(--u)); border-radius: calc(2.4 * var(--u)); background: var(--acc); rotate: -2deg; }
+.hud-c .unit { font-family: var(--disp); font-weight: 400; color: var(--ink); opacity: .7; }
+.hud-c b { font-family: var(--disp); font-weight: 400; font-size: calc(4.8 * var(--u)); color: var(--ink); }
+.wd { background: var(--card-line); }
+.wd.on { background: var(--acc); }
+.wd small { font-family: var(--disp); font-weight: 400; }
+
+/* the board lane */
+.road-base { display: none; }
+.road-top { stroke: var(--road); stroke-width: calc(13 * var(--u)); }
+.road-done { stroke: #7f63ff; stroke-width: calc(13 * var(--u)); }
+.road-dash { stroke: var(--dash); stroke-width: calc(1.2 * var(--u)); stroke-dasharray: calc(2.4 * var(--u)) calc(2.4 * var(--u)); }
+
+/* stops: sticker slots */
+.node { --nd: calc(16 * var(--u)); --sc: #ff7eb6; }
+.nd-face { border-radius: calc(4.4 * var(--u)); background: var(--sc); border: var(--rim); box-shadow: var(--flat); color: #fff; }
+.nd-face svg { stroke-width: 2.8; }
+.nf-l { font-family: 'Baloo 2'; font-size: calc(6.6 * var(--u)); }
+.node:nth-of-type(4n) .nd-face { rotate: -6deg; } .node:nth-of-type(4n+1) .nd-face { rotate: 4deg; } .node:nth-of-type(4n+2) .nd-face { rotate: -3deg; } .node:nth-of-type(4n+3) .nd-face { rotate: 6deg; }
+.node:active .nd-face { transform: scale(.94); box-shadow: none; }
+.node.st-cur { --nd: calc(19 * var(--u)); }
+.node.st-cur .nd-face { background: var(--acc); color: var(--ink); rotate: 0deg; animation: wiggle 2.6s ease-in-out infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) scale(1.03); } }
+.node.st-lock .nd-face { background: var(--lock); border: calc(.6 * var(--u)) dashed var(--lock-d); box-shadow: none; color: var(--lock-ink); }
+.nd-ring { border-radius: calc(5.4 * var(--u)); border: calc(.8 * var(--u)) solid var(--acc); }
+.nd-stars svg, .hearts svg, .res-stars svg, .pill.stars .ic svg { stroke: #fff; stroke-width: 2.4; paint-order: stroke; }
+.nd-stars i:not(.on) svg { fill: rgba(255, 255, 255, .25); }
+.nd-start { font-family: var(--disp); font-weight: 400; font-size: calc(4 * var(--u)); color: var(--ink); background: #fff; border-radius: calc(1.6 * var(--u)); rotate: -4deg; }
+.nd-start::after { display: none; }
+.node.st-cur .nd-start { bottom: auto; top: calc(100% + 1.4 * var(--u)); }
+
+.guide { height: calc(21 * var(--u)); translate: -50% calc(-100% - 8 * var(--u)); filter: drop-shadow(0 calc(1.1 * var(--u)) 0 rgba(30, 10, 90, .38)); }
+.sign { border-radius: calc(3 * var(--u)); rotate: -3deg; background: #fff; }
+.sg-l { font-family: 'Baloo 2'; background: var(--pri); border-radius: calc(2.4 * var(--u)); }
+.sign.soon { background: rgba(255, 255, 255, .16); border: calc(.6 * var(--u)) dashed var(--lock-d); box-shadow: none; }
+.sign.soon .sg-l { background: rgba(255, 255, 255, .2); color: #fff; }
+.sign.soon .sg-t small, .sign.soon .sg-t b { color: #fff; }
+.sg-t small { font-family: var(--disp); font-weight: 400; color: var(--ink-soft); }
+.sg-t b { font-family: var(--disp); font-weight: 400; font-size: calc(4.4 * var(--u)); }
+.sign em { font-family: var(--disp); font-weight: 400; background: var(--acc); color: var(--ink); }
+.skip { font-family: var(--disp); font-weight: 400; color: var(--pri); }
+
+/* ---------------------------------------------------------------- lesson */
+.ltop .sys { background: #fff; }
+.bar { height: calc(5 * var(--u)); background: rgba(255, 255, 255, .22); box-shadow: none; border: calc(.6 * var(--u)) solid #fff; }
+.bar i { background: var(--acc); border-radius: 999px; }
+.hearts svg { fill: var(--acc); }
+.hearts i.off svg { fill: rgba(255, 255, 255, .25); stroke: rgba(255, 255, 255, .7); }
+.card { border-radius: calc(3.4 * var(--u)); }
+.cards .card:nth-child(odd) { rotate: -3deg; } .cards .card:nth-child(even) { rotate: 3deg; }
+.card.right { box-shadow: 0 0 0 calc(1 * var(--u)) var(--good), var(--flat); }
+.tile { border-radius: calc(3.4 * var(--u)); color: var(--pri); }
+.tile:nth-child(odd) { rotate: -4deg; } .tile:nth-child(even) { rotate: 3deg; }
+.spk { background: var(--acc); color: var(--ink); border: var(--rim); box-shadow: var(--flat); }
+.spk svg { stroke-width: 2.6; }
+.letter-card { border-radius: calc(4 * var(--u)); rotate: -2deg; }
+.lc-up { color: var(--pri); } .lc-lo { color: #ff7eb6; }
+.dots i { background: rgba(255, 255, 255, .25); box-shadow: none; }
+.dots i.on { background: var(--acc); }
+.sort-tag { background: var(--acc); color: var(--ink); border: calc(.6 * var(--u)) solid #fff; box-shadow: var(--flat); font-family: 'Baloo 2'; }
+.ox-b { border-radius: calc(4 * var(--u)); }
+.ox-b.o svg { stroke: var(--good); } .ox-b.x svg { stroke: var(--pri); }
+.ox-b.right.o { background: var(--good); } .ox-b.right.x { background: var(--pri); }
+.trace-box { border-radius: calc(4 * var(--u)); }
+.t-ink path { stroke: var(--pri); } .trace-ch { color: #fff; text-shadow: 0 calc(.8 * var(--u)) 0 rgba(30, 10, 90, .35); }
+.chip { color: #fff; } .chip.lit { background: var(--acc); color: var(--ink); }
+.chip.pic { color: var(--ink); border-radius: calc(2.4 * var(--u)); }
+.chip.pic b, .say-word b { color: #ff7eb6; }
+.say-word { color: #fff; text-shadow: 0 calc(.9 * var(--u)) 0 rgba(30, 10, 90, .35); }
+.say-word b { color: var(--acc); }
+.smic { background: #fff; color: var(--pri); }
+.smic.listen { background: var(--acc); color: var(--ink); }
+.jump { border: var(--rim); box-shadow: var(--flat); }
+.feedback { font-family: var(--disp); font-weight: 400; font-size: calc(4.6 * var(--u)); rotate: -3deg; }
+.feedback.on { animation: slap .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes slap { 0% { transform: scale(1.6) rotate(8deg); } }
+.guide-img { filter: drop-shadow(0 calc(1.2 * var(--u)) 0 rgba(30, 10, 90, .38)); }
+.find-count i { border-color: rgba(255, 255, 255, .6); }
+
+/* ---------------------------------------------------------------- result: badge with rays */
+.result-bg { background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(255, 255, 255, .09) 0 10deg, transparent 10deg 20deg), var(--confetti), var(--bg); background-size: auto, calc(30 * var(--u)) calc(30 * var(--u)), auto; }
+.res-card { border-radius: calc(5 * var(--u)); rotate: -1.5deg; }
+.res-ribbon { font-family: var(--disp); font-weight: 400; font-size: calc(5.6 * var(--u)); background: var(--acc); color: var(--ink); border: calc(.6 * var(--u)) solid #fff; box-shadow: var(--flat); rotate: 2deg; }
+.res-stars svg { stroke: var(--ink); }
+.res-stars i.on { animation: slap .4s cubic-bezier(.3, 1.6, .5, 1); }
+.res-week { background: var(--pri-l); }
+.btn-go { font-family: var(--disp); font-weight: 400; font-size: calc(5 * var(--u)); color: var(--ink); background: var(--acc); border: var(--rim); box-shadow: var(--flat); }

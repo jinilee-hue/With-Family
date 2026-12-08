@@ -1,0 +1,536 @@
+/* Concept B — "Kidzoo" skin for the shared learning screens (#lesson, #result) and the way in (.flow).
+   Learning pages stay WHITE (user rule) but speak Kidzoo: no Tata side panel (Tata only jumps out of the feedback banner),
+   a page header of ← back + left-aligned title + gray instruction, slim orange progress, orange pill buttons, teal for "right",
+   near-black Avenir type, cards with soft warm shadows instead of outlines. */
+body.skin-b .lesson, body.skin-b .result, body.skin-b .flow {
+  --go: #1fa99a; --go-d: #178a7e; --go-l: #e3f6f3;
+  --sel: #eda545; --sel-d: #a8650c; --sel-l: #fff2dd;
+  --s: #ff6b5c; --ink: #1d1b22; --soft: #958c84; --line: #f0e8df; --line-2: #ebe2d8;
+  --b-or: #eda545; --b-or-d: #cc8628; --b-or-l: #fff2dd; --b-teal: #1fa99a; --b-bg: #f3ece6; --b-sh: 0 4px 18px rgba(110, 80, 50, .09);
+  --shadow: 0 4px 18px rgba(110, 80, 50, .09);
+  font-family: 'Avenir Next', 'Nunito', system-ui, sans-serif;
+}
+
+/* ---- page frame: one column, Kidzoo header */
+.skin-b .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 80px minmax(0, 1fr); padding: 0 60px 26px; }
+.skin-b .ltop { grid-column: 1; gap: 14px; }
+.skin-b .guide { display: contents; }
+.skin-b .gcard { display: none; }
+.skin-b #btnExit { width: 52px; height: 52px; border: 0; background: transparent; color: var(--ink); }
+.skin-b #btnExit svg { display: none; }
+.skin-b #btnExit::before { content: ''; width: 30px; height: 30px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.skin-b .prog { max-width: 460px; gap: 8px; }
+.skin-b .pl b { font-weight: 700; font-size: 13px; color: var(--soft); text-transform: uppercase; letter-spacing: .07em; }
+.skin-b .pl span { font-weight: 800; color: var(--b-or); }
+.skin-b .pbar { height: 8px; background: #f4ede5; }
+.skin-b .pbar i { background: var(--b-or); }
+.skin-b .lives { background: var(--b-or-l); }
+/* "Listen again" = a round speaker beside the title */
+.skin-b .listen { position: absolute; right: 60px; top: 92px; z-index: 4; width: 62px; height: 62px; padding: 0; border-radius: 50%; border: 0; background: var(--b-or-l); }
+.skin-b .listen span { display: none; }
+.skin-b .listen svg { width: 28px; height: 28px; stroke: var(--b-or); }
+.skin-b .act { align-items: stretch; padding-top: 2px; }
+.skin-b .ltitle { text-align: left; font-weight: 800; font-size: 40px; letter-spacing: -.015em; padding-right: 90px; }
+.skin-b .lsub { text-align: left; font-weight: 500; font-size: 18px; padding-right: 90px; }
+.skin-b .area, .skin-b .fz, .skin-b .shelf { align-items: center; }
+.skin-b .help { font-weight: 600; }
+
+/* ---- buttons: orange pills, warm round buttons */
+.skin-b .primary { background: var(--b-or); box-shadow: 0 5px 0 var(--b-or-d); letter-spacing: .02em; font-weight: 800; }
+.skin-b .primary:active { box-shadow: 0 2px 0 var(--b-or-d); }
+.skin-b .primary.off { background: #f1ebe4; color: #c3b7a9; box-shadow: 0 5px 0 #e5dcd1; }
+.skin-b .rb { border-color: #efe6dc; color: #7d736a; }
+.skin-b .rb.hint { color: var(--b-or); background: var(--b-or-l); border-color: #ffe0b3; }
+.skin-b .ghostbtn { border-color: #efe6dc; }
+
+/* ---- cards: soft warm shadow, no outline */
+.skin-b .card, .skin-b .pc, .skin-b .ltile, .skin-b .oxb, .skin-b .chip, .skin-b .btile, .skin-b .wcard, .skin-b .rw, .skin-b .gcard2 { border-color: #f3ece4; box-shadow: var(--b-sh); }
+.skin-b .opt.sel { border-color: var(--b-or); box-shadow: 0 0 0 5px var(--b-or-l); }
+.skin-b .tpad { border-color: #f6dfbd; }
+.skin-b .t-guide path { stroke: #fbf0e1; }
+.skin-b .t-line path { stroke: #ebc78f; }
+.skin-b .t-ink path { stroke: var(--b-or); }
+.skin-b .t-ghost { fill: var(--b-or); }
+.skin-b .rw.now { box-shadow: 0 6px 0 #ffe0b3; }
+.skin-b .smic { border-color: #ffe0b3; }
+.skin-b .scard, .skin-b .wc, .skin-b .bask { box-shadow: var(--b-sh); }
+.skin-b .slot { background: #faf6f1; border-color: #eadfd2; }
+.skin-b .blank { background: #faf6f1; border-color: #e5d8c9; }
+.skin-b .dots i.on { background: var(--b-or); }
+.skin-b .pdots i.on { background: var(--b-or); }
+.skin-b .ver.on { border-color: var(--b-or); }
+
+/* ---- feedback banner: teal, Tata jumps out of it */
+.skin-b .fbar { border-radius: 26px; }
+.skin-b .fbar .fb-char { height: 128px; }
+
+/* ---- plan list + result */
+.skin-b .plan { border: 0; box-shadow: var(--b-sh); }
+.skin-b .prow.now { background: var(--b-or-l); box-shadow: inset 0 0 0 2px #ffd9a3; }
+.skin-b .prow.now .ps { background: var(--b-or); }
+.skin-b .prow .pt b { font-weight: 800; }
+.skin-b .res-card { border: 0; box-shadow: 0 16px 44px rgba(110, 80, 50, .12); }
+.skin-b .res-char { background: radial-gradient(circle at 50% 40%, #fff8ee, #ffe8c8); }
+.skin-b .res-title { font-weight: 800; letter-spacing: -.02em; }
+.skin-b .res-week { background: #faf6f1; }
+.skin-b .week-big .wd { background: #f1ebe4; }
+.skin-b .week-big .wd.today { outline-color: var(--b-or); }
+.skin-b .res-next { border-color: #eadfd2; }
+.skin-b .res-next.open { border-color: #ffd9a3; background: var(--b-or-l); }
+.skin-b .res-next.open .lk { background: var(--b-or); }
+.skin-b .res-next .pi { color: var(--b-or); }
+
+/* ================================================================ the way in (splash · login · who · add · load) */
+body.skin-b .flow { background: var(--b-bg); }
+.skin-b .fs h1 { font-weight: 800; letter-spacing: -.02em; }
+.skin-b .fs .lsub { font-weight: 500; }
+.skin-b .flow .primary { background: var(--b-or); box-shadow: 0 5px 0 var(--b-or-d); }
+.skin-b .flow .primary.off { background: #ebe3da; color: #c3b7a9; box-shadow: 0 5px 0 #ddd2c5; }
+
+/* splash: the wordmark pops in letter by letter */
+.skin-b .b-splash { flex-direction: column; align-items: center; justify-content: center; padding: 0; overflow: hidden; }
+.skin-b .bsp-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: -150px; }
+.skin-b .b-splash .wm b { animation: wmpop .55s cubic-bezier(.3, 1.7, .5, 1) both; animation-delay: calc(140ms + var(--i) * 70ms); }
+@keyframes wmpop { 0% { transform: translateY(40px) scale(.3); opacity: 0; } 60% { opacity: 1; } }
+.skin-b .bsp-tag { margin: 0; font-weight: 600; font-size: 22px; color: var(--soft); letter-spacing: .02em; animation: fsin .5s 1s both; }
+.skin-b .b-splash .sp-load { width: 300px; height: 10px; background: #e9dfd4; }
+.skin-b .b-splash .sp-load i { background: var(--b-or); }
+.skin-b .b-go { min-width: 240px; height: 64px; font-size: 24px; letter-spacing: .12em; }
+.skin-b .bsp-art { position: absolute; left: 50%; bottom: -36px; translate: -50% 0; height: 290px; animation: b-rise .8s .5s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes b-rise { 0% { transform: translateY(120px); opacity: 0; } }
+
+/* login (ref ③ middle phone): centred column, white pill fields, wide orange GO, art standing at the bottom */
+.skin-b .b-login { flex-direction: column; align-items: center; justify-content: flex-start; padding: 46px 0 0; overflow: hidden; gap: 0; }
+.skin-b .b-form { position: relative; z-index: 1; width: 460px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+.skin-b .b-form .wm { align-self: center; margin-bottom: 18px; }
+.skin-b .b-pill { border: 0; display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 22px; border-radius: 99px; background: #fff; color: #b9ad9f; box-shadow: var(--b-sh); transition: box-shadow .2s, color .2s; }
+.skin-b .b-pill:focus-within { color: var(--b-or); box-shadow: 0 0 0 3px #ffd9a3, var(--b-sh); }
+.skin-b .b-pill input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-weight: 600; font-size: 18px; color: var(--ink); }
+.skin-b .b-pill input::placeholder { color: #bdb2a6; font-weight: 500; }
+.skin-b .b-pill .eye { color: #bdb2a6; }
+.skin-b .b-pill .eye.on { color: var(--b-or); background: var(--b-or-l); }
+.skin-b .b-row { display: flex; align-items: center; justify-content: space-between; margin: -4px 6px 0; min-height: 22px; }
+.skin-b .b-row .err { margin: 0; padding: 0; min-height: 0; }
+.skin-b .b-forgot { margin-left: auto; font-weight: 700; font-size: 14px; color: var(--ink); }
+.skin-b .b-form .b-go { width: 100%; margin-top: 6px; }
+.skin-b .b-sign { margin: 6px 0 0; text-align: center; font-weight: 700; font-size: 15px; color: var(--ink); }
+.skin-b .b-link { font-weight: 800; color: var(--b-teal); font-size: inherit; }
+.skin-b .b-code { align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft); }
+.skin-b .b-code svg { width: 18px; height: 18px; }
+.skin-b .b-form .code .cells input { border: 0; box-shadow: var(--b-sh); border-radius: 16px; }
+.skin-b .b-form .code .cells input:focus { box-shadow: 0 0 0 3px #ffd9a3; }
+.skin-b .b-login-art { position: absolute; left: 50%; bottom: -40px; translate: -50% 0; height: 250px; pointer-events: none; }
+
+/* who · add · load in the same language */
+.skin-b .wcard2 { border: 0; box-shadow: var(--b-sh); border-radius: 32px; }
+.skin-b .wcard2:hover { border-color: transparent; box-shadow: 0 14px 30px rgba(110, 80, 50, .14); }
+.skin-b .wcard2 b { font-weight: 800; }
+.skin-b .wcard2 .mini { background: #f3ebe2; }
+.skin-b .wcard2 .mini i { background: var(--b-or); }
+.skin-b .wcard2.add { background: transparent; border: 2px dashed #dccfc0; box-shadow: none; }
+.skin-b .wcard2.add .av { background: #fff; color: var(--b-or); }
+.skin-b .wcard2.picked { box-shadow: 0 0 0 6px #ffd9a3; }
+.skin-b .wcard2.just { box-shadow: 0 0 0 4px var(--b-teal); }
+.skin-b .fs-top .hi b { color: var(--ink); }
+.skin-b .bigin input { border: 0; box-shadow: var(--b-sh); border-radius: 99px; }
+.skin-b .bigin input:focus { box-shadow: 0 0 0 4px #ffd9a3, var(--b-sh); }
+.skin-b .buddy { border: 0; box-shadow: var(--b-sh); }
+.skin-b .buddy.on { box-shadow: 0 0 0 4px var(--b-or), var(--b-sh); }
+.skin-b .fs-btns .ghostbtn { border: 0; box-shadow: var(--b-sh); }
+.skin-b .ld-dots i { background: var(--b-or); } .skin-b .ld-dots i:nth-child(2) { background: var(--b-teal); } .skin-b .ld-dots i:nth-child(3) { background: #ff5c8a; }
+.skin-b .load b { font-weight: 800; }
+.skin-b .code .b-go { min-width: 0; width: auto; height: 56px; padding: 0 24px; font-size: 18px; letter-spacing: .08em; }
+.skin-b .code .cells input { height: 56px; }
+
+/* ================================================================ ROUND 2 (user: "ui 구성 … 더 다르게") — B = an immersive picture-book page.
+   No top bar: only the back arrow (+ small stars). Progress = numbered page dots at the bottom centre (Kidzoo's Reading page).
+   The main action = a round orange arrow at the bottom-right (turn the page; a round check for Check). Speaker · retry · hint =
+   small round buttons at the bottom-left. A right answer = a sticker stamped at the top-middle (not a bar). Plan = big numbered
+   cards in a row. Result = a full-screen celebration on cream. Same shared markup — rearranged here. */
+.skin-b .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 84px minmax(0, 1fr); padding: 0 60px 0; }
+.skin-b .act { position: static; padding-bottom: 132px; }
+.skin-b .prog { display: none; }
+.skin-b .lives { height: 34px; padding: 0 10px; } .skin-b .lives i { width: 20px; height: 20px; }
+/* page dots (#ldots) — numbers in circles, the current one orange */
+.skin-b #ldots { display: flex; position: absolute; left: 50%; bottom: 44px; translate: -50% 0; z-index: 3; gap: 6px; }
+.skin-b #ldots i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 15px; color: #cdbfb0;
+  transition: background-color .3s, color .3s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.skin-b #ldots i.done { color: var(--ink); }
+.skin-b #ldots i.now { background: var(--b-or); color: #fff; transform: scale(1.12); box-shadow: 0 4px 10px rgba(237, 165, 69, .4); }
+.skin-b #lesson.free #ldots { display: none; }
+/* the round controls */
+.skin-b .bot { display: contents; }
+.skin-b #btnMain { position: absolute; right: 56px; bottom: 26px; z-index: 4; width: 104px; height: 104px; min-width: 0; padding: 0; border-radius: 50%;
+  box-shadow: 0 7px 0 var(--b-or-d), 0 14px 26px rgba(204, 134, 40, .25); }
+.skin-b #btnMain span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skin-b #btnMain svg { width: 46px; height: 46px; stroke-width: 3; }
+.skin-b #btnMain:not(.off) svg { animation: b-nudge 1.6s ease-in-out infinite; }
+@keyframes b-nudge { 0%, 60%, 100% { transform: none; } 75% { transform: translateX(5px); } }
+.skin-b #btnMain.off { background: #f3ede6; color: #d0c4b6; box-shadow: 0 7px 0 #e7ddd1; }
+.skin-b #btnMain.off svg { animation: none; }
+.skin-b .listen, .skin-b #btnLeft, .skin-b #btnHint { position: absolute; bottom: 46px; z-index: 4; width: 66px; height: 66px; padding: 0; border-radius: 50%; }
+.skin-b .listen { left: 56px; top: auto; right: auto; border: 0; background: var(--b-or-l); box-shadow: var(--b-sh); }
+.skin-b .listen svg { width: 30px; height: 30px; }
+.skin-b #btnLeft { left: 136px; background: #fff; border: 0; box-shadow: var(--b-sh); }
+.skin-b #btnHint { left: 216px; border: 0; box-shadow: var(--b-sh); }
+.skin-b #btnLeft.gone ~ #btnHint { left: 136px; }
+.skin-b .rb svg { width: 28px; height: 28px; }
+.skin-b .help { position: absolute; left: 50%; bottom: 96px; translate: -50% 0; z-index: 3; margin: 0; white-space: nowrap; font-weight: 600; font-size: 15px; }
+.skin-b .ltitle, .skin-b .lsub { padding-right: 0; }
+/* a right answer = a sticker stamped at the top-middle; a wrong one = a smaller peach sticker */
+.skin-b .fbar { left: 50%; top: 186px; bottom: auto; width: auto; max-width: 600px; height: auto; min-height: 96px; padding: 16px 40px 16px 18px; gap: 16px;
+  border-radius: 40px; border: 6px solid #fff; background: var(--b-teal); translate: -50% 0; rotate: -4deg; z-index: 6;
+  box-shadow: 0 16px 34px rgba(23, 138, 126, .32); transform: scale(.25); opacity: 0;
+  transition: transform .5s cubic-bezier(.3, 1.9, .5, 1), opacity .18s; }
+.skin-b .fbar.on { transform: none; opacity: 1; }
+.skin-b .fbar::before { content: ''; position: absolute; inset: -22px; border-radius: 60px; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #ffd15c 0 5px, transparent 6px) 6% 18% / 16px 16px no-repeat, radial-gradient(circle, #ff8fb0 0 4px, transparent 5px) 96% 10% / 14px 14px no-repeat,
+    radial-gradient(circle, #ffd15c 0 4px, transparent 5px) 90% 92% / 12px 12px no-repeat, radial-gradient(circle, #8fd3ff 0 4px, transparent 5px) 2% 86% / 12px 12px no-repeat; }
+.skin-b .fbar.on::before { animation: b-spark .7s .15s ease-out both; }
+@keyframes b-spark { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } 100% { opacity: 1; transform: scale(1.08); } }
+.skin-b .fbar .bi { width: 64px; height: 64px; background: #fff; }
+.skin-b .fbar .bi svg { stroke: var(--b-teal); width: 36px; height: 36px; stroke-width: 3.4; }
+.skin-b .fbar b { font-size: 46px; font-weight: 800; letter-spacing: -.01em; }
+.skin-b .fbar span { font-size: 17px; font-weight: 700; }
+.skin-b .fbar .fb-char { right: -112px; bottom: -46px; height: 160px; rotate: 6deg; }
+.skin-b .fbar.bad { background: #ff8a5c; min-height: 70px; padding: 10px 28px 10px 12px; rotate: 3deg; box-shadow: 0 12px 26px rgba(224, 104, 58, .28); }
+.skin-b .fbar.bad .bi { width: 48px; height: 48px; } .skin-b .fbar.bad .bi svg { stroke: #ff8a5c; width: 28px; height: 28px; }
+.skin-b .fbar.bad b { font-size: 30px; }
+.skin-b .fbar.skip { background: #8a93b8; min-height: 70px; padding: 10px 28px 10px 12px; rotate: 3deg; box-shadow: none; }
+.skin-b .fbar.skip b { font-size: 30px; } .skin-b .fbar.skip .bi svg { stroke: #8a93b8; }
+.skin-b .lesson.fb .area { padding-bottom: 0; }
+/* plan = big numbered cards in a row + an orange pill (not the round arrow) */
+.skin-b .plan { flex-direction: row; align-items: stretch; width: auto; padding: 0; gap: 26px; background: none; border: 0; box-shadow: none; }
+.skin-b .prow { position: relative; width: 260px; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 30px 20px 26px; border-radius: 34px; background: #fff; box-shadow: var(--b-sh); text-align: center; opacity: 1; }
+.skin-b .prow .pi { width: 128px; height: 128px; border-radius: 50%; }
+.skin-b .prow .pi svg { width: 56px; height: 56px; stroke-width: 1.8; }
+.skin-b .prow .pt b { font-size: 24px; font-weight: 800; }
+.skin-b .prow .pt small { font-size: 15px; }
+.skin-b .prow .ps { position: absolute; left: 18px; top: 18px; width: 46px; height: 46px; font-size: 21px; background: #f6f0e9; color: #b9ab9b; }
+.skin-b .prow.now { background: #fff; box-shadow: 0 0 0 5px var(--b-or), 0 18px 34px rgba(237, 165, 69, .28); transform: translateY(-10px); }
+.skin-b .prow.now .pi { background: var(--b-or-l); color: var(--b-or); }
+.skin-b .prow.now .ps { background: var(--b-or); color: #fff; }
+.skin-b .prow.done .ps { background: var(--b-teal); color: #fff; }
+.skin-b .prow.later { opacity: .7; }
+.skin-b #lesson[data-mode="quiz"] .lstage:has(.area .plan) #btnMain { left: 50%; right: auto; bottom: 40px; translate: -50% 0; width: auto; min-width: 280px; height: 74px;
+  padding: 0 36px; border-radius: 99px; font-size: 22px; }
+.skin-b #lesson[data-mode="quiz"] .lstage:has(.area .plan) #btnMain span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.skin-b #lesson[data-mode="quiz"] .lstage:has(.area .plan) #btnMain svg { width: 26px; height: 26px; }
+.skin-b #lesson[data-mode="quiz"] .lstage:has(.area .plan) #ldots { visibility: hidden; }
+/* result = a full-screen celebration on cream: Tata with Bobo and Nunu, big bouncing stars, the week + up next side by side */
+.skin-b .result { background: radial-gradient(760px 520px at 50% 34%, #fffdf9 0%, #fbf4ec 45%, #f3ece6 100%); }
+.skin-b .result::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .7;
+  background: radial-gradient(circle, #ffd15c 0 5px, transparent 6px) 12% 22% / 22px 22px no-repeat, radial-gradient(circle, #ff8fb0 0 6px, transparent 7px) 86% 18% / 24px 24px no-repeat,
+    radial-gradient(circle, #8fd3ff 0 5px, transparent 6px) 8% 70% / 22px 22px no-repeat, radial-gradient(circle, #9fe0b8 0 6px, transparent 7px) 92% 66% / 24px 24px no-repeat,
+    radial-gradient(circle, #ffd15c 0 4px, transparent 5px) 30% 8% / 18px 18px no-repeat, radial-gradient(circle, #ff8fb0 0 4px, transparent 5px) 70% 88% / 18px 18px no-repeat; }
+.skin-b .rstage { gap: 22px; }
+.skin-b .res-card { position: relative; width: 940px; margin-top: 0; padding: 0; gap: 0; background: none; border: 0; box-shadow: none;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "char char" "title title" "sub sub" "stars stars" "week next"; column-gap: 18px; row-gap: 6px; justify-items: center; }
+.skin-b .res-char { grid-area: char; width: 230px; height: 230px; margin: 0; border: 0; box-shadow: none; background: radial-gradient(circle, #fff 0 64%, rgba(255, 255, 255, 0) 66%); }
+.skin-b .res-char .tata { height: 250px; margin-bottom: 4px; }
+.skin-b .res-card::before, .skin-b .res-card::after { content: ''; position: absolute; top: 34px; width: 190px; height: 200px; background: center bottom / contain no-repeat; animation: b-hop 1.1s ease-in-out infinite alternate; }
+.skin-b .res-card::before { left: calc(50% - 330px); background-image: url('../assets/img/chars/bobo-jump.webp'); }
+.skin-b .res-card::after { right: calc(50% - 330px); background-image: url('../assets/img/chars/nunu-jump.webp'); animation-delay: .55s; }
+@keyframes b-hop { 0% { transform: translateY(10px) rotate(-3deg); } 100% { transform: translateY(-14px) rotate(3deg); } }
+.skin-b .res-title { grid-area: title; margin-top: 6px; font-size: 66px; font-weight: 800; letter-spacing: -.02em; }
+.skin-b .res-sub { grid-area: sub; font-size: 20px; font-weight: 600; }
+.skin-b .res-stars { grid-area: stars; gap: 26px; margin: 18px 0 14px; }
+.skin-b .res-stars i { width: 116px; height: 116px; }
+.skin-b .res-stars i:nth-child(2) { width: 148px; height: 148px; translate: 0 -18px; }
+.skin-b .res-stars i.on { animation: starin .55s cubic-bezier(.3, 1.8, .5, 1), b-sbob 1.8s 1.2s ease-in-out infinite; }
+.skin-b .res-stars i.on:nth-child(2) { animation-delay: 0s, 1.5s; } .skin-b .res-stars i.on:nth-child(3) { animation-delay: 0s, 1.8s; }
+@keyframes b-sbob { 50% { transform: translateY(-10px) rotate(-6deg) scale(1.04); } }
+.skin-b .res-week { grid-area: week; justify-self: stretch; background: #fff; box-shadow: var(--b-sh); border-radius: 24px; }
+.skin-b .res-next { grid-area: next; justify-self: stretch; background: #fff; border: 0; box-shadow: var(--b-sh); border-radius: 24px; }
+.skin-b .res-next.open { background: #fff; box-shadow: 0 0 0 3px var(--b-or), var(--b-sh); }
+.skin-b .res-card:has(.res-next.gone) .res-week { grid-column: 1 / -1; justify-self: center; width: 520px; }
+.skin-b .res-btns { gap: 18px; }
+.skin-b .res-btns .primary { min-width: 300px; height: 70px; font-size: 21px; }
+.skin-b .res-btns .ghostbtn { height: 70px; padding: 0 30px; border: 0; background: #fff; box-shadow: var(--b-sh); }
+.skin-b #lesson[data-mode="shelf"] .act { padding-bottom: 156px; }
+
+/* ================================================================ ROUND 3 — one tidy header row (user: "학습에 타이틀과 이전가기 버튼 그리고 위에 별
+   이런게 ui 가 다 정리가 안되어보이는거야"). Back · (stop name over) title + instruction · For parents · stars on ONE row, sharing a centre
+   line, the title block starting right after the back button; the content column under it (same 60 px side edges). Page dots + the round
+   arrow stay (picture book). */
+.skin-b .lstage { grid-template-rows: 116px minmax(0, 1fr); }
+.skin-b .ltop { align-items: center; gap: 12px; padding-top: 4px; }
+.skin-b #btnExit { width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: var(--b-sh); }
+.skin-b #btnExit::before { width: 26px; height: 26px; }
+.skin-b .prog { display: block; position: absolute; left: 136px; top: 18px; right: 420px; max-width: none; gap: 0; }
+.skin-b .prog .pbar { display: none; }
+.skin-b .pl { font-size: 13px; }
+.skin-b .pl b { font-weight: 800; font-size: 13px; color: var(--b-or); letter-spacing: .08em; }
+.skin-b .pl span { display: none; }
+.skin-b .ltitle { position: absolute; left: 136px; right: 420px; top: 34px; margin: 0; min-height: 0; text-align: left; font-size: 34px; font-weight: 800; line-height: 1.15;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0; }
+.skin-b .lsub { position: absolute; left: 136px; right: 420px; top: 78px; margin: 0; min-height: 0; text-align: left; font-size: 16px; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0; }
+.skin-b #btnParent { margin-left: auto; height: 48px; padding: 0 18px 0 14px; border: 0; background: var(--b-or-l); box-shadow: none; font-family: var(--b-font); font-weight: 800; font-size: 15px; color: var(--b-ink); }
+.skin-b #btnParent svg { stroke: var(--b-or); }
+.skin-b .lives { margin-left: 0; height: 48px; padding: 0 14px; background: #fff; box-shadow: var(--b-sh); }
+.skin-b .lives i { width: 24px; height: 24px; }
+.skin-b #lesson.free .ltitle, .skin-b #lesson.free .lsub { right: 140px; }
+.skin-b .act { padding-top: 0; }
+/* the plan screen: the cards centred under the header, the goal line for parents under them */
+.skin-b .plan-goal { justify-content: center; margin-top: 18px; padding: 12px 18px; border-radius: 18px; background: var(--b-or-l); color: #5d554e; max-width: 760px; }
+.skin-b .plan-goal span { color: var(--b-or-d); }
+/* For parents panel in B's language */
+.skin-b .psheet { background: #fffdf9; box-shadow: -18px 0 50px rgba(110, 80, 50, .18); }
+.skin-b .ps-head { border-bottom-color: #f0e8df; }
+.skin-b .ps-ic { background: var(--b-or-l); color: var(--b-or); }
+.skin-b .ps-body h4 { color: var(--b-or-d); }
+.skin-b .ps-help { background: var(--b-or-l); border-color: #ffd9a3; } .skin-b .ps-help h4 { color: var(--b-or-d); }
+.skin-b .ps-words button, .skin-b .rp-miss button { background: var(--b-or-l); color: var(--b-or-d); }
+.skin-b .ps-parts li.done { color: var(--b-teal); }
+/* result: the parent line spans the grid; stars a little smaller so it all fits the 800 px stage */
+.skin-b .res-card { grid-template-areas: "char char" "title title" "sub sub" "stars stars" "week next" "parent parent"; }
+.skin-b .res-parent { grid-area: parent; justify-self: center; width: 760px; margin-top: 10px; background: #fff; border: 0; box-shadow: var(--b-sh); }
+.skin-b .res-char { width: 200px; height: 200px; } .skin-b .res-char .tata { height: 220px; }
+.skin-b .res-title { font-size: 58px; }
+.skin-b .res-stars { margin: 12px 0 10px; }
+.skin-b .res-stars i { width: 100px; height: 100px; } .skin-b .res-stars i:nth-child(2) { width: 128px; height: 128px; translate: 0 -14px; }
+.skin-b .res-card::before, .skin-b .res-card::after { top: 20px; height: 180px; }
+.skin-b #lesson.no-lives .lives { display: none; }
+.skin-b #lesson.b-same .prog { visibility: hidden; }
+.skin-b #lesson.b-same .ltitle { top: 26px; } .skin-b #lesson.b-same .lsub { top: 70px; }
+
+/* ================================================================ ROUND 4 — phones. Landscape (body.phone-land, 600-high stage scaled ~0.63–0.72): one column
+   again (the shared phone-land rule asks for a 230 px side column, B has none — overridden here), a lower header row, every tap
+   target ≥ 70 px on the stage (≥ 44 px on screen), the result in two columns so it fits. Portrait (body.phone-portrait): the way in
+   in one column with the wordmark sized to the phone; child screens are under the shared turn-your-phone card. */
+body.phone-land.skin-b .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 100px minmax(0, 1fr); padding: 0 44px; }
+body.phone-land.skin-b .ltop { padding-top: 0; gap: 12px; }
+body.phone-land.skin-b #btnExit { width: 72px; height: 72px; }
+body.phone-land.skin-b .prog { left: 136px; top: 12px; right: 400px; }
+body.phone-land.skin-b .ltitle { left: 136px; right: 400px; top: 28px; font-size: 30px; }
+body.phone-land.skin-b .lsub { left: 136px; right: 400px; top: 66px; font-size: 15px; }
+body.phone-land.skin-b #lesson.b-same .ltitle { top: 20px; } body.phone-land.skin-b #lesson.b-same .lsub { top: 58px; }
+body.phone-land.skin-b #lesson.free .ltitle, body.phone-land.skin-b #lesson.free .lsub { right: 120px; }
+body.phone-land.skin-b #btnParent { height: 70px; padding: 0 22px 0 16px; font-size: 16px; }
+body.phone-land.skin-b .lives { height: 56px; }
+body.phone-land.skin-b .act { padding-bottom: 122px; }
+body.phone-land.skin-b #btnMain { right: 40px; bottom: 14px; width: 108px; height: 108px; }
+body.phone-land.skin-b .listen, body.phone-land.skin-b #btnLeft, body.phone-land.skin-b #btnHint { width: 78px; height: 78px; bottom: 24px; }
+body.phone-land.skin-b .listen { left: 44px; }
+body.phone-land.skin-b #btnLeft { left: 134px; }
+body.phone-land.skin-b #btnHint { left: 224px; }
+body.phone-land.skin-b #btnLeft.gone ~ #btnHint { left: 134px; }
+body.phone-land.skin-b #ldots { bottom: 42px; }
+body.phone-land.skin-b .help { bottom: 108px; font-size: 14px; }
+/* taps inside the activity (the shared phone-land zoom .8 shrinks the activity) */
+body.phone-land.skin-b .tile { width: 94px; height: 94px; font-size: 50px; }
+body.phone-land.skin-b .slot, body.phone-land.skin-b .slot .tile { width: 98px; height: 98px; }
+body.phone-land.skin-b .area .say { width: 88px; height: 88px; }
+body.phone-land.skin-b .area .say svg { width: 38px; height: 38px; }
+body.phone-land.skin-b .ver { padding: 8px 20px 8px 8px; font-size: 17px; }
+body.phone-land.skin-b .ver img { width: 76px; height: 50px; }
+/* plan: smaller cards so the pill and the parent line fit */
+body.phone-land.skin-b .plan { gap: 20px; }
+body.phone-land.skin-b .prow { width: 236px; min-height: 236px; padding: 22px 16px 18px; gap: 10px; }
+body.phone-land.skin-b .prow .pi { width: 100px; height: 100px; }
+body.phone-land.skin-b .prow .pt b { font-size: 22px; }
+body.phone-land.skin-b .plan-goal { margin-top: 10px; padding: 10px 16px; font-size: 14px; }
+body.phone-land.skin-b #lesson[data-mode="quiz"] .lstage:has(.area .plan) #btnMain { bottom: 16px; height: 76px; }
+/* the right-answer sticker sits just under the header */
+body.phone-land.skin-b .fbar { top: 92px; min-height: 84px; padding: 12px 34px 12px 14px; }
+body.phone-land.skin-b .fbar b { font-size: 38px; }
+body.phone-land.skin-b .fbar .bi { width: 56px; height: 56px; }
+body.phone-land.skin-b .fbar .fb-char { height: 136px; right: -96px; bottom: -38px; }
+body.phone-land.skin-b .fbar.bad b, body.phone-land.skin-b .fbar.skip b { font-size: 26px; }
+body.phone-land.skin-b #lesson[data-mode="shelf"] .act { padding-bottom: 126px; }
+/* result: Tata (with Bobo and Nunu) on the left, the title and stars beside it, the week / up next and the parent line under */
+body.phone-land.skin-b .rstage { gap: 14px; }
+body.phone-land.skin-b .res-card { width: 1000px; grid-template-columns: 250px 1fr 1fr; justify-items: start; column-gap: 22px; row-gap: 4px;
+  grid-template-areas: "char title title" "char sub sub" "char stars stars" "week week next" "parent parent parent"; }
+body.phone-land.skin-b .res-char { width: 186px; height: 186px; justify-self: center; align-self: center; }
+body.phone-land.skin-b .res-char .tata { height: 202px; }
+body.phone-land.skin-b .res-title { font-size: 50px; margin: 0; }
+body.phone-land.skin-b .res-sub { font-size: 18px; }
+body.phone-land.skin-b .res-stars { margin: 6px 0 4px; gap: 18px; }
+body.phone-land.skin-b .res-stars i { width: 84px; height: 84px; } body.phone-land.skin-b .res-stars i:nth-child(2) { width: 104px; height: 104px; translate: 0 -10px; }
+body.phone-land.skin-b .res-week, body.phone-land.skin-b .res-next { justify-self: stretch; margin-top: 6px; }
+body.phone-land.skin-b .res-parent { justify-self: stretch; width: auto; margin-top: 6px; }
+body.phone-land.skin-b .res-card:has(.res-next.gone) .res-week { grid-column: 1 / -1; width: auto; justify-self: stretch; }
+body.phone-land.skin-b .res-card::before, body.phone-land.skin-b .res-card::after { top: 112px; width: 100px; height: 108px; }
+body.phone-land.skin-b .res-card::before { left: -6px; } body.phone-land.skin-b .res-card::after { left: 150px; right: auto; }
+body.phone-land.skin-b .res-btns .primary { height: 72px; min-width: 280px; }
+body.phone-land.skin-b .res-btns .ghostbtn { height: 72px; }
+/* the For-parents sheet (full width on phones — shared): bigger taps */
+body.phone-land.skin-b #psClose { width: 72px; height: 72px; }
+body.phone-land.skin-b .ps-words button { height: 68px; padding: 0 22px; font-size: 21px; }
+body.phone-land.skin-b .ps-body p { font-size: 17px; }
+body.phone-land.skin-b .rp-miss button { height: 56px; }
+/* the way in on a landscape phone */
+body.phone-land.skin-b .bsp-in { margin-top: -120px; gap: 16px; }
+body.phone-land.skin-b .b-splash .wm.xl { font-size: 84px; }
+body.phone-land.skin-b .bsp-art { height: 210px; bottom: -24px; }
+body.phone-land.skin-b .b-login { padding-top: 26px; }
+body.phone-land.skin-b .b-form { gap: 12px; }
+body.phone-land.skin-b .b-form .wm.lg { font-size: 46px; margin-bottom: 8px; }
+body.phone-land.skin-b .b-pill { height: 72px; }
+body.phone-land.skin-b .b-form .b-go { height: 72px; }
+body.phone-land.skin-b .b-login-art { left: auto; right: 40px; translate: 0 0; height: 230px; bottom: -20px; }
+body.phone-land.skin-b .b-forgot, body.phone-land.skin-b .b-link, body.phone-land.skin-b .b-code { min-height: 70px; display: inline-flex; align-items: center; padding: 0 10px; }
+body.phone-land.skin-b .b-pill .eye { width: 70px; height: 70px; }
+body.phone-land.skin-b .b-go { height: 72px; min-width: 260px; }
+
+/* ---------------- portrait phone: the way in in one column */
+body.phone-portrait.skin-b .b-splash .wm.xl { font-size: 58px; }
+body.phone-portrait.skin-b .bsp-in { margin-top: -170px; gap: 18px; width: 100%; }
+body.phone-portrait.skin-b .bsp-tag { font-size: 18px; text-align: center; }
+body.phone-portrait.skin-b .b-splash .sp-load { width: 80%; }
+body.phone-portrait.skin-b .bsp-art { height: 210px; bottom: -20px; }
+body.phone-portrait.skin-b .b-form .wm.lg { font-size: 46px; margin-bottom: 10px; }
+body.phone-portrait.skin-b .b-login-art { height: 180px; bottom: -22px; }
+body.phone-portrait.skin-b .b-forgot, body.phone-portrait.skin-b .b-link, body.phone-portrait.skin-b .b-code { min-height: 50px; display: inline-flex; align-items: center; padding: 0 8px; }
+body.phone-portrait.skin-b .b-sign { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 2px; margin-top: 0; }
+body.phone-portrait.skin-b .b-row { margin-top: -8px; }
+body.phone-portrait.skin-b .b-pill .eye { width: 50px; height: 50px; }
+body.phone-portrait.skin-b .fs-top .link { min-height: 50px; padding: 0 6px; }
+body.phone-land.skin-b #btnParent { height: 72px; }
+body.phone-land.skin-b .area .say { width: 92px; height: 92px; }
+body.phone-land.skin-b .ps-words button { height: 72px; }
+body.phone-land.skin-b .b-forgot, body.phone-land.skin-b .b-link, body.phone-land.skin-b .b-code, body.phone-land.skin-b .b-pill .eye { min-height: 72px; }
+body.phone-land.skin-b .b-pill .eye { width: 72px; height: 72px; }
+.skin-b .b-pill input { align-self: stretch; }
+/* landscape phone login: the form on the left, the friends standing on the right (they covered the sign-up line on narrow phones) */
+body.phone-land.skin-b .b-login { align-items: flex-start; padding-left: 96px; }
+body.phone-land.skin-b .b-login-art { right: 56px; height: 250px; }
+
+/* ================================================================ ROUND 5 — portrait phone (body.phone-portrait: a 430-wide stage, ~765–930 high).
+   The same immersive picture-book page, stacked: row 1 = back · stop name · For parents (icon) · stars; the title + instruction under it
+   (left, up to two lines); the activity; the numbered page dots; at the bottom the small round buttons (left) and the round orange arrow
+   (right). The right-answer sticker is stamped under the title, plan cards stack, the result is one column on cream (scrolls if short). */
+body.phone-portrait.skin-b .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 68px minmax(0, 1fr); padding: 0 16px; }
+body.phone-portrait.skin-b .ltop { padding-top: 6px; gap: 8px; }
+body.phone-portrait.skin-b #btnExit { width: 52px; height: 52px; }
+body.phone-portrait.skin-b .prog { left: 80px; right: 156px; top: 28px; }
+body.phone-portrait.skin-b .pl b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.phone-portrait.skin-b #btnParent { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
+body.phone-portrait.skin-b .lives { height: 44px; padding: 0 10px; }
+body.phone-portrait.skin-b .ltitle, body.phone-portrait.skin-b .lsub { position: static; white-space: normal; text-align: left; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+body.phone-portrait.skin-b .ltitle { font-size: 26px; line-height: 1.15; }
+body.phone-portrait.skin-b .lsub { margin-top: 4px; font-size: 15px; line-height: 1.35; }
+body.phone-portrait.skin-b .act { padding: 6px 0 176px; }
+body.phone-portrait.skin-b #lesson[data-mode="shelf"] .act { padding-bottom: 176px; }
+body.phone-portrait.skin-b #lesson.free .act, body.phone-portrait.skin-b .lstage:has(#ldots:empty) .act { padding-bottom: 136px; }
+/* bottom: small round buttons on the left, the round arrow on the right, the page dots (and the help line) above them */
+body.phone-portrait.skin-b #btnMain { right: 16px; bottom: 18px; width: 88px; height: 88px; }
+body.phone-portrait.skin-b #btnMain svg { width: 40px; height: 40px; }
+body.phone-portrait.skin-b .listen, body.phone-portrait.skin-b #btnLeft, body.phone-portrait.skin-b #btnHint { width: 58px; height: 58px; bottom: 33px; }
+body.phone-portrait.skin-b .listen { left: 16px; }
+body.phone-portrait.skin-b #btnLeft { left: 84px; }
+body.phone-portrait.skin-b #btnHint { left: 152px; }
+body.phone-portrait.skin-b #btnLeft.gone ~ #btnHint { left: 84px; }
+body.phone-portrait.skin-b .rb svg { width: 26px; height: 26px; }
+body.phone-portrait.skin-b #ldots { bottom: 124px; gap: 4px; max-width: calc(100% - 32px); }
+body.phone-portrait.skin-b #ldots i { width: 32px; height: 32px; font-size: 14px; }
+body.phone-portrait.skin-b .help { bottom: 162px; width: calc(100% - 32px); white-space: normal; text-align: center; font-size: 14px; line-height: 1.35; }
+body.phone-portrait.skin-b #lesson.free .help, body.phone-portrait.skin-b .lstage:has(#ldots:empty) .help { bottom: 120px; }
+/* the right-answer sticker, stamped over the top of the activity */
+body.phone-portrait.skin-b .fbar { top: 140px; bottom: auto; width: calc(100% - 64px); max-width: none; height: auto; min-height: 84px; padding: 12px 26px 12px 14px; gap: 12px;
+  border-width: 5px; border-radius: 32px; }
+body.phone-portrait.skin-b .fbar .bi { width: 54px; height: 54px; } body.phone-portrait.skin-b .fbar .bi svg { width: 30px; height: 30px; }
+body.phone-portrait.skin-b .fbar b { font-size: 34px; }
+body.phone-portrait.skin-b .fbar span { font-size: 15px; }
+body.phone-portrait.skin-b .fbar .fb-char { height: 110px; right: -22px; bottom: -40px; }
+body.phone-portrait.skin-b .fbar.bad, body.phone-portrait.skin-b .fbar.skip { min-height: 64px; padding: 8px 22px 8px 10px; }
+body.phone-portrait.skin-b .fbar.bad .bi, body.phone-portrait.skin-b .fbar.skip .bi { width: 44px; height: 44px; }
+body.phone-portrait.skin-b .fbar.bad b, body.phone-portrait.skin-b .fbar.skip b { font-size: 24px; }
+body.phone-portrait.skin-b .lesson.fb .area { padding-bottom: 0; }
+/* plan: the numbered cards stacked (picture left, page number right); the orange pill beside the speaker */
+body.phone-portrait.skin-b .plan { flex-direction: column; width: 100%; gap: 12px; }
+body.phone-portrait.skin-b .prow { width: 100%; min-height: 0; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 12px 14px; border-radius: 26px; text-align: left; }
+body.phone-portrait.skin-b .prow .pi { width: 66px; height: 66px; flex: none; }
+body.phone-portrait.skin-b .prow .pi svg { width: 32px; height: 32px; }
+body.phone-portrait.skin-b .prow .pt { flex: 1; min-width: 0; }
+body.phone-portrait.skin-b .prow .pt b { font-size: 20px; }
+body.phone-portrait.skin-b .prow .pt small { font-size: 14px; }
+body.phone-portrait.skin-b .prow .ps { position: static; flex: none; width: 40px; height: 40px; font-size: 18px; }
+body.phone-portrait.skin-b .prow.now { transform: none; box-shadow: 0 0 0 4px var(--b-or), 0 12px 26px rgba(237, 165, 69, .24); }
+body.phone-portrait.skin-b .plan-goal { margin-top: 14px; max-width: none; width: 100%; }
+body.phone-portrait.skin-b .lstage:has(.area .plan) .act { padding-bottom: 100px; }
+body.phone-portrait.skin-b #lesson[data-mode="quiz"] .lstage:has(.area .plan) #btnMain { left: 16px; right: 16px; bottom: 22px; translate: none; width: auto; min-width: 0; height: 64px; padding: 0 20px; font-size: 19px; }
+body.phone-portrait.skin-b #lesson[data-mode="quiz"] .lstage:has(.area .plan):not(:has(.listen.gone)) #btnMain { left: 88px; }
+body.phone-portrait.skin-b .lstage:has(.area .plan) .listen { bottom: 25px; }
+/* the For-parents sheet (full width — shared): a big close button */
+body.phone-portrait.skin-b #psClose { width: 54px; height: 54px; }
+body.phone-portrait.skin-b .ps-words button { height: 52px; padding: 0 18px; font-size: 18px; }
+body.phone-portrait.skin-b .area .say, body.phone-portrait.skin-b .psheet .say { width: 54px; height: 54px; }
+/* result: one column — Bobo, Tata and Nunu, the title, the stars, this week, up next, the parent line; buttons under; scrolls if short */
+body.phone-portrait.skin-b .rstage { justify-content: flex-start; overflow-y: auto; scrollbar-width: none; padding: 24px 16px; gap: 16px; }
+body.phone-portrait.skin-b .res-card { margin-top: auto; width: 100%; padding: 0; grid-template-columns: minmax(0, 1fr); row-gap: 6px;
+  grid-template-areas: "char" "title" "sub" "stars" "week" "next" "parent"; }
+body.phone-portrait.skin-b .res-char { width: 170px; height: 170px; margin: 0; } body.phone-portrait.skin-b .res-char .tata { height: 186px; }
+body.phone-portrait.skin-b .res-card::before, body.phone-portrait.skin-b .res-card::after { top: 54px; width: 100px; height: 112px; }
+body.phone-portrait.skin-b .res-card::before { left: calc(50% - 196px); } body.phone-portrait.skin-b .res-card::after { right: calc(50% - 196px); }
+body.phone-portrait.skin-b .res-title { font-size: 40px; margin-top: 4px; text-align: center; }
+body.phone-portrait.skin-b .res-sub { font-size: 17px; text-align: center; }
+body.phone-portrait.skin-b .res-stars { margin: 10px 0 6px; gap: 14px; }
+body.phone-portrait.skin-b .res-stars i { width: 72px; height: 72px; } body.phone-portrait.skin-b .res-stars i:nth-child(2) { width: 92px; height: 92px; translate: 0 -10px; }
+body.phone-portrait.skin-b .res-week, body.phone-portrait.skin-b .res-next, body.phone-portrait.skin-b .res-parent { justify-self: stretch; width: auto; }
+body.phone-portrait.skin-b .res-card:has(.res-next.gone) .res-week { grid-column: 1; width: auto; justify-self: stretch; }
+body.phone-portrait.skin-b .res-parent { margin-top: 4px; }
+body.phone-portrait.skin-b .res-btns { margin-bottom: auto; width: 100%; gap: 12px; }
+body.phone-portrait.skin-b .res-btns .primary { min-width: 0; height: 62px; font-size: 19px; }
+body.phone-portrait.skin-b .res-btns .ghostbtn { height: 62px; padding: 0 18px; }
+
+/* ================================================================ ROUND 5 — the start guide for parents (.fs.pguide, startflow.js · ?at=guide), all sizes:
+   a picture book on cream — a white tilted page for each picture, numbered page dots (the current one orange), the page turns in from
+   the right, the four parts of a step in B's letter colours pop in one by one, an orange pill to turn the page. */
+.skin-b .pguide { background: var(--b-bg); }
+.skin-b .gd-tag { height: 48px; padding: 0 18px 0 14px; background: #fff; color: var(--ink); box-shadow: var(--b-sh); font-family: 'Avenir Next', 'Nunito', 'Apple SD Gothic Neo', sans-serif; font-weight: 800; }
+.skin-b .gd-tag svg { color: var(--b-or); stroke: var(--b-or); }
+.skin-b #gdSkip { min-height: 48px; padding: 0 16px; border-radius: 99px; font-weight: 800; font-size: 16px; color: var(--b-teal); }
+.skin-b .gd-slide h1 { font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.skin-b .gd-slide p { color: #6f665e; }
+.skin-b .gd-slide.on { animation: b-turn .55s cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes b-turn { 0% { opacity: 0; transform: translateX(80px) rotate(2.5deg); } }
+.skin-b .gd-vis { border: 0; border-radius: 36px; background: #fff; box-shadow: 0 12px 32px rgba(110, 80, 50, .1); rotate: -1.2deg; }
+.skin-b .gd-slide.on .gd-vis { animation: b-vis .65s .05s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes b-vis { 0% { transform: scale(.9) rotate(-3deg); } }
+.skin-b .gd-bot { position: relative; justify-content: flex-end; }
+.skin-b .gd-dots { position: absolute; left: 50%; translate: -50% 0; gap: 6px; counter-reset: gd; }
+.skin-b .gd-dots i { counter-increment: gd; width: 36px; height: 36px; border-radius: 50%; background: transparent; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #c6baad;
+  font-family: 'Avenir Next', 'Nunito', sans-serif; transition: background-color .3s, color .3s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.skin-b .gd-dots i::before { content: counter(gd); }
+.skin-b .gd-dots i:has(~ i.on) { color: var(--ink); }
+.skin-b .gd-dots i.on { width: 36px; border-radius: 50%; background: var(--b-or); color: #fff; transform: scale(1.12); box-shadow: 0 4px 10px rgba(237, 165, 69, .4); }
+.skin-b #gdNext { min-width: 240px; height: 64px; font-size: 20px; }
+/* the pictures in B's pieces */
+.skin-b .gv-path i { border: 0; background: #faf6f1; color: #b9ab9b; font-family: 'Avenir Next', 'Nunito', sans-serif; font-weight: 800; }
+.skin-b .gv-path i.done { background: var(--b-teal); color: #fff; }
+.skin-b .gv-path i.now { background: var(--b-or); color: #fff; box-shadow: 0 0 0 5px var(--b-or-l); animation: b-nowdot 1.6s ease-in-out infinite; }
+@keyframes b-nowdot { 50% { transform: scale(1.12); } }
+.skin-b .gv-pic { border: 6px solid #fff; border-radius: 24px; rotate: 4deg; box-shadow: 0 10px 24px rgba(110, 80, 50, .16); }
+.skin-b .gv-flow .ar { color: var(--b-or); } .skin-b .gv-flow .ar svg { stroke-width: 3; }
+.skin-b .gv-flow .nd { border: 0; border-radius: 26px; box-shadow: 0 8px 20px rgba(110, 80, 50, .12); }
+.skin-b .gv-flow .nd:nth-child(1) { rotate: -3deg; } .skin-b .gv-flow .nd:nth-child(3) { rotate: 2deg; } .skin-b .gv-flow .nd:nth-child(5) { rotate: -2deg; } .skin-b .gv-flow .nd:nth-child(7) { rotate: 3deg; }
+.skin-b .gv-flow .nd b { border-radius: 50%; color: #fff; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .1); }
+.skin-b .gv-flow .n-learn b { background: #4a8cf0; } .skin-b .gv-flow .n-chant b { background: #ff5c8a; } .skin-b .gv-flow .n-check b { background: #f2bd00; } .skin-b .gv-flow .n-game b { background: #3fbf7f; }
+.skin-b .gv-flow .nd em { font-family: 'Apple SD Gothic Neo', sans-serif; }
+.skin-b .gd-slide.on .gv-flow .nd { animation: b-dfpop2 .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+.skin-b .gd-slide.on .gv-flow .nd:nth-child(3) { animation-delay: .12s; } .skin-b .gd-slide.on .gv-flow .nd:nth-child(5) { animation-delay: .24s; } .skin-b .gd-slide.on .gv-flow .nd:nth-child(7) { animation-delay: .36s; }
+@keyframes b-dfpop2 { 0% { opacity: 0; transform: translateY(24px) scale(.8); } 60% { opacity: 1; } }
+.skin-b .gv-help .pill, .skin-b .gv-more .pill { border: 0; background: var(--b-or-l); box-shadow: none; font-family: 'Avenir Next', 'Nunito', 'Apple SD Gothic Neo', sans-serif; }
+.skin-b .gv-help .pill svg, .skin-b .gv-more .pill svg { color: var(--b-or); stroke: var(--b-or); }
+.skin-b .gv-help .sheet { border-radius: 26px; rotate: 2deg; box-shadow: 0 14px 34px rgba(110, 80, 50, .16); }
+.skin-b .gv-help .sheet small { color: var(--b-or-d); }
+.skin-b .gv-help .sheet .w span { background: var(--b-or-l); color: var(--b-or-d); }
+.skin-b .gv-more img { border: 6px solid #fff; border-radius: 24px; rotate: -3deg; box-shadow: 0 10px 24px rgba(110, 80, 50, .16); }
+.skin-b .gv-more img.t { border: 0; rotate: none; box-shadow: none; animation: b-hop 1.1s ease-in-out infinite alternate; }
+/* landscape phone: bigger taps */
+body.phone-land.skin-b #gdSkip { min-height: 72px; padding: 0 22px; font-size: 18px; }
+body.phone-land.skin-b #gdNext { height: 72px; }
+body.phone-land.skin-b .gd-tag { height: 56px; }
+/* portrait phone: dots over a full-width pill */
+body.phone-portrait.skin-b #gdSkip { min-height: 54px; }
+body.phone-portrait.skin-b .gd-vis { rotate: none; border-radius: 30px; }
+body.phone-portrait.skin-b .gd-bot { flex-direction: column; align-items: stretch; gap: 14px; }
+body.phone-portrait.skin-b .gd-dots { position: static; translate: none; align-self: center; }
+body.phone-portrait.skin-b #gdNext { width: 100%; min-width: 0; height: 62px; }
+body.phone-portrait.skin-b .gv-flow .nd { rotate: none; }

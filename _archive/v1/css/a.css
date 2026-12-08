@@ -1,0 +1,98 @@
+/* Concept A — Clay Island. Matte pastel plasticine: every part is a soft lump with a visible lower edge (thickness)
+   and a light from the top-left; no gloss. Palette: sky, cream, sage grass, ochre sand, coral, Bobo blue. */
+:root {
+  --bg: #d9eef7; --bg2: #f4f8ee;
+  --ink: #33405e; --ink-soft: #7a8296; --white: #fffdf8;
+  --pri: #6b98ee; --pri-d: #4c74c6; --pri-l: #dfe9fd;
+  --acc: #ffcf5c; --acc-d: #dca23a; --acc-ink: #6a4a10;
+  --good: #7cc979; --good-d: #58a457; --good-l: #e3f5df;
+  --miss: #b9ae9f; --miss-d: #998d7d;
+  --card: #fffaf1; --card-d: #e5d6bf; --card-line: #f1e7d6;
+  --lock: #e8e1d6; --lock-d: #c9bdac; --lock-ink: #a89b88;
+  --road: #f0d6a0; --road-d: #cfa865; --road-done: #ffe08f; --dash: #e2bd7c;
+  --shadow: rgba(84, 70, 40, .2);
+  --clay-hi: rgba(255, 255, 255, .55); --clay-lo: rgba(70, 50, 20, .14);
+}
+body { background: var(--bg); }
+.home-bg { background:
+    radial-gradient(28% 12% at 18% 16%, #fff 0 55%, transparent 57%),
+    radial-gradient(18% 9% at 28% 13%, #fff 0 55%, transparent 57%),
+    radial-gradient(22% 10% at 78% 22%, #fff 0 55%, transparent 57%),
+    radial-gradient(14% 8% at 86% 18%, #fff 0 55%, transparent 57%),
+    linear-gradient(#cbe9f6, #e6f4f1 60%, #eef6ea); }
+.home-bg::before { content: ''; position: absolute; inset: 0; opacity: .5;
+  background: radial-gradient(28% 12% at 18% 17.6%, #b9d8e8 0 55%, transparent 57%), radial-gradient(22% 10% at 78% 23.6%, #b9d8e8 0 55%, transparent 57%); z-index: -1; }
+.a-land, .a-props { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+
+/* clay surfaces: a soft dome of light + a lower edge */
+.pill, .sys, .lang-tog, .sign, .nd-start, .skip, .feedback, .card, .tile, .ox-b, .letter-card, .trace-box, .res-card, .chip.pic, .smic {
+  background-image: radial-gradient(120% 90% at 30% 18%, var(--clay-hi), transparent 60%), radial-gradient(140% 100% at 70% 110%, var(--clay-lo), transparent 55%); }
+.sys { background-color: var(--white); box-shadow: 0 calc(1 * var(--u)) 0 var(--card-d), 0 calc(2 * var(--u)) calc(2.4 * var(--u)) var(--shadow); }
+.pill { background-color: var(--white); box-shadow: 0 calc(.9 * var(--u)) 0 var(--card-d), 0 calc(1.8 * var(--u)) calc(2 * var(--u)) var(--shadow); }
+.hud-c { padding: calc(.8 * var(--u)) calc(4 * var(--u)) calc(1 * var(--u)); border-radius: calc(3 * var(--u)); background: var(--white);
+  background-image: radial-gradient(120% 90% at 30% 18%, var(--clay-hi), transparent 60%); box-shadow: 0 calc(1 * var(--u)) 0 var(--card-d), 0 calc(2 * var(--u)) calc(2.4 * var(--u)) var(--shadow); }
+.hud-c b { color: var(--ink); }
+
+/* road: a sandy track pressed into the grass */
+.road-base { stroke: var(--road-d); stroke-width: calc(11 * var(--u)); transform: translateY(calc(.9 * var(--u))); }
+.road-top { stroke: var(--road); stroke-width: calc(10 * var(--u)); }
+.road-done { stroke: var(--road-done); stroke-width: calc(10 * var(--u)); }
+.road-dash { stroke: #fff6dc; stroke-width: calc(1.3 * var(--u)); stroke-dasharray: .1 calc(3.4 * var(--u)); }
+
+/* nodes: clay discs with a thick edge + a contact shadow */
+.node::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: calc(-2.6 * var(--u)); height: calc(3 * var(--u)); border-radius: 50%; background: rgba(60, 80, 50, .22); filter: blur(calc(.6 * var(--u))); z-index: -1; }
+.nd-face { background: var(--pri) radial-gradient(90% 80% at 32% 24%, rgba(255, 255, 255, .5), transparent 58%);
+  box-shadow: inset 0 calc(-1 * var(--u)) calc(1.4 * var(--u)) rgba(30, 50, 110, .22), 0 calc(1.8 * var(--u)) 0 var(--pri-d); }
+.node:active .nd-face { box-shadow: inset 0 calc(-1 * var(--u)) calc(1.4 * var(--u)) rgba(30, 50, 110, .22), 0 calc(.6 * var(--u)) 0 var(--pri-d); }
+.node.st-cur .nd-face { background: var(--acc) radial-gradient(90% 80% at 32% 24%, rgba(255, 255, 255, .6), transparent 58%);
+  box-shadow: inset 0 calc(-1.2 * var(--u)) calc(1.6 * var(--u)) rgba(150, 90, 0, .25), 0 calc(2 * var(--u)) 0 var(--acc-d); }
+.node.st-lock .nd-face { background: var(--lock) radial-gradient(90% 80% at 32% 24%, rgba(255, 255, 255, .55), transparent 58%);
+  box-shadow: inset 0 calc(-1 * var(--u)) calc(1.4 * var(--u)) rgba(90, 70, 40, .14), 0 calc(1.8 * var(--u)) 0 var(--lock-d); }
+.node.k-chest.st-lock .nd-face, .node.k-chest .nd-face { border-radius: 38%; }
+.nd-ring { border-color: #fff; border-width: calc(1.1 * var(--u)); }
+.nd-stars svg, .res-stars svg, .hearts svg, .pill.stars .ic svg, .wd i svg { stroke-width: 1.6; filter: drop-shadow(0 calc(.35 * var(--u)) 0 rgba(160, 110, 20, .45)); }
+.nd-stars { gap: calc(.1 * var(--u)); }
+.nd-start { color: var(--pri-d); background-color: var(--white); box-shadow: 0 calc(.8 * var(--u)) 0 var(--card-d), 0 calc(1.6 * var(--u)) calc(1.6 * var(--u)) var(--shadow); }
+
+/* the guide stands on top of the current stop; START sits to its right */
+.guide { height: calc(21 * var(--u)); translate: -50% calc(-100% - 7 * var(--u)); }
+.node.st-cur .nd-start { bottom: auto; top: calc(100% + 2.4 * var(--u)); }
+.node.st-cur .nd-start::after { top: 0; translate: -50% -50%; }
+
+/* signs: a clay plaque */
+.sign { background-color: var(--white); box-shadow: 0 calc(1.3 * var(--u)) 0 var(--card-d), 0 calc(2.6 * var(--u)) calc(2.6 * var(--u)) var(--shadow); translate: -50% -94%; }
+.sign::after { content: ''; position: absolute; left: 50%; top: 100%; width: calc(1.8 * var(--u)); height: calc(7 * var(--u)); translate: -50% calc(.4 * var(--u)); border-radius: 999px; background: linear-gradient(90deg, #d39c6c, #b07a4e); z-index: -1; }
+.sg-l { background: var(--pri) radial-gradient(90% 80% at 30% 22%, rgba(255, 255, 255, .45), transparent 58%); box-shadow: 0 calc(.7 * var(--u)) 0 var(--pri-d); }
+.sign.soon .sg-l { background-color: var(--lock); box-shadow: 0 calc(.7 * var(--u)) 0 var(--lock-d); }
+
+/* ---------------------------------------------------------------- lesson */
+.lesson-bg { background:
+    radial-gradient(70% 34% at 50% 108%, #a6d595 0 70%, transparent 71%),
+    radial-gradient(76% 36% at 50% 111%, #c99360 0 70%, transparent 71%),
+    radial-gradient(18% 9% at 12% 18%, #fff 0 55%, transparent 57%),
+    radial-gradient(12% 7% at 90% 26%, #fff 0 55%, transparent 57%),
+    linear-gradient(#d3ecf6, #eef6ea); }
+.bar { height: calc(4.4 * var(--u)); background: #efe4d1; box-shadow: inset 0 calc(.6 * var(--u)) calc(.6 * var(--u)) rgba(90, 70, 40, .2); }
+.bar i { background: var(--good) radial-gradient(100% 120% at 30% 0%, rgba(255, 255, 255, .55), transparent 60%); box-shadow: inset 0 calc(-.6 * var(--u)) 0 var(--good-d); }
+.card { border-radius: calc(4.4 * var(--u)); background-color: var(--card); box-shadow: 0 calc(1.6 * var(--u)) 0 var(--card-d), 0 calc(3 * var(--u)) calc(3 * var(--u)) var(--shadow); }
+.card-in { inset: calc(1.8 * var(--u)); border-radius: calc(3 * var(--u)); background: #fff; box-shadow: inset 0 calc(.4 * var(--u)) calc(.8 * var(--u)) rgba(90, 70, 40, .12); }
+.tile, .ox-b { background-color: var(--card); box-shadow: 0 calc(1.6 * var(--u)) 0 var(--card-d), 0 calc(3 * var(--u)) calc(3 * var(--u)) var(--shadow); }
+.tile span { color: var(--ink); }
+.tile.right { background-color: var(--good); }
+.tile.right span { color: #fff; }
+.spk, .smic.listen, .sort-tag, .res-ribbon { background-image: radial-gradient(90% 80% at 32% 24%, rgba(255, 255, 255, .45), transparent 58%); }
+.spk { box-shadow: inset 0 calc(-1 * var(--u)) calc(1.2 * var(--u)) rgba(30, 50, 110, .2), 0 calc(1.5 * var(--u)) 0 var(--pri-d), 0 calc(2.6 * var(--u)) calc(2.6 * var(--u)) var(--shadow); }
+.letter-card { background-color: var(--card); box-shadow: 0 calc(2 * var(--u)) 0 var(--card-d), 0 calc(3.6 * var(--u)) calc(3.6 * var(--u)) var(--shadow); }
+.lc-up { color: var(--pri); text-shadow: 0 calc(.9 * var(--u)) 0 var(--pri-d); }
+.lc-lo { color: #f39a7f; text-shadow: 0 calc(.9 * var(--u)) 0 #d47560; }
+.trace-box { background-color: var(--card); }
+.t-ink path { stroke: var(--pri); }
+.chip.pic { background-color: var(--card); }
+.feedback { background-color: var(--white); }
+.guide-img { filter: drop-shadow(0 calc(1.4 * var(--u)) calc(1.2 * var(--u)) rgba(60, 80, 50, .3)); }
+
+/* ---------------------------------------------------------------- result */
+.result-bg { background: radial-gradient(60% 60% at 50% 50%, #fff7e2, transparent 70%), linear-gradient(#cbe9f6, #eef6ea); }
+.res-card { background-color: var(--white); box-shadow: 0 calc(2.2 * var(--u)) 0 var(--card-d), 0 calc(4 * var(--u)) calc(6 * var(--u)) var(--shadow); }
+.res-ribbon { box-shadow: inset 0 calc(-.8 * var(--u)) calc(1 * var(--u)) rgba(30, 50, 110, .2), 0 calc(1.2 * var(--u)) 0 var(--pri-d); }
+.btn-go { background: var(--acc) radial-gradient(90% 90% at 30% 20%, rgba(255, 255, 255, .5), transparent 58%); box-shadow: 0 calc(1.6 * var(--u)) 0 var(--acc-d), 0 calc(2.8 * var(--u)) calc(2.6 * var(--u)) var(--shadow); }

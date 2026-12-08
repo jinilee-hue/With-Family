@@ -1,0 +1,43 @@
+"""Concept A learning screens: plan list, an activity, a right answer with the banner, a chant frame, the result.
+uv run --with playwright python tools/a_learn.py [--size 1280x800]"""
+import argparse, pathlib
+from playwright.sync_api import sync_playwright
+ap = argparse.ArgumentParser(); ap.add_argument('--size', default='1280x800'); ap.add_argument('--page', default='a')
+a = ap.parse_args(); W, H = map(int, a.size.split('x'))
+out = pathlib.Path.home() / '.cache/agent-scratch/phonics-path/a'; out.mkdir(parents=True, exist_ok=True)
+shells = sorted(pathlib.Path.home().glob('Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell'))
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=str(shells[-1]), args=['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'])
+    pg = b.new_page(viewport={'width': W, 'height': H})
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    pg.goto(f'http://127.0.0.1:5311/{a.page}.html?demo=6&lesson=3&nohint&fake=ok'); pg.wait_for_timeout(2500)
+    shot = lambda n: pg.screenshot(path=str(out / f'L_{n}_{W}.png'))
+    start = lambda sid: pg.evaluate("(id) => { PP.startLesson(PP.items().find(x => x.kind === 'node' && x.L.n === 3 && x.n.id === id)); }", sid)
+    main = lambda: pg.evaluate("document.getElementById('btnMain').click()")
+    exit_ = lambda: (pg.evaluate("document.getElementById('btnExit').click()"), pg.wait_for_timeout(900))
+    start('line2'); pg.wait_for_timeout(1600); shot('plan'); main(); pg.wait_for_timeout(1800); shot('blend'); exit_()
+    start('build'); pg.wait_for_timeout(1800); shot('build')
+    pg.evaluate("""(() => { for (const c of ['S','a','m']) { const t = [...document.querySelectorAll('#tiles .tile:not(.used)')].find(x => x.dataset.c === c); t && t.click(); } })()""")
+    pg.wait_for_timeout(500); shot('build_filled'); exit_()
+    start('learn-blend'); pg.wait_for_timeout(1500); main(); pg.wait_for_timeout(1500); shot('meet'); exit_()
+    start('trace'); pg.wait_for_timeout(1800); shot('trace'); exit_()
+    start('line3'); pg.wait_for_timeout(1500); main(); pg.wait_for_timeout(1500); shot('words'); exit_()
+    start('context'); pg.wait_for_timeout(1500); main(); pg.wait_for_timeout(2200); shot('read'); exit_()
+    start('dictation'); pg.wait_for_timeout(1800); shot('first'); exit_()
+    start('sort'); pg.wait_for_timeout(1500); main(); pg.wait_for_timeout(1800); shot('baskets'); exit_()
+    # a check answered right: review → listen
+    start('review'); pg.wait_for_timeout(1500); main(); pg.wait_for_timeout(1200)
+    # skip the lines step: tap all rows
+    pg.evaluate("(async () => { for (const r of document.querySelectorAll('.lrow')) { r.click(); await new Promise(s => setTimeout(s, 2600)); } })()"); pg.wait_for_timeout(12000)
+    main(); pg.wait_for_timeout(2400); main(); pg.wait_for_timeout(2400)
+    pg.evaluate("(() => { const st = PP.L.cur; const el = document.querySelector(`.area .pc[data-w='${st.w}']`); el && el.click(); })()"); pg.wait_for_timeout(300); shot('listen_pick')
+    main(); pg.wait_for_timeout(1600); shot('listen_right'); exit_()
+    start('lsc'); pg.wait_for_timeout(1500); main(); pg.wait_for_timeout(3300); shot('frame'); exit_()
+    start('g-chest'); pg.wait_for_timeout(1800); shot('shelf'); exit_()
+    # result: fluency is one learn part (4 lines)
+    start('fluency'); pg.wait_for_timeout(1500)
+    pg.evaluate("(async () => { for (const r of document.querySelectorAll('.lrow')) { r.click(); await new Promise(s => setTimeout(s, 2600)); } })()"); pg.wait_for_timeout(12500)
+    main(); pg.wait_for_timeout(4200); shot('result')
+    pg.evaluate("document.getElementById('btnHome').click()"); pg.wait_for_timeout(2200); shot('back_path')
+    print('errors:', errs or 'none')
+    b.close()

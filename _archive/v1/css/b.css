@@ -1,0 +1,141 @@
+/* Concept B — Storybook Map. Cream paper, gouache colour, a navy coloured-pencil line, stamped stops, washi tape.
+   Palette: paper, terracotta, mustard, sage, navy ink. Labels in Patrick Hand; the letters the child learns stay Baloo. */
+@font-face { font-family: 'Patrick Hand'; src: url('../../../assets/fonts/PatrickHand.woff2') format('woff2'); font-display: swap; }
+:root {
+  --bg: #e4d3b2; --bg2: #f8f0de;
+  --ink: #3b4a6b; --ink-soft: #7d7461; --white: #fffaf0;
+  --pri: #d0704f; --pri-d: #a9533a; --pri-l: #f6dccf;
+  --acc: #efbf4e; --acc-d: #c99428; --acc-ink: #4a3410;
+  --good: #7fae62; --good-d: #5f8c48; --good-l: #e6f0d8;
+  --miss: #a7987c; --miss-d: #85785f;
+  --card: #fffaf0; --card-d: #d9c7a3; --card-line: #efe3c9;
+  --lock: #f1e8d4; --lock-d: #cdbd9b; --lock-ink: #b3a383;
+  --road: none; --road-d: none; --road-done: #c9694a; --dash: #bcae90;
+  --shadow: rgba(80, 60, 30, .18);
+  --hand: 'Patrick Hand', 'Baloo 2', cursive;
+  --line: calc(.42 * var(--u)) solid var(--ink);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body { background: var(--bg); }
+.home-bg { background: var(--grain), linear-gradient(#e9dabb, #dccaa6); }
+.b-book { position: absolute; left: 0; top: 0; pointer-events: none; }
+.b-sketch * { fill: none !important; stroke: #b9a988 !important; }
+.scroller.x { scroll-snap-type: x mandatory; }
+.track::before { content: ''; }
+
+/* paper parts with a pencil line */
+.pill, .sys, .lang-tog, .hud-c, .sign, .nd-start, .skip, .feedback, .card, .tile, .ox-b, .letter-card, .trace-box, .res-card, .chip.pic, .smic, .res-week, .wd {
+  background-color: var(--white); background-image: var(--grain); }
+.sys, .pill, .lang-tog, .skip { border: var(--line); box-shadow: 0 calc(.6 * var(--u)) 0 rgba(59, 74, 107, .22); }
+.sys svg { stroke: var(--ink); }
+.pill { font-family: var(--hand); font-weight: 400; font-size: calc(4.4 * var(--u)); }
+.hud-c { padding: calc(.4 * var(--u)) calc(4 * var(--u)) calc(.6 * var(--u)); border: var(--line); border-radius: calc(1.2 * var(--u)); rotate: -1.2deg; box-shadow: 0 calc(.6 * var(--u)) 0 rgba(59, 74, 107, .2); }
+.hud-c .unit { font-family: var(--hand); font-weight: 400; color: var(--pri-d); font-size: calc(2.8 * var(--u)); }
+.hud-c b { font-family: var(--hand); font-weight: 400; font-size: calc(4.8 * var(--u)); }
+.lang-tog::before { background-color: var(--card-line); }
+.wd { border: calc(.3 * var(--u)) dashed var(--lock-d); }
+.wd small { font-family: var(--hand); font-weight: 400; font-size: calc(2.6 * var(--u)); color: var(--ink-soft); }
+.wd.on { background-color: var(--acc); border: calc(.3 * var(--u)) solid var(--ink); }
+.wd.today { box-shadow: 0 0 0 calc(.4 * var(--u)) var(--pri); }
+
+/* road: pencil dots, done part terracotta */
+.road-base, .road-top { display: none; }
+.road-dash { stroke: var(--dash); stroke-width: calc(1.5 * var(--u)); stroke-dasharray: .1 calc(3 * var(--u)); }
+.road-done { stroke: var(--road-done); stroke-width: calc(2.4 * var(--u)); stroke-dasharray: .1 calc(3 * var(--u)); }
+
+/* stops: rubber stamps */
+.nd-face { border: var(--line); border-width: calc(.55 * var(--u)); border-radius: 48% 52% 50% 50% / 52% 47% 53% 48%;
+  background: var(--good) var(--grain); color: var(--ink);
+  box-shadow: inset 0 0 0 calc(1.3 * var(--u)) rgba(255, 250, 235, .38), 0 calc(.8 * var(--u)) 0 rgba(59, 74, 107, .25); }
+.nd-face svg { stroke: var(--ink); stroke-width: 2.2; }
+.nf-l { font-family: var(--hand); font-weight: 400; font-size: calc(7 * var(--u)); }
+.node:nth-of-type(3n) .nd-face { rotate: -5deg; } .node:nth-of-type(3n+1) .nd-face { rotate: 4deg; }
+.node:active .nd-face { transform: scale(.94); box-shadow: inset 0 0 0 calc(1.3 * var(--u)) rgba(255, 250, 235, .38); }
+.node.st-cur .nd-face { background: var(--acc) var(--grain); box-shadow: inset 0 0 0 calc(1.4 * var(--u)) rgba(255, 250, 235, .45), 0 calc(1 * var(--u)) 0 rgba(59, 74, 107, .28); }
+.node.st-lock .nd-face { background: var(--lock) var(--grain); border-style: dashed; border-color: var(--lock-d); color: var(--lock-ink); box-shadow: none; }
+.node.st-lock .nd-face svg { stroke: var(--lock-ink); }
+.nd-ring { border: calc(.45 * var(--u)) dashed var(--pri); }
+.node.st-cur .nd-ring { animation: spin 9s linear infinite; opacity: 1; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.nd-stars svg, .res-stars svg, .hearts svg, .pill.stars .ic svg, .wd i svg { stroke: var(--ink); stroke-width: 1.5; }
+.nd-stars i:not(.on) svg { fill: var(--white); stroke: var(--lock-d); }
+.nd-start { font-family: var(--hand); font-weight: 400; font-size: calc(4.2 * var(--u)); color: var(--white); background: var(--pri) var(--grain); border: var(--line); border-radius: calc(1 * var(--u)); rotate: -3deg; box-shadow: 0 calc(.6 * var(--u)) 0 rgba(59, 74, 107, .25); }
+.nd-start { left: 72%; bottom: 82%; translate: 0 0; }
+.nd-start::after { display: none; }
+
+/* the guide stands next to the current stamp */
+.guide { height: calc(24 * var(--u)); translate: -118% -80%; filter: drop-shadow(0 calc(.6 * var(--u)) 0 rgba(59, 74, 107, .18)); }
+
+/* lesson signs: a paper label with washi tape */
+.sign { border: var(--line); border-radius: calc(1 * var(--u)); rotate: -3deg; box-shadow: 0 calc(.8 * var(--u)) 0 rgba(59, 74, 107, .2); }
+.sign::before { content: ''; position: absolute; left: 50%; top: calc(-2 * var(--u)); width: calc(11 * var(--u)); height: calc(3.6 * var(--u)); translate: -50% 0; rotate: 4deg;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 calc(.8 * var(--u)), transparent calc(.8 * var(--u)) calc(1.6 * var(--u))), rgba(127, 174, 98, .7); }
+.sign.soon::before { background-color: rgba(185, 169, 136, .55); }
+.sg-l { font-family: var(--hand); font-weight: 400; font-size: calc(6 * var(--u)); background: var(--pri) var(--grain); border: var(--line); border-radius: 46% 54% 50% 50% / 50% 46% 54% 50%; }
+.sign.soon .sg-l { background: var(--lock); border-style: dashed; border-color: var(--lock-d); color: var(--lock-ink); }
+.sg-t small, .sg-t b, .sign em { font-family: var(--hand); font-weight: 400; }
+.sg-t small { font-size: calc(2.8 * var(--u)); color: var(--ink-soft); }
+.sg-t b { font-size: calc(4.6 * var(--u)); }
+.sign em { background: transparent; border: calc(.3 * var(--u)) dashed var(--lock-d); font-size: calc(2.8 * var(--u)); }
+
+/* ---------------------------------------------------------------- lesson: one paper page on the desk */
+.lesson-bg { background: var(--grain), linear-gradient(#e9dabb, #dccaa6); }
+.lesson-bg::before { content: ''; position: absolute; inset: calc(2.4 * var(--u)); border-radius: calc(2.4 * var(--u)); background: var(--grain), #f8f0de;
+  box-shadow: calc(.5 * var(--u)) calc(.8 * var(--u)) 0 #efe2c6, calc(1 * var(--u)) calc(1.4 * var(--u)) 0 #d8c6a2; }
+.lesson-bg::after { content: ''; position: absolute; left: calc(1 * var(--u)); top: calc(1 * var(--u)); width: calc(13 * var(--u)); height: calc(4 * var(--u)); rotate: -32deg; translate: calc(-2 * var(--u)) calc(2 * var(--u));
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 calc(.8 * var(--u)), transparent calc(.8 * var(--u)) calc(1.6 * var(--u))), rgba(208, 112, 79, .55); }
+.ltop { top: calc(4.4 * var(--u)); left: calc(5.4 * var(--u)); right: calc(5.4 * var(--u)); }
+.bar { height: calc(3.2 * var(--u)); background: radial-gradient(circle, var(--dash) 0 28%, transparent 31%) 0 50% / calc(3.2 * var(--u)) 100% repeat-x; box-shadow: none; overflow: visible; }
+.bar i { background: radial-gradient(circle, var(--pri) 0 40%, transparent 43%) 0 50% / calc(3.2 * var(--u)) 100% repeat-x; }
+.bar i::after { content: ''; position: absolute; right: calc(-3 * var(--u)); top: 50%; width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); translate: 0 -50%; border-radius: 50%;
+  background: var(--acc) var(--grain); border: var(--line); }
+.bar-shine { display: none; }
+.stage { left: calc(5 * var(--u)); right: calc(7 * var(--u)); }
+.card, .tile, .ox-b, .letter-card, .trace-box, .chip.pic { border: var(--line); box-shadow: 0 calc(.9 * var(--u)) 0 rgba(59, 74, 107, .22); }
+.card { border-radius: calc(1.6 * var(--u)); }
+.card::before { content: ''; position: absolute; z-index: 2; left: 50%; top: calc(-1.8 * var(--u)); width: calc(10 * var(--u)); height: calc(3.4 * var(--u)); translate: -50% 0; rotate: -4deg;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 calc(.8 * var(--u)), transparent calc(.8 * var(--u)) calc(1.6 * var(--u))), rgba(127, 174, 98, .65); }
+.cards .card:nth-child(2n)::before { background-color: rgba(208, 112, 79, .55); rotate: 5deg; }
+.cards .card:nth-child(3n)::before { background-color: rgba(239, 191, 78, .7); }
+.cards .card:nth-child(odd) { rotate: -2deg; } .cards .card:nth-child(even) { rotate: 2.4deg; }
+.card-in { border-radius: calc(1 * var(--u)); }
+.card.right { box-shadow: 0 0 0 calc(.9 * var(--u)) var(--good), 0 calc(.9 * var(--u)) 0 rgba(59, 74, 107, .22); }
+.tile { border-radius: calc(1.6 * var(--u)); color: var(--ink); }
+.tile:nth-child(odd) { rotate: -2deg; } .tile:nth-child(even) { rotate: 2deg; }
+.spk { background: var(--pri) var(--grain); border: var(--line); box-shadow: 0 calc(.9 * var(--u)) 0 rgba(59, 74, 107, .25); }
+.spk:active { box-shadow: none; }
+.letter-card { border-radius: calc(2 * var(--u)); rotate: -1.5deg; }
+.lc-up { color: var(--pri); } .lc-lo { color: var(--good-d); }
+.dots i { background: var(--white); border: calc(.3 * var(--u)) dashed var(--lock-d); box-shadow: none; }
+.dots i.on { background: var(--acc); border: calc(.3 * var(--u)) solid var(--ink); }
+.sort-tag { background: var(--pri) var(--grain); border: var(--line); font-family: var(--hand); font-weight: 400; box-shadow: none; rotate: -3deg; }
+.ox-b { border-radius: calc(2 * var(--u)); }
+.ox-b.o svg { stroke: var(--pri); } .ox-b.x svg { stroke: var(--ink-soft); }
+.ox-b.right.o { background: var(--pri) var(--grain); } .ox-b.right.x { background: var(--ink-soft) var(--grain); }
+/* handwriting paper for tracing: top line, dashed middle, base line */
+.trace-box { border-radius: calc(1.6 * var(--u)); background:
+  linear-gradient(transparent calc(19% - 1px), #9fb7d6 calc(19% - 1px) calc(19% + 1px), transparent 0),
+  repeating-linear-gradient(90deg, #d6a089 0 calc(1.2 * var(--u)), transparent 0 calc(2.2 * var(--u))) 0 50.5% / 100% 2px no-repeat,
+  linear-gradient(transparent calc(89% - 1px), #9fb7d6 calc(89% - 1px) calc(89% + 1px), transparent 0), var(--grain), var(--white); }
+.t-guide path { stroke: #efe3c9; }
+.t-ink path { stroke: var(--pri); }
+.trace-ch { color: var(--pri); }
+.chip { font-family: 'Baloo 2'; }
+.chip.lit { background: var(--acc); }
+.chip.pic { border-radius: calc(1.6 * var(--u)); }
+.chip.pic b, .say-word b { color: var(--pri); }
+.smic { border: var(--line); box-shadow: none; } .smic.listen { background: var(--pri); } .smic.ok { background: var(--good); }
+.jump { border: var(--line); }
+.feedback { font-family: var(--hand); font-weight: 400; font-size: calc(5 * var(--u)); border: var(--line); border-radius: calc(1.4 * var(--u)); rotate: -3deg; box-shadow: 0 calc(.6 * var(--u)) 0 rgba(59, 74, 107, .2); bottom: calc(5 * var(--u)); }
+.fb-ic { border: calc(.35 * var(--u)) solid var(--ink); }
+.feedback.good { color: var(--good-d); }
+.guide-img { filter: drop-shadow(0 calc(.6 * var(--u)) 0 rgba(59, 74, 107, .18)); }
+
+/* ---------------------------------------------------------------- result: a stamped page */
+.result-bg { background: var(--grain), linear-gradient(#e9dabb, #dccaa6); }
+.res-card { border: var(--line); border-radius: calc(2 * var(--u)); rotate: -1deg; box-shadow: calc(.6 * var(--u)) calc(1 * var(--u)) 0 #d8c6a2; }
+.res-ribbon { font-family: var(--hand); font-weight: 400; font-size: calc(6 * var(--u)); background: transparent; color: var(--pri-d); box-shadow: none; padding: 0; }
+.res-stars i.on { animation: stampin .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes stampin { 0% { transform: scale(1.8) rotate(-25deg); opacity: 0; } }
+.res-week { border: calc(.3 * var(--u)) dashed var(--lock-d); }
+.btn-go { font-family: var(--hand); font-weight: 400; font-size: calc(5.4 * var(--u)); background: var(--pri) var(--grain); color: var(--white); border: var(--line); box-shadow: 0 calc(1 * var(--u)) 0 rgba(59, 74, 107, .3); border-radius: calc(1.6 * var(--u)); }

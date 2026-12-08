@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Constella back-office Lesson Plan snapshots (login-only data) stay local; js/plan.js is built from them
+data/constella/

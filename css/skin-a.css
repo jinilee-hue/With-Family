@@ -1,0 +1,510 @@
+/* Concept A "Today" — learning screens (ref ① middle "Let's Learn!" + ref ② quiz) and the way in, on top of css/learn.css.
+   White page; NO left Tata panel — Tata peeks over the activity panel at the top right like ①'s tiger; the activity sits in a pale
+   tinted panel with white cards; bottom row = round retry · wide teal Next/Check · hint + round speaker; green banner with Tata. */
+body.skin-a .lesson, body.skin-a .result, body.skin-a .flow {
+  --sel: #14a39a; --sel-d: #0e857d; --sel-l: #e3f6f3; --teal: #14a39a; --teal-d: #0e857d;
+  --go: #43b97f; --go-d: #339a68; --go-l: #e7f7ef;
+}
+.skin-a .primary { background: var(--teal); box-shadow: 0 5px 0 var(--teal-d); }
+.skin-a .primary:active { box-shadow: 0 2px 0 var(--teal-d); }
+.skin-a .primary.off { background: #eceef3; color: #b3b8c6; box-shadow: 0 5px 0 #dfe2ea; }
+
+/* ---------------------------------------------------------------- lesson stage: one column */
+.skin-a .lstage { grid-template-columns: minmax(0, 1fr); padding: 0 40px 26px; }
+.skin-a .ltop { grid-column: 1; gap: 16px; }
+.skin-a .prog { flex-direction: row; align-items: center; gap: 14px; max-width: none; flex: 1; margin-right: 20px; }
+.skin-a .prog::before { content: ''; width: 30px; height: 30px; flex: none; background: var(--ic-star) center / contain no-repeat; }
+.skin-a .pl { display: contents; }
+.skin-a #lname { display: none; }
+.skin-a .pbar { order: 1; flex: 1; height: 12px; }
+.skin-a #lcount { order: 2; font-weight: 900; font-size: 17px; color: #50566a; white-space: nowrap; }
+.skin-a .lives { background: #fff8e1; }
+
+/* Tata peeks over the panel (top right, feet hidden behind the panel edge) */
+.skin-a .guide { display: contents; }
+.skin-a .gcard { position: absolute; right: 70px; top: 72px; width: 220px; height: 150px; z-index: 3; background: none; border: 0; border-radius: 0; overflow: hidden; pointer-events: none; }
+.skin-a .gcard::before, .skin-a .gcard::after, .skin-a .gtag { display: none; }
+.skin-a .gcard .tata { position: absolute; left: 50%; bottom: -132px; translate: -50% 0; height: 280px; margin: 0; }
+.skin-a .gcard .tata img.p-jump { height: 88%; bottom: 22%; }
+.skin-a .spark.s1 { left: 6px; top: 26px; } .skin-a .spark.s2 { right: 6px; top: 8px; }
+.skin-a #lesson.free .gcard, .skin-a #lesson[data-mode="frame"] .gcard, .skin-a #lesson[data-mode="shelf"] .gcard { display: none; }
+.skin-a #lesson[data-mode="frame"] .ltitle, .skin-a #lesson[data-mode="frame"] .lsub, .skin-a #lesson[data-mode="shelf"] .ltitle, .skin-a #lesson[data-mode="shelf"] .lsub { padding-right: 0; }
+
+/* title block: left aligned, "Let's Learn!" style */
+.skin-a .act { align-items: stretch; padding-top: 0; }
+.skin-a .lesson .ltitle { margin-top: 26px; text-align: left; font-size: 36px; padding-right: 250px; }
+.skin-a .lesson .lsub { text-align: left; font-size: 17px; padding-right: 250px; }
+.skin-a .area, .skin-a .fz, .skin-a .shelf { margin-top: 22px; }
+
+/* the activity in a pale tinted panel (① uses yellow / lavender / pink panels with white cards inside) */
+.skin-a .area { position: relative; z-index: 4; background: var(--panel, #fff8e8); border-radius: 30px; padding: 18px 20px; gap: 20px; }
+.skin-a .area:has(.pc), .skin-a .area:has(.ltile), .skin-a .area:has(.oxb), .skin-a .area:has(.blend) { --panel: #f3f0ff; }
+.skin-a .area:has(.tpad), .skin-a .area:has(.lcard), .skin-a .area:has(.scards) { --panel: #fff6e0; }
+.skin-a .area:has(.slots), .skin-a .area:has(.fword), .skin-a .area:has(.sortrow) { --panel: #ffeef3; }
+.skin-a .area:has(.match), .skin-a .area:has(.wgrid), .skin-a .area:has(.sentence) { --panel: #eaf7f1; }
+.skin-a .area:has(.page), .skin-a .area:has(.lines), .skin-a .area:has(.sayrow) { --panel: #edf4ff; }
+.skin-a .area:has(.plan) { --panel: #eef8f6; }
+.skin-a .area:empty { background: none; }
+/* white inner cards, ② answer boxes: picked = teal ring, right = mint fill + green */
+.skin-a .card, .skin-a .pc, .skin-a .ltile, .skin-a .oxb, .skin-a .wcard, .skin-a .btile, .skin-a .chip { border: 2px solid #eef0f4; box-shadow: 0 4px 0 #e7e9ef; }
+.skin-a .opt.sel { border-color: var(--sel); background: var(--sel-l); box-shadow: 0 0 0 4px #c9ece7; }
+.skin-a .opt.right { border-color: var(--go); background: var(--go-l); }
+.skin-a .ltile.right, .skin-a .wcard.right { color: var(--go-d); }
+/* fit the tall activities into the panel */
+.skin-a .bpic { width: 176px; height: 176px; }
+.skin-a .tpad { width: 350px; height: 350px; }
+.skin-a .lcard { width: 340px; height: 340px; } .skin-a .lcard .up { font-size: 170px; } .skin-a .lcard .lo { font-size: 130px; }
+.skin-a .forcard img { width: 140px; height: 140px; }
+.skin-a .page { width: 600px; }
+.skin-a .scard { height: 260px; }
+
+/* bottom row (①): retry far left · Next centre · hint + speaker far right */
+.skin-a .bot { position: relative; }
+.skin-a .bot #btnLeft { position: absolute; left: 0; top: 5px; }
+.skin-a .bot #btnHint { position: absolute; right: 82px; top: 5px; }
+.skin-a .primary { min-width: 400px; }
+.skin-a .listen { position: absolute; right: 40px; bottom: 31px; z-index: 5; width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line-2); background: #fff; }
+.skin-a .listen span { display: none; }
+.skin-a .listen svg { stroke: var(--teal); }
+.skin-a .help { margin: 12px 0 12px; }
+
+/* green banner with Tata jumping out of it (①'s dino) */
+.skin-a .fbar { width: min(100%, 880px); height: 92px; border-radius: 26px; z-index: 6; }
+.skin-a .fbar .fb-char { height: 132px; right: 20px; }
+.skin-a .lesson.fb .area { padding-bottom: 112px; }
+
+/* frame (songs / chants) and game shelf */
+.skin-a .fz-in { border-radius: 26px; }
+.skin-a .vers { justify-content: flex-start; }
+.skin-a .ver.on { border-color: var(--teal); background: var(--teal-l, #e3f6f3); color: var(--teal-d); }
+
+/* plan list + result in A's teal */
+.skin-a .plan { width: 680px; align-self: center; }
+.skin-a .prow.now { background: var(--sel-l); box-shadow: inset 0 0 0 2px #bfe9e3; }
+.skin-a .res-char { background: radial-gradient(circle at 50% 40%, #eefaf8, #cfeee9); }
+.skin-a .res-next.open { border-color: #bfe9e3; background: var(--sel-l); }
+.skin-a .res-next .pi { color: var(--teal); }
+.skin-a .res-btns .ghostbtn svg { color: var(--teal); }
+
+/* ---------------------------------------------------------------- the way in (FLOW_SKIN in js/shell-a.js) */
+.skin-a .flow { background: #fff; }
+.skin-a .logo .lm { background: #ffe6d3; }
+.skin-a .logo em { color: var(--teal); }
+.skin-a .sp-load i { background: var(--teal); }
+.skin-a .a-splash { flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 30px 60px 40px; }
+.as-art { position: relative; width: 680px; height: 400px; display: grid; place-items: end center; }
+.as-art .ring { position: absolute; left: 50%; border-radius: 50%; translate: -50% 0; }
+.as-art .r1 { width: 470px; height: 470px; bottom: -40px; background: #eaf7f4; }
+.as-art .r2 { width: 330px; height: 330px; bottom: 30px; background: #d6f1ec; }
+.as-art img { position: relative; width: 600px; animation: bob 4.2s ease-in-out infinite; }
+.as-txt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 18px; }
+.as-txt .logo .lm { width: 66px; height: 66px; border-radius: 20px; }
+.as-txt .logo b { font-size: 48px; }
+.as-txt .tag { margin: 0; font-weight: 700; font-size: 20px; color: #8a8fa3; }
+.skin-a .a-splash .sp-load { width: 360px; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+/* sign in = one centred phone-app column: a wide art banner, the form under it */
+.skin-a .a-login { align-items: center; justify-content: center; padding: 28px 40px; background: linear-gradient(180deg, #f1fbf9 0%, #fff 60%); }
+.al-col { width: 560px; display: flex; flex-direction: column; gap: 22px; }
+.al-banner { position: relative; height: 210px; border-radius: 32px; background: linear-gradient(135deg, #dff4ef 0%, #c9ece5 100%); overflow: hidden; display: grid; place-items: end center; }
+.al-banner .ring { position: absolute; border-radius: 50%; }
+.al-banner .r1 { width: 360px; height: 360px; right: -70px; top: -120px; background: rgba(255, 255, 255, .35); }
+.al-banner .r2 { width: 220px; height: 220px; left: -60px; bottom: -110px; background: rgba(255, 255, 255, .3); }
+.al-banner img { position: relative; height: 188px; margin-bottom: -6px; animation: bob 4.2s ease-in-out infinite; }
+.al-chip { position: absolute; left: 18px; top: 16px; padding: 6px 14px 6px 6px; border-radius: 99px; background: #fff; box-shadow: 0 6px 16px rgba(20, 70, 70, .10); }
+.al-chip .logo { gap: 8px; } .al-chip .logo .lm { width: 34px; height: 34px; border-radius: 11px; } .al-chip .logo b { font-size: 18px; }
+.skin-a .a-login .lg-form { width: auto; padding: 0 8px; gap: 10px; }
+.skin-a .a-login h1 { font-size: 36px; text-align: center; }
+.skin-a .a-login .lsub { text-align: center; margin: 0 0 6px; }
+.skin-a .a-login .fld > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.skin-a .a-login .inp { height: 60px; border-radius: 20px; background: #f7f9fa; border-color: #edf0f3; }
+.skin-a .a-login .err { min-height: 16px; text-align: center; }
+.skin-a .a-login .primary.wide { height: 64px; font-size: 21px; }
+.al-alt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.al-alt .ghostbtn { height: 48px; padding: 0 18px; font-size: 15px; }
+.al-alt .ghostbtn svg { color: var(--teal); }
+.al-alt .link { font-size: 15px; }
+.skin-a .a-login .code { margin-top: 2px; }
+.skin-a .inp:focus-within { border-color: var(--teal); box-shadow: 0 0 0 4px #d7f1ed; color: var(--teal); }
+.skin-a .fs.who, .skin-a .fs.add { background: linear-gradient(160deg, #f1fbf9 0%, #fff 55%); }
+.skin-a .wcard2:hover { border-color: #bfe9e3; }
+.skin-a .wcard2 .mini i { background: var(--teal); }
+.skin-a .buddy.on { border-color: var(--teal); box-shadow: 0 0 0 5px #d7f1ed; }
+.skin-a .bigin input:focus { border-color: var(--teal); box-shadow: 0 0 0 5px #d7f1ed; }
+.skin-a .ld-char .blob { background: #e3f6f3; }
+
+
+/* ================================================================ round 2: A's own skeleton (user: "ui 구성 … 더 다르게")
+   who's learning = round avatars in a row (Netflix profiles) · learning = segmented progress on top + a full-width bottom
+   action bar (ref ② Continue) · result = a bottom sheet over the dimmed lesson. */
+
+/* who's learning: no boxes — big round faces, names under */
+.skin-a .fs.who { background: #fff; }
+.skin-a .fs.who h1 { font-size: 46px; }
+.skin-a .whos { gap: 44px; margin-top: 54px; }
+.skin-a .wcard2 { width: 190px; padding: 0; background: none; border: 0; box-shadow: none; gap: 4px; }
+.skin-a .wcard2:hover { transform: translateY(-6px); border: 0; }
+.skin-a .wcard2 .av { width: 170px; height: 170px; margin-bottom: 14px; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #e6ebee, 0 16px 30px rgba(20, 70, 70, .12); transition: box-shadow .2s; }
+.skin-a .wcard2:hover .av { box-shadow: 0 0 0 6px #fff, 0 0 0 9px var(--teal), 0 18px 34px rgba(20, 70, 70, .16); }
+.skin-a .wcard2 b { font-size: 26px; }
+.skin-a .wcard2 .mini { width: 110px; }
+.skin-a .wcard2.add .av { background: #fff; color: #a3a8b8; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #e6ebee; border: 3px dashed #cfd6db; }
+.skin-a .wcard2.add .av svg { width: 52px; height: 52px; }
+.skin-a .wcard2.add { background: none; border: 0; }
+.skin-a .wcard2.just { border: 0; } .skin-a .wcard2.just .av { box-shadow: 0 0 0 6px #fff, 0 0 0 9px var(--go); }
+.skin-a .wcard2.picked { transform: scale(1.06); border: 0; box-shadow: none; } .skin-a .wcard2.picked .av { box-shadow: 0 0 0 6px #fff, 0 0 0 10px var(--teal); }
+
+/* learning: segments across the top instead of the bar + count */
+.skin-a .lesson .prog { display: none; }
+.skin-a .ldots { display: flex; flex: 1; gap: 6px; margin: 0 8px; align-items: center; }
+.skin-a .ldots i { flex: 1; height: 12px; border-radius: 99px; background: #eceef3; font-size: 0; font-style: normal; transition: background .3s; }
+.skin-a .ldots i.done { background: var(--teal); }
+.skin-a .ldots i.now { background: #9fdcd5; animation: segnow 1.4s ease-in-out infinite; }
+@keyframes segnow { 50% { background: #c9ece7; } }
+.skin-a #lesson.free .ldots { visibility: hidden; }
+
+/* a full-width white action bar at the bottom of the stage: retry + speaker left · wide teal Check/Next · hint right */
+.skin-a .lstage { padding: 0 40px 126px; }
+.skin-a .lesson .act { position: static; }
+.skin-a .lesson .bot { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; z-index: 7; background: #fff; border-top: 1.5px solid #edf0f3; box-shadow: 0 -10px 30px rgba(20, 50, 60, .06); display: flex; align-items: center; justify-content: center; }
+.skin-a .lesson .bot #btnLeft { position: absolute; left: 40px; top: 50%; translate: 0 -50%; }
+.skin-a .lesson .bot #btnHint { position: absolute; right: 40px; left: auto; top: 50%; translate: 0 -50%; }
+.skin-a .lesson .bot .primary { min-width: 0; width: 620px; height: 66px; font-size: 21px; border-radius: 22px; }
+.skin-a .lesson .listen { left: 106px; right: auto; bottom: 30px; z-index: 8; }
+.skin-a .lesson .help { margin: 12px 0 0; }
+.skin-a .lesson .fbar { left: 50%; bottom: 134px; translate: -50% 0; }
+.skin-a .lesson.fb .area { padding-bottom: 108px; }
+/* Tata peeks from the top right of the activity panel (moved with the stage padding) */
+.skin-a .gcard { top: 70px; }
+
+/* result = a bottom sheet sliding up over the dimmed lesson */
+body.skin-a[data-screen="result"] #lesson.on-lesson { display: flex !important; }
+.skin-a .result { background: rgba(14, 32, 36, .46); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.skin-a .rstage { justify-content: flex-end; gap: 0; }
+.skin-a .res-card { width: 1080px; margin: 0; padding: 34px 44px 10px; border-radius: 36px 36px 0 0; border: 0; box-shadow: 0 -18px 50px rgba(10, 30, 34, .22);
+  display: grid; grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "char title title" "char sub sub" "char stars stars" "char week next";
+  column-gap: 30px; row-gap: 10px; align-items: center; animation: sheetup .55s cubic-bezier(.2, .9, .3, 1) both; }
+.skin-a .res-card::before { content: ''; position: absolute; left: 50%; top: 12px; width: 56px; height: 6px; translate: -50% 0; border-radius: 99px; background: #e3e6ec; }
+.skin-a .res-card { position: relative; }
+.skin-a .res-char { grid-area: char; width: 200px; height: 200px; margin: 0; align-self: center; }
+.skin-a .res-title { grid-area: title; margin: 0; text-align: left; font-size: 40px; }
+.skin-a .res-sub { grid-area: sub; text-align: left; }
+.skin-a .res-stars { grid-area: stars; justify-content: flex-start; margin: 0; align-self: center; }
+.skin-a .res-week { grid-area: week; height: 100%; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; }
+.skin-a .res-next { grid-area: next; height: 100%; }
+.skin-a .res-stars i { width: 70px; height: 70px; } .skin-a .res-stars i:nth-child(2) { width: 88px; height: 88px; }
+.skin-a .res-btns { width: 1080px; justify-content: flex-end; padding: 18px 44px 30px; background: #fff; animation: sheetup .55s cubic-bezier(.2, .9, .3, 1) both; }
+.skin-a .res-btns .primary { min-width: 300px; height: 62px; border-radius: 22px; }
+@keyframes sheetup { 0% { transform: translateY(110%); } }
+
+/* ================================================================ round 3 — one tidy header row + parents
+   header (ref ①): back · ★ + segments · "3 of 7" · For parents · stars, one row on the content column's edges (40 px) */
+.skin-a .ltop { gap: 14px; align-items: center; }
+.skin-a .ltop #btnExit { order: 0; }
+.skin-a .ldots { order: 1; margin: 0 2px 0 4px; }
+.skin-a .ldots::before { content: ''; width: 30px; height: 30px; flex: none; margin-right: 8px; background: var(--ic-star) center / contain no-repeat; }
+.skin-a .ldots:empty { visibility: hidden; }
+.skin-a .lesson .prog { display: flex; order: 2; flex: none; max-width: none; margin: 0; }
+.skin-a .lesson .prog::before, .skin-a .lesson .pbar, .skin-a .lesson #lname { display: none; }
+.skin-a .lesson #lcount { font-size: 16px; color: #50566a; min-width: 58px; text-align: right; }
+.skin-a #btnParent { order: 3; height: 44px; }
+.skin-a .lives { order: 4; height: 44px; }
+.skin-a #btnParent svg { stroke: var(--teal); }
+/* songs / chants / games sit in a tinted panel too, so the title and the content share one left edge */
+.skin-a .fz, .skin-a .shelf { background: #edf4ff; border-radius: 30px; padding: 18px 20px; }
+.skin-a .shelf { background: #f3f0ff; }
+.skin-a .vers { justify-content: center; }
+/* plan: the parents line under the list, inside the panel */
+.skin-a .plan-goal { align-self: center; }
+/* result sheet: the parents row (오늘 배운 것 · 다시 볼 낱말) across the sheet */
+.skin-a .res-card { grid-template-areas: "char title title" "char sub sub" "char stars stars" "char week next" "char parent parent"; padding-bottom: 18px; }
+.skin-a .res-parent { grid-area: parent; }
+.skin-a #lesson.no-lives .lives { display: none; }
+
+/* ================================================================ round 4 — phones
+   portrait: the way in reflows to one column (the shared rules in learn.css + these for A's own splash / login); the lesson sits under
+   the shared turn-your-phone card. landscape: the lesson stage is 600 high (scale ≈ 0.63–0.72) → A drops the shared `.area { zoom: .8 }`
+   (it shrank tap targets below 44 px) and sizes every activity for a ~290 px panel instead; all tap targets ≥ 70 px. */
+.skin-a .rotate .primary { min-width: 0; width: 100%; }
+
+/* ---------------------------------------------------------------- the way in, portrait phone */
+body.skin-a.phone-portrait .a-splash { padding: 24px 20px !important; justify-content: center !important; }
+body.skin-a.phone-portrait .as-art { width: 100%; height: 290px; }
+body.skin-a.phone-portrait .as-art .r1 { width: 320px; height: 320px; bottom: -30px; }
+body.skin-a.phone-portrait .as-art .r2 { width: 220px; height: 220px; bottom: 30px; }
+body.skin-a.phone-portrait .as-art img { width: 390px; max-width: 100%; }
+body.skin-a.phone-portrait .as-txt { margin-top: 8px; align-items: stretch; text-align: center; gap: 14px; }
+body.skin-a.phone-portrait .as-txt .logo { justify-content: center; }
+body.skin-a.phone-portrait .as-txt .logo b { font-size: 42px; }
+body.skin-a.phone-portrait .as-txt .tag { font-size: 18px; }
+body.skin-a.phone-portrait .a-splash .sp-load { width: 100%; }
+body.skin-a.phone-portrait .a-splash .primary { height: 60px; }
+body.skin-a.phone-portrait .a-login { padding: 20px 18px !important; justify-content: flex-start !important; }
+body.skin-a.phone-portrait .al-col { width: 100%; gap: 16px; }
+body.skin-a.phone-portrait .al-banner { height: 168px; border-radius: 26px; }
+body.skin-a.phone-portrait .al-banner img { height: 146px; }
+body.skin-a.phone-portrait .a-login h1 { font-size: 32px; }
+body.skin-a.phone-portrait .a-login .lsub { font-size: 17px; }
+body.skin-a.phone-portrait .a-login .inp { height: 58px; }
+body.skin-a.phone-portrait .a-login .inp input { height: 100%; font-size: 18px; }
+body.skin-a.phone-portrait .a-login .primary.wide { height: 60px; }
+body.skin-a.phone-portrait .al-alt { flex-direction: column; align-items: stretch; gap: 6px; }
+body.skin-a.phone-portrait .al-alt .ghostbtn { height: 54px; justify-content: center; font-size: 17px; }
+body.skin-a.phone-portrait .al-alt .link { min-height: 50px; justify-content: center; font-size: 16px; }
+body.skin-a.phone-portrait .fs-top .link { min-height: 50px; font-size: 16px; }
+body.skin-a.phone-portrait .fs.who h1 { font-size: 34px; }
+body.skin-a.phone-portrait .wcard2 .av { width: 140px; height: 140px; }
+body.skin-a.phone-portrait .wcard2 b { font-size: 22px; } body.skin-a.phone-portrait .wcard2 small { font-size: 15px; }
+
+/* ---------------------------------------------------------------- the way in, landscape phone: art and text side by side */
+body.skin-a.phone-land .a-splash { flex-direction: row; gap: 40px; padding: 24px 50px; }
+body.skin-a.phone-land .as-art { width: 520px; height: 430px; flex: none; }
+body.skin-a.phone-land .as-art img { width: 480px; }
+body.skin-a.phone-land .as-txt { align-items: flex-start; margin: 0; }
+body.skin-a.phone-land .as-txt .primary { height: 72px; }
+body.skin-a.phone-land .a-login { padding: 24px 40px; }
+body.skin-a.phone-land .al-col { width: 1060px; max-width: 100%; flex-direction: row; align-items: center; gap: 36px; }
+body.skin-a.phone-land .al-banner { flex: none; width: 400px; height: 500px; place-items: center; }
+body.skin-a.phone-land .al-banner img { height: 250px; margin: 0; }
+body.skin-a.phone-land .a-login .lg-form { flex: 1; min-width: 0; }
+body.skin-a.phone-land .a-login h1 { text-align: left; } body.skin-a.phone-land .a-login .lsub { text-align: left; }
+body.skin-a.phone-land .a-login .inp { height: 72px; } body.skin-a.phone-land .a-login .inp input { height: 100%; }
+body.skin-a.phone-land .a-login .primary.wide { height: 72px; }
+body.skin-a.phone-land .al-alt .ghostbtn { height: 72px; } body.skin-a.phone-land .al-alt .link { min-height: 72px; }
+body.skin-a.phone-land .fs-top .link { min-height: 72px; }
+body.skin-a.phone-land .fs-btns .ghostbtn, body.skin-a.phone-land .fs-btns .primary { height: 72px; }
+body.skin-a.phone-land .bigin input { height: 80px; }
+
+/* ---------------------------------------------------------------- learning, landscape phone */
+body.skin-a.phone-land .lstage { grid-template-columns: minmax(0, 1fr); padding: 0 28px 108px; grid-template-rows: 82px minmax(0, 1fr); }
+body.skin-a.phone-land .ltop #btnExit { width: 72px; height: 72px; }
+body.skin-a.phone-land #btnParent { height: 72px; padding: 0 20px 0 16px; font-size: 18px; }
+body.skin-a.phone-land #btnParent svg { width: 28px; height: 28px; }
+body.skin-a.phone-land .lives { height: 56px; padding: 0 14px; } body.skin-a.phone-land .lives i { width: 30px; height: 30px; }
+body.skin-a.phone-land .lesson #lcount { font-size: 19px; }
+body.skin-a.phone-land .lesson .ltitle { margin-top: 2px; min-height: 0; font-size: 30px; padding-right: 170px; }
+body.skin-a.phone-land .lesson .lsub { margin-top: 2px; min-height: 0; font-size: 17px; padding-right: 170px; }
+body.skin-a.phone-land .gcard { top: 82px; right: 36px; width: 160px; height: 96px; }
+body.skin-a.phone-land .gcard .tata { height: 200px; bottom: -106px; }
+body.skin-a.phone-land .area, body.skin-a.phone-land .fz, body.skin-a.phone-land .shelf { margin-top: 10px; }
+body.skin-a.phone-land .area { zoom: 1; padding: 8px 16px; gap: 12px; }
+body.skin-a.phone-land .lesson .help { margin: 6px 0 0; min-height: 0; font-size: 15px; }
+body.skin-a.phone-land .lesson .bot { height: 96px; }
+body.skin-a.phone-land .lesson .bot .rb { width: 72px; height: 72px; }
+body.skin-a.phone-land .lesson .bot .rb svg { width: 30px; height: 30px; }
+body.skin-a.phone-land .lesson .bot #btnLeft { left: 28px; } body.skin-a.phone-land .lesson .bot #btnHint { right: 28px; }
+body.skin-a.phone-land .lesson .listen { width: 72px; height: 72px; left: 112px; bottom: 12px; }
+body.skin-a.phone-land .lesson .listen svg { width: 30px; height: 30px; }
+body.skin-a.phone-land .lesson .bot .primary { width: 520px; height: 72px; font-size: 22px; }
+body.skin-a.phone-land .lesson .fbar { bottom: 104px; height: 78px; width: min(100%, 760px); }
+body.skin-a.phone-land .lesson .fbar b { font-size: 24px; } body.skin-a.phone-land .lesson .fbar .fb-char { height: 104px; }
+body.skin-a.phone-land .lesson.fb .area { padding-bottom: 84px; }
+/* the activities, sized for the ~290 px panel; tap targets ≥ 70 px */
+body.skin-a.phone-land .say { width: 70px; height: 70px; } body.skin-a.phone-land .say svg { width: 32px; height: 32px; }
+body.skin-a.phone-land .pc { width: 160px; height: 168px; } body.skin-a.phone-land .pc img { width: 118px; height: 118px; }
+body.skin-a.phone-land .row.four .pc { width: 150px; }
+body.skin-a.phone-land .pc.big { width: 200px; height: 200px; } body.skin-a.phone-land .pc.big img { width: 150px; height: 150px; }
+body.skin-a.phone-land .ltile { width: 130px; height: 130px; font-size: 78px; }
+body.skin-a.phone-land .ltile.sm { width: 100px; height: 100px; font-size: 58px; }
+body.skin-a.phone-land .oxrow { gap: 36px; } body.skin-a.phone-land .ox { gap: 14px; } body.skin-a.phone-land .oxb { width: 150px; height: 86px; }
+body.skin-a.phone-land .trace-row { gap: 18px; }
+body.skin-a.phone-land .lcard, body.skin-a.phone-land .tpad { width: 280px; height: 280px; }
+body.skin-a.phone-land .lcard { gap: 10px; } body.skin-a.phone-land .lcard .up { font-size: 140px; } body.skin-a.phone-land .lcard .lo { font-size: 104px; }
+body.skin-a.phone-land .tpad { padding: 18px; }
+body.skin-a.phone-land .forcard { width: 220px; padding: 14px; gap: 4px; } body.skin-a.phone-land .forcard b { font-size: 44px; } body.skin-a.phone-land .forcard img { width: 110px; height: 110px; margin: 2px 0; }
+body.skin-a.phone-land .blend { gap: 16px; } body.skin-a.phone-land .btiles { min-height: 128px; }
+body.skin-a.phone-land .btile { width: 124px; height: 124px; font-size: 78px; } body.skin-a.phone-land .bword { font-size: 84px; padding: 6px 40px 10px; }
+body.skin-a.phone-land .bopts { min-height: 84px; } body.skin-a.phone-land .wcard { height: 84px; min-width: 170px; font-size: 46px; }
+body.skin-a.phone-land .sentence { font-size: 40px; } body.skin-a.phone-land .chip img { width: 92px; height: 92px; } body.skin-a.phone-land .chip span { font-size: 32px; }
+body.skin-a.phone-land .sayrow { gap: 30px; } body.skin-a.phone-land .say-side { gap: 14px; } body.skin-a.phone-land .say-word { font-size: 60px; }
+body.skin-a.phone-land .smic { width: 100px; height: 100px; } body.skin-a.phone-land .sbtn { width: 72px; height: 72px; }
+body.skin-a.phone-land .scards { gap: 18px; } body.skin-a.phone-land .scard { width: 200px; height: 250px; } body.skin-a.phone-land .scard b { font-size: 96px; } body.skin-a.phone-land .scard img { width: 80px; height: 80px; }
+body.skin-a.phone-land .wgrid { grid-template-columns: repeat(3, 180px); gap: 10px; } body.skin-a.phone-land .wgrid.four { grid-template-columns: repeat(4, 170px); }
+body.skin-a.phone-land .wc { height: 136px; } body.skin-a.phone-land .wc img { width: 84px; height: 84px; } body.skin-a.phone-land .wc b { font-size: 26px; }
+body.skin-a.phone-land .area:has(.match) { padding-top: 4px; padding-bottom: 4px; }
+body.skin-a.phone-land .match { grid-template-columns: 130px 200px 240px; row-gap: 4px; }
+body.skin-a.phone-land .mpic { width: 110px; height: 70px; } body.skin-a.phone-land .mpic img { width: 56px; height: 56px; }
+body.skin-a.phone-land .mword { height: 70px; font-size: 30px; }
+body.skin-a.phone-land .page { width: 340px; }
+body.skin-a.phone-land .area:has(.page) { gap: 10px; }
+body.skin-a.phone-land .rw { font-size: 40px; padding: 12px 18px 14px; }
+body.skin-a.phone-land .area:has(.lines) { padding-top: 4px; padding-bottom: 4px; }
+body.skin-a.phone-land .lines { gap: 4px; max-width: 820px; }
+body.skin-a.phone-land .lrow { min-height: 70px; padding: 6px 18px; } body.skin-a.phone-land .lrow .say { width: 56px; height: 56px; }
+body.skin-a.phone-land .lrow .rw { font-size: 34px; }
+/* build: the picture left, the slots and the tiles stacked right */
+body.skin-a.phone-land .area:has(.slots) { display: grid; grid-template-columns: auto auto; grid-template-areas: "pic slots" "pic tiles"; justify-content: center; align-content: center; column-gap: 34px; row-gap: 18px; }
+body.skin-a.phone-land .area:has(.slots) .bpic { grid-area: pic; align-self: center; }
+body.skin-a.phone-land .area:has(.slots) .slots { grid-area: slots; justify-self: start; align-self: end; }
+body.skin-a.phone-land .area:has(.slots) .tiles { grid-area: tiles; justify-self: start; align-self: start; }
+body.skin-a.phone-land .bpic { width: 176px; height: 176px; }
+body.skin-a.phone-land .slot, body.skin-a.phone-land .slot .tile { width: 90px; height: 90px; }
+body.skin-a.phone-land .tile { width: 84px; height: 84px; }
+body.skin-a.phone-land .sayrow .bpic { width: 170px; height: 170px; }
+body.skin-a.phone-land .fword { font-size: 60px; } body.skin-a.phone-land .blank { height: 74px; min-width: 66px; }
+body.skin-a.phone-land .sortrow { gap: 30px; } body.skin-a.phone-land .bask { width: 220px; height: 250px; } body.skin-a.phone-land .bask b { font-size: 70px; }
+body.skin-a.phone-land .sortpic { width: 180px; height: 180px; } body.skin-a.phone-land .sortpic img { width: 140px; height: 140px; }
+/* plan list, a little tighter */
+body.skin-a.phone-land .plan { width: 640px; padding: 6px; }
+body.skin-a.phone-land .prow { padding: 6px 12px; }
+body.skin-a.phone-land .plan-goal { font-size: 15px; }
+/* songs / chants: the video gets the height; the version chips step aside on a phone */
+body.skin-a.phone-land .fz { padding: 10px 14px; gap: 10px; }
+body.skin-a.phone-land .vers { display: none; }
+body.skin-a.phone-land .gcard2 { min-height: 72px; }
+/* result sheet */
+body.skin-a.phone-land .res-card { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); padding: 20px 36px 8px; row-gap: 6px; }
+body.skin-a.phone-land .res-char { width: 150px; height: 150px; } body.skin-a.phone-land .res-char .tata { height: 164px; }
+body.skin-a.phone-land .res-title { font-size: 32px; } body.skin-a.phone-land .res-sub { font-size: 16px; }
+body.skin-a.phone-land .res-stars i { width: 54px; height: 54px; } body.skin-a.phone-land .res-stars i:nth-child(2) { width: 68px; height: 68px; translate: 0 -6px; }
+body.skin-a.phone-land .res-week { padding: 10px 14px; } body.skin-a.phone-land .week-big .wd { width: 40px; height: 40px; }
+body.skin-a.phone-land .res-next { padding: 8px 12px; } body.skin-a.phone-land .res-next .pi { width: 48px; height: 48px; }
+body.skin-a.phone-land .res-parent { padding: 8px 12px; }
+body.skin-a.phone-land .res-btns { padding: 10px 36px 14px; }
+body.skin-a.phone-land .res-btns .ghostbtn, body.skin-a.phone-land .res-btns .primary { height: 72px; }
+/* the For parents sheet on a phone (full width — learn.css): two columns, bigger type, 72 px targets */
+body.skin-a.phone-land .ps-head { padding: 14px 28px 12px; }
+body.skin-a.phone-land .ps-head b { font-size: 28px; }
+body.skin-a.phone-land .ps-ic { width: 56px; height: 56px; } body.skin-a.phone-land .ps-ic svg { width: 32px; height: 32px; }
+body.skin-a.phone-land .ps-head .rb { width: 72px; height: 72px; }
+body.skin-a.phone-land .ps-body { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 18px 36px; padding: 18px 32px 28px; }
+body.skin-a.phone-land .ps-lesson { grid-column: 1 / -1; font-size: 18px; }
+body.skin-a.phone-land .ps-body h4 { font-size: 18px; }
+body.skin-a.phone-land .ps-body p { font-size: 21px; }
+body.skin-a.phone-land .ps-sent { font-size: 24px !important; }
+body.skin-a.phone-land .ps-words { gap: 10px; } body.skin-a.phone-land .ps-words button { height: 72px; padding: 0 24px; font-size: 25px; }
+body.skin-a.phone-land .ps-parts { font-size: 20px; }
+body.skin-a.phone-land .ps-help { padding: 16px 20px; }
+body.skin-a.phone-portrait .eye { width: 50px; height: 50px; }
+
+/* ================================================================ round 5 — learning on a PORTRAIT phone (stage 430 wide, scale ≈ 0.87–1)
+   A's own skeleton in one column: back · ★ segments · count · For parents · stars on top; title left with Tata peeking at the top right;
+   the tinted activity panel; a full-width white action bar at the bottom (speaker · retry · wide teal Check/Next · hint);
+   result = the bottom sheet, one column. Sits on top of the shared portrait rules in learn.css; targets ≥ 52 stage px. */
+body.skin-a.phone-portrait .lstage { grid-template-rows: 64px minmax(0, 1fr); padding: 0 16px 108px; }
+body.skin-a.phone-portrait .ltop { gap: 8px; }
+body.skin-a.phone-portrait .ltop #btnExit { width: 52px; height: 52px; }
+body.skin-a.phone-portrait .ldots { gap: 4px; margin: 0 2px; }
+body.skin-a.phone-portrait .ldots::before { width: 22px; height: 22px; margin-right: 4px; }
+body.skin-a.phone-portrait .ldots i { height: 10px; }
+body.skin-a.phone-portrait .lesson #lcount { font-size: 15px; min-width: 0; }
+body.skin-a.phone-portrait #btnParent { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
+body.skin-a.phone-portrait #btnParent svg { width: 24px; height: 24px; }
+body.skin-a.phone-portrait .lives { height: 38px; padding: 0 8px; gap: 1px; } body.skin-a.phone-portrait .lives i { width: 21px; height: 21px; }
+/* Tata peeks over the panel from the top right of the title block */
+body.skin-a.phone-portrait .gcard { right: 14px; top: 66px; width: 118px; height: 104px; flex: none; border-radius: 0; }
+body.skin-a.phone-portrait .gcard .tata { height: 196px; bottom: -96px; margin: 0; }
+body.skin-a.phone-portrait .act { padding-top: 0; }
+body.skin-a.phone-portrait .lesson .ltitle { margin-top: 8px; min-height: 0; font-size: 30px; line-height: 1.12; padding-right: 116px; }
+body.skin-a.phone-portrait .lesson .lsub { margin-top: 6px; min-height: 0; font-size: 15.5px; padding-right: 116px; }
+body.skin-a.phone-portrait #lesson.free .ltitle, body.skin-a.phone-portrait #lesson.free .lsub,
+body.skin-a.phone-portrait #lesson[data-mode="frame"] .ltitle, body.skin-a.phone-portrait #lesson[data-mode="frame"] .lsub,
+body.skin-a.phone-portrait #lesson[data-mode="shelf"] .ltitle, body.skin-a.phone-portrait #lesson[data-mode="shelf"] .lsub { padding-right: 0; }
+body.skin-a.phone-portrait .area, body.skin-a.phone-portrait .fz, body.skin-a.phone-portrait .shelf { margin-top: 16px; }
+body.skin-a.phone-portrait .area { padding: 16px 12px; gap: 16px; border-radius: 26px; }
+body.skin-a.phone-portrait .fz, body.skin-a.phone-portrait .shelf { padding: 14px 12px; border-radius: 26px; }
+body.skin-a.phone-portrait .lesson .help { margin: 10px 0 0; font-size: 14.5px; min-height: 0; }
+/* the action bar */
+body.skin-a.phone-portrait .lesson .bot { height: 96px; padding: 0 16px 0 80px; gap: 10px; justify-content: flex-start; }
+body.skin-a.phone-portrait #lesson:has(#bubble.gone) .bot { padding-left: 16px; }
+body.skin-a.phone-portrait .lesson .bot #btnLeft, body.skin-a.phone-portrait .lesson .bot #btnHint { position: static; translate: none; flex: none; width: 54px; height: 54px; }
+body.skin-a.phone-portrait .lesson .bot .rb.gone { display: none; }
+body.skin-a.phone-portrait .lesson .bot .rb svg { width: 26px; height: 26px; }
+body.skin-a.phone-portrait .lesson .bot .primary { flex: 1; width: auto; min-width: 0; height: 60px; padding: 0 12px; gap: 8px; font-size: 18px; white-space: nowrap; border-radius: 20px; }
+body.skin-a.phone-portrait .lesson .listen { flex: none; left: 16px; bottom: 21px; width: 54px; height: 54px; }
+body.skin-a.phone-portrait .lesson .listen svg { width: 26px; height: 26px; }
+body.skin-a.phone-portrait .lesson .fbar { left: 16px; right: 16px; width: auto; bottom: 108px; translate: none; height: 72px; }
+/* the activities inside the ~374 px panel; every tap target ≥ 52 */
+body.skin-a.phone-portrait .say { width: 52px; height: 52px; } body.skin-a.phone-portrait .say svg { width: 26px; height: 26px; }
+body.skin-a.phone-portrait .lrow .say { width: 52px; height: 52px; }
+body.skin-a.phone-portrait .pc, body.skin-a.phone-portrait .row.four .pc { width: 164px; }
+body.skin-a.phone-portrait .wgrid, body.skin-a.phone-portrait .wgrid.four { gap: 8px; }
+body.skin-a.phone-portrait .match { grid-template-columns: 92px minmax(0, 1fr) 140px; column-gap: 8px; }
+body.skin-a.phone-portrait .tpad, body.skin-a.phone-portrait .lcard { width: 310px; }
+body.skin-a.phone-portrait .area:has(.plan) { flex: none; justify-content: flex-start; padding: 12px; }
+body.skin-a.phone-portrait .plan { width: 100%; padding: 6px; }
+body.skin-a.phone-portrait .prow { min-height: 66px; }
+body.skin-a.phone-portrait .plan-goal { font-size: 15px; }
+/* songs / chants: the video full width at 16:9, the version chips under it */
+body.skin-a.phone-portrait .fz-box { flex: none; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+body.skin-a.phone-portrait .fz-in { border-radius: 20px; }
+body.skin-a.phone-portrait .vers { justify-content: flex-start; flex-wrap: wrap; overflow: visible; }
+body.skin-a.phone-portrait .ver { min-height: 52px; }
+body.skin-a.phone-portrait .shelf-grid { gap: 10px; padding: 2px 2px 10px; }
+/* For parents sheet */
+body.skin-a.phone-portrait .ps-head .rb { width: 52px; height: 52px; }
+body.skin-a.phone-portrait .ps-words button { height: 52px; padding: 0 18px; font-size: 19px; }
+/* result: the bottom sheet, one column — Tata + title side by side, then stars, this week, up next, for parents */
+body.skin-a.phone-portrait .rstage { padding: 0; gap: 0; justify-content: flex-end; }
+body.skin-a.phone-portrait .res-card { width: 100%; margin: 0; padding: 30px 20px 6px; border-radius: 32px 32px 0 0;
+  grid-template-columns: 108px minmax(0, 1fr); grid-template-areas: "char title" "char sub" "stars stars" "week week" "next next" "parent parent"; column-gap: 16px; row-gap: 12px; }
+body.skin-a.phone-portrait .res-char { width: 108px; height: 108px; margin: 0; }
+body.skin-a.phone-portrait .res-char .tata { height: 122px; }
+body.skin-a.phone-portrait .res-title { font-size: 30px; align-self: end; line-height: 1.1; }
+body.skin-a.phone-portrait .res-sub { align-self: start; font-size: 16px; margin: 0; }
+body.skin-a.phone-portrait .res-stars { justify-content: center; margin: 2px 0; }
+body.skin-a.phone-portrait .res-stars i { width: 58px; height: 58px; } body.skin-a.phone-portrait .res-stars i:nth-child(2) { width: 74px; height: 74px; }
+body.skin-a.phone-portrait .res-week { height: auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+body.skin-a.phone-portrait .res-next { height: auto; }
+body.skin-a.phone-portrait .res-btns { width: 100%; padding: 12px 20px 22px; gap: 10px; }
+body.skin-a.phone-portrait .res-btns .ghostbtn, body.skin-a.phone-portrait .res-btns .primary { height: 60px; min-width: 0; white-space: nowrap; }
+body.skin-a.phone-portrait .res-btns .ghostbtn { flex: 0 0 128px; }
+body.skin-a.phone-portrait .res-btns svg { flex: none; width: 22px; height: 22px; }
+body.skin-a.phone-portrait .res-btns .primary { flex: 1; padding: 0 16px; font-size: 19px; }
+
+/* ================================================================ round 5 — the start guide (.fs.pguide, js/startflow.js) in A's look
+   the way-in mint wash · the picture in a tinted panel (A's activity panels), the text beside it · A's segmented progress and its
+   full-width white action bar at the bottom. Tablet: side by side; landscape phone: same, 72 px targets; portrait: one column. */
+.skin-a .fs.pguide { background: linear-gradient(160deg, #f1fbf9 0%, #fff 55%); padding: 30px 56px 0; gap: 16px; }
+.skin-a .gd-top { min-height: 52px; }
+.skin-a .gd-tag { height: 44px; padding: 0 16px 0 12px; background: #fff; color: var(--teal-d); border: 1.5px solid #d7f1ed; box-shadow: 0 6px 16px rgba(20, 70, 70, .08); font-size: 16px; }
+.skin-a .gd-tag svg { color: var(--teal); }
+.skin-a #gdSkip { min-height: 48px; padding: 0 20px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line-2); font-weight: 800; font-size: 16px; color: #50566a; }
+.skin-a .gd-slide { grid-template-columns: 640px minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; column-gap: 56px; row-gap: 14px; text-align: left; }
+.skin-a .gd-slide.on { display: grid; }
+.skin-a .gd-vis { grid-row: 1 / 4; width: 640px; height: 430px; border: 0; border-radius: 34px; background: var(--panel, #eef8f6); }
+.skin-a .gd-slide:nth-child(2) { --panel: #f3f0ff; } .skin-a .gd-slide:nth-child(3) { --panel: #fff6e0; } .skin-a .gd-slide:nth-child(4) { --panel: #ffeef3; }
+.skin-a .gd-slide h1 { grid-column: 2; align-self: end; margin: 0; font-size: 36px; line-height: 1.25; }
+.skin-a .gd-slide h1::before { display: block; width: max-content; margin-bottom: 14px; padding: 6px 14px; border-radius: 99px; background: var(--teal-l, #e3f6f3); color: var(--teal-d); font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 15px; letter-spacing: .04em; }
+.skin-a .gd-slide:nth-child(1) h1::before { content: 'STEP 1'; } .skin-a .gd-slide:nth-child(2) h1::before { content: 'STEP 2'; }
+.skin-a .gd-slide:nth-child(3) h1::before { content: 'STEP 3'; } .skin-a .gd-slide:nth-child(4) h1::before { content: 'STEP 4'; }
+.skin-a .gd-slide p { grid-column: 2; align-self: start; max-width: 480px; font-size: 19px; line-height: 1.7; color: #5d6377; }
+.skin-a .gv-flow .nd { width: 124px; }
+.skin-a .gv-flow .ar { color: var(--teal); }
+.skin-a .gv-path i.now { border-color: var(--teal); box-shadow: 0 0 0 5px #c9ece7; }
+.skin-a .gv-help .sheet small { color: var(--teal-d); }
+.skin-a .gv-more { display: flex; align-items: center; gap: 22px; }
+.skin-a .gv-help .pill, .skin-a .gv-more .pill { white-space: nowrap; flex: none; }
+.skin-a .gd-bot { flex: none; height: 104px; margin: 0 -56px; padding: 0 56px; background: #fff; border-top: 1.5px solid #edf0f3; box-shadow: 0 -10px 30px rgba(20, 50, 60, .06); }
+.skin-a .gd-dots { flex: 0 0 360px; gap: 6px; }
+.skin-a .gd-dots i { flex: 1; width: auto; height: 12px; border-radius: 99px; background: #eceef3; transition: background .3s; }
+.skin-a .gd-dots i:has(~ i.on) { background: var(--teal); }
+.skin-a .gd-dots i.on { width: auto; background: #9fdcd5; animation: segnow 1.4s ease-in-out infinite; }
+.skin-a #gdNext { min-width: 0; width: 420px; height: 64px; border-radius: 22px; font-size: 21px; }
+/* 4:3 tablets: more height for the picture */
+@media (max-aspect-ratio: 3/2) { body.skin-a:not(.phone-portrait):not(.phone-land) .gd-vis { height: 500px; } }
+/* landscape phone (600-high stage, scale ≈ 0.65): 72 px targets */
+body.skin-a.phone-land .fs.pguide { padding: 20px 44px 0; gap: 10px; }
+body.skin-a.phone-land .gd-tag { height: 56px; font-size: 18px; }
+body.skin-a.phone-land #gdSkip { min-height: 72px; padding: 0 28px; font-size: 19px; }
+body.skin-a.phone-land .gd-slide { grid-template-columns: 560px minmax(0, 1fr); column-gap: 44px; }
+body.skin-a.phone-land .gd-vis { width: 560px; height: 330px; }
+body.skin-a.phone-land .gd-slide h1 { font-size: 34px; } body.skin-a.phone-land .gd-slide h1::before { font-size: 17px; margin-bottom: 10px; }
+body.skin-a.phone-land .gd-slide p { font-size: 22px; line-height: 1.6; }
+body.skin-a.phone-land .gv-help img, body.skin-a.phone-land .gv-more img.t { display: none; }
+body.skin-a.phone-land .gv-flow .nd { width: 110px; height: 140px; } body.skin-a.phone-land .gv-flow .ar svg { width: 16px; }
+body.skin-a.phone-land .gd-bot { height: 100px; margin: 0 -44px; padding: 0 44px; }
+body.skin-a.phone-land #gdNext { height: 76px; width: 460px; font-size: 23px; }
+/* portrait phone: one column — the panel, STEP, title, text; the segments and a full-width button in the bottom bar */
+body.skin-a.phone-portrait .fs.pguide { padding: 18px 18px 0; gap: 12px !important; }
+body.skin-a.phone-portrait #gdSkip { min-height: 52px; width: auto; }
+body.skin-a.phone-portrait .gd-slide.on { display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: left; }
+body.skin-a.phone-portrait .gd-vis { width: 100%; height: 250px; border-radius: 28px; }
+body.skin-a.phone-portrait .gd-slide h1, body.skin-a.phone-portrait .gd-slide p { align-self: stretch; }
+body.skin-a.phone-portrait .gv-more { flex-direction: column; gap: 12px; }
+body.skin-a.phone-portrait .gd-slide h1 { font-size: 26px; margin-top: 4px; } body.skin-a.phone-portrait .gd-slide h1::before { margin-bottom: 10px; font-size: 14px; }
+body.skin-a.phone-portrait .gd-slide p { max-width: none; font-size: 17px; line-height: 1.65; }
+body.skin-a.phone-portrait .gd-bot { height: auto; margin: 0 -18px; padding: 14px 18px 18px; flex-direction: column; align-items: stretch; gap: 14px; }
+body.skin-a.phone-portrait .gd-dots { flex: none; }
+body.skin-a.phone-portrait #gdNext { width: 100%; height: 60px; font-size: 19px; }
