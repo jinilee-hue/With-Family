@@ -7,7 +7,8 @@
 // Parents (dark modal with a left sidebar like PF B's parent center). Learning screens stay white (css/skin-e.css).
 // Company art only (Tata / Bobo / Nunu, word pictures, POLY in context, content thumbnails); line icons on buttons, no emoji.
 import { lessons, stats, badges, esc, LINE, stopArt } from './shell-common.js';
-import { LESSON_GOALS, STOP_GOALS } from './goals.js';
+import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
+import { mountReports, RI } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
@@ -52,7 +53,7 @@ const IC = {
   chat: svg('<path d="M12 4.5c4.7 0 8.5 2.9 8.5 6.5s-3.8 6.5-8.5 6.5c-.8 0-1.6-.1-2.4-.3L5.5 19.5l.9-3.6C4.6 14.7 3.5 13 3.5 11c0-3.6 3.8-6.5 8.5-6.5z"/>'),
   compass: svg('<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
 };
-const I = n => LINE[n] || IC[n] || '';
+const I = n => n === 'report' ? RI.report : LINE[n] || IC[n] || '';
 const STAR3 = n => `<span class="e-stars">${[0, 1, 2].map(k => `<i class="${k < n ? 'on' : ''}">${LINE.star}</i>`).join('')}</span>`;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const ymd = d => d.toLocaleDateString('sv');
@@ -60,7 +61,7 @@ const pad2 = n => String(n).padStart(2, '0');
 
 const at0 = ALIAS[qs.get('at')] || qs.get('at');
 let api = null, page = PAGES.includes(at0) ? at0 : 'home', lessonN = 3, justKey = null, busy = false;
-let songTab = 'Letter Chants', gameTab = 'all', ptab = 'goals';
+let songTab = 'Letter Chants', gameTab = 'all', ptab = new URLSearchParams(location.search).get('tab') || 'report';
 
 // ---------------------------------------------------------------- the way in (FLOW_SKIN): splash + sign in on the neon floor
 const brand = (sym, word) => `<wf-brand kind="lock" size="${sym}" tone="dark" word="${word}"></wf-brand>`;
@@ -331,7 +332,7 @@ const VIEW = {
   // ---- PARENTS: PF B parent center — a dark modal with a left sidebar over the dimmed arcade
   parents() {
     const m = me(), l = focusLesson();
-    const MENU = [['goals', '학습 목표', 'target'], ['flow', '학습 흐름', 'route'], ['week', '이번 주', 'week'], ['help', '도와주는 법', 'bulb'], ['words', '낱말 · 문장', 'words'], ['prog', '진행', 'chart'], ['guide', '사용 가이드', 'guide'], ['faq', '자주 묻는 질문', 'faq']];
+    const MENU = [['report', '리포트', 'report'], ['goals', '학습 목표', 'target'], ['flow', '학습 흐름', 'route'], ['week', '이번 주', 'week'], ['help', '도와주는 법', 'bulb'], ['words', '낱말 · 문장', 'words'], ['prog', '진행', 'chart'], ['guide', '사용 가이드', 'guide'], ['faq', '자주 묻는 질문', 'faq']];
     return `<section class="e-page e-parents">
       <div class="e-under" aria-hidden="true">${VIEW.home()}</div>
       <div class="e-modal" data-i>
@@ -341,8 +342,8 @@ const VIEW = {
           <nav class="e-menu">${MENU.map(([k, t, ic]) => `<button class="${k === ptab ? 'on' : ''}" data-ptab="${k}">${I(ic)}<span>${t}</span></button>`).join('')}</nav>
         </aside>
         <div class="e-pbody">
-          <header class="e-ph"><div><small>${esc((LESSON_GOALS[l.n] || {}).title || `Lesson ${l.n}`)}</small><h2>${MENU.find(x => x[0] === ptab)[1]}</h2></div>${lswitch(l)}<button class="e-x" data-go="home" aria-label="닫기">${IC.close}</button></header>
-          <div class="e-pcont" id="epcont">${PANEL[ptab](l)}</div>
+          <header class="e-ph"><div><small>${esc((LESSON_GOALS[l.n] || {}).title || `Lesson ${l.n}`)}</small><h2>${(MENU.find(x => x[0] === ptab) || MENU[0])[1]}</h2></div>${lswitch(l)}<button class="e-x" data-go="home" aria-label="닫기">${IC.close}</button></header>
+          <div class="e-pcont" id="epcont">${(PANEL[ptab] || PANEL.report)(l)}</div>
         </div>
       </div>
     </section>`;
@@ -352,9 +353,10 @@ const lswitch = l => `<div class="e-sw">${lessons(api).map(x => `<button class="
 
 // the parent panels (Korean)
 const PANEL = {
+  report() { return '<div class="e-rp" data-rp></div>'; },
   goals(l) {
     const LG = LESSON_GOALS[l.n] || { summary: '', goals: [] }, done = new Set(l.stops.filter(x => x.st === 'done').map(x => x.it.n.id));
-    const MAP = l.n === 2 ? { 0: ['a-lower', 'a-learn'], 1: ['a-sayit', 'a-sort'], 2: ['a-hfw'], 3: ['a-ican', 'a-fluency'], 4: ['a-trace'] } : { 0: ['lsc', 'learn-blend', 'line1'], 1: ['line2'], 2: ['context', 'fluency', 'story'], 3: ['hfw'], 4: ['trace'] };
+    const MAP = GOAL_STOPS[l.n] || [];   // the shared goal → stops map (js/goals.js)
     const ok = i => l.n !== 1 ? (MAP[i] || []).every(id => done.has(id)) : l.done === l.total;
     return `<p class="e-lead">${LG.summary}</p>
       <ol class="e-goals">${LG.goals.map((g, i) => `<li class="${ok(i) ? 'done' : ''}"><span class="no">${ok(i) ? LINE.check : i + 1}</span><div><b>${g.t}</b><p>${g.d}</p></div>${ok(i) ? '<em>완료</em>' : ''}</li>`).join('')}</ol>`;
@@ -437,13 +439,14 @@ const AFTER = {
     })();
   },
   parents(main) {
+    mountReports(main, api, focusLesson().n, { switch: false });
     main.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => {
       api.A.sfx.tap(); ptab = b.dataset.ptab;
       main.querySelectorAll('[data-ptab]').forEach(x => x.classList.toggle('on', x === b));
       const l = focusLesson(), pc = main.querySelector('#epcont');
       pc.innerHTML = PANEL[ptab](l); pc.scrollTop = 0; pc.classList.remove('in'); void pc.offsetWidth; pc.classList.add('in');
       main.querySelector('.e-ph h2').textContent = b.querySelector('span').textContent;
-      bind(pc);
+      bind(pc); mountReports(pc, api, l.n, { switch: false });
     });
   },
 };

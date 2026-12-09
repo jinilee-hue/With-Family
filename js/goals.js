@@ -45,6 +45,14 @@ export const LESSON_GOALS = {
   },
 };
 
+/** which stops serve each goal of LESSON_GOALS[n].goals (same order) — the parents pages' goal checks and the report's 0–100 goal
+    gauges (each goal on its own, not shares of 100) read this one map (2026-12-09, parent report) */
+export const GOAL_STOPS = {
+  3: [['lsc', 'learn-blend', 'line1', 'line3', 'sort'], ['line2', 'build'], ['context', 'fluency', 'story', 'review'], ['hfw', 'read-write'], ['trace', 'dictation']],
+  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort', 'a-sw'], ['a-hfw', 'a-build'], ['a-ican', 'a-fluency', 'a-check'], ['a-trace', 'a-dict']],
+  1: [['chant', 'learn-say', 'mf-a'], ['say-it', 'sort', 'mf-b', 'mf-c', 'review'], ['trace', 'say-write']],
+};
+
 /** each stop of Lesson 3: what it is for (goal) and how a parent can help (how) */
 export const STOP_GOALS = {
   'song-abc': { goal: '알파벳 노래로 글자 이름과 순서를 익혀요.', how: '같이 노래하며 화면의 글자를 손가락으로 짚어 주세요.' },
@@ -103,6 +111,8 @@ export const STEP_TIPS = {
   build: { what: '글자를 순서대로 놓아 낱말 만들기', how: '소리를 하나씩 말해 주면 순서를 찾기 쉬워요.' },
   first: { what: '첫 글자 고르기', how: '"첫소리가 뭐였지?"라고 물어봐 주세요.' },
   baskets: { what: '첫소리로 그림 나누기', how: '그림 이름을 말하고 어느 바구니인지 물어봐 주세요.' },
+  record: { what: '문장을 읽고 녹음하기', how: '마이크를 누르고 한 줄씩 소리 내어 읽게 해 주세요. 녹음은 이 기기에만 저장되고 7일 뒤 지워져요.' },
+  show: { what: '녹음을 부모님께 들려주기', how: '"엄마 아빠 불러요"를 누르면 줄마다 아이 소리를 듣고 표정을 고를 수 있어요. 아이에게 한마디도 남겨 주세요.' },
 };
 /** a lesson whose sound needs other words for the same activity (Lesson 2: short a is heard inside the word) */
 export const STEP_TIPS_BY_LESSON = {

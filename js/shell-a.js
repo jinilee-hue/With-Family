@@ -3,7 +3,8 @@
 // tiles, Quiz Time card, bottom tabs). Lessons = ② "Alphabet" page (header + progress, Letter of the Day, the 18 stops as rows).
 // Profile = ② right (Great job, streak, stats, badges, recent). Parent dashboard = ① right. White + teal, company art, line icons.
 import { lessons, stats, featured, esc, LINE, stopArt } from './shell-common.js';
-import { LESSON_GOALS, STOP_GOALS } from './goals.js';
+import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
+import { mountReports } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 
@@ -17,8 +18,7 @@ let api = null, page = 'home', lessonN = 3, back = 'home', song = 'Alphabet Song
 const PAGES_TAB = { home: 'home', path: 'path', lessons: 'path', rewards: 'rewards', me: 'me', parents: 'parents' };
 // round 3 (user: "학부모가 학습플로우와 학습목표를 알수 있게 … 도와주기 쉬운 ui구조"): a Parents tab and a goal line per stop
 // (no goals on the child's home — user: "홈에 학습목표가 들어가면 안되지")
-const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1', 'line3'], ['line2'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
-  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
+// GOAL_STOPS: the shared goal → stops map (js/goals.js)
 const TIPS = ['하루 15~20분, 2~3칸이면 충분해요. 매일 조금씩이 가장 좋아요.', '정답을 바로 알려 주기보다 "다시 들어 볼까?" 하고 기다려 주세요.', '끝난 칸은 언제든 다시 할 수 있어요. 별 3개를 함께 목표로 해 보세요.'];
 const BUDDY = { tata: { img: 'assets/img/chars/tata.webp', bg: '#ffe6d3' }, bobo: { img: 'assets/img/chars/bobo.webp', bg: '#dde9ff' }, nunu: { img: 'assets/img/chars/nunu.webp', bg: '#fff1c2' } };
 const ICX = {
@@ -310,6 +310,7 @@ const VIEWS = {
       <header class="a-head pp-head" data-i><button class="a-back pp-close" data-go="home" aria-label="Close">${api.I.close}</button><span class="pp-ic">${api.I.parent}</span><div><h1>For parents</h1><p>${esc(who())} · 이번 레슨의 목표와 순서, 집에서 도와주는 방법</p></div>
         <button class="a-ghost pp-gbtn" data-guide-jump>${ICX.help}<span>사용 가이드</span></button>
         <div class="a-fchips">${ls.filter(x => x.open).map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-plesson="${x.n}">Lesson ${x.n} · ${x.up}${x.letter}</button>`).join('')}</div></header>
+      <div class="pp-report" data-i data-rp></div>
       <div class="pp-row1">
         <article class="pp-goal" data-i><small class="pp-k">이번 레슨의 목표</small><h2>${G.title}</h2><p>${G.summary}</p><ol class="pp-goals">${goals}</ol></article>
         <article class="pp-prog" data-i><small class="pp-k">진도</small>
@@ -362,6 +363,7 @@ function guidePart() {
 // ---------------------------------------------------------------- after render
 const AFTER = {
   parents(main) {
+    mountReports(main, api, (lessons(api).find(x => x.n === lessonN && x.open) || { n: 3 }).n, { switch: false });
     if (!toGuide) return; toGuide = false;
     requestAnimationFrame(() => main.querySelector('#ppGuide')?.scrollIntoView({ block: 'start' }));
   },

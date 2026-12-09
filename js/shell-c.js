@@ -4,7 +4,8 @@
 // Songs · Games · Me); a My Streak page with a month calendar. Learning screens stay white with a purple Tata block.
 // Company art only (Tata / Bobo / Nunu, POLY in context pages, word pictures, content thumbnails); line icons on buttons.
 import { lessons, stats, badges, esc, LINE, stopArt } from './shell-common.js';
-import { LESSON_GOALS, STOP_GOALS } from './goals.js';
+import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
+import { mountReports } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
@@ -172,7 +173,7 @@ const VIEW = {
   parents() {
     const l = focusLesson(), LG = LESSON_GOALS[l.n] || { title: '', summary: '', goals: [], words: [], sentences: [], week: [] }, s = stats(api), k = streak();
     const doneIds = new Set(l.stops.filter(x => x.st === 'done').map(x => x.it.n.id));
-    const MAP = l.n === 2 ? { 0: ['a-lower', 'a-learn'], 1: ['a-sayit', 'a-sort'], 2: ['a-hfw'], 3: ['a-ican', 'a-fluency'], 4: ['a-trace'] } : { 0: ['lsc', 'learn-blend', 'line1'], 1: ['line2'], 2: ['context', 'fluency', 'story'], 3: ['hfw'], 4: ['trace'] };
+    const MAP = GOAL_STOPS[l.n] || [];   // the shared goal → stops map (js/goals.js)
     const goalDone = i => l.n !== 1 ? (MAP[i] || []).every(id => doneIds.has(id)) : l.done === l.total;
     const c = l.stops.find(x => x.st === 'cur'), cg = c && STOP_GOALS[c.it.n.id];
     // the flow, grouped by the Lesson Plan section (the part of the section name before " · ")
@@ -187,6 +188,7 @@ const VIEW = {
     const weak = (api.S.weak || []).filter(w => /^[a-z]+$/.test(w)).slice(0, 8);
     return `<section class="c-page c-parents">
       ${head('For parents', `Lesson ${l.n} · ${LG.title || l.up + l.letter}`, `<button class="p-back" data-go="home" aria-label="Back to the map">${LINE.back}<span>Map</span></button><div class="c-sw">${lessons(api).filter(x => x.open).map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-lesson="${x.n}">${x.up}${x.letter}</button>`).join('')}</div>`)}
+      <div class="p-rp" data-i data-rp></div>
       <div class="p-grid">
         <div class="p-col">
           <article class="p-card p-goals" data-i><h4>이번 레슨 목표</h4><p class="sum">${LG.summary}</p>
@@ -414,6 +416,7 @@ function bind(main) {
   main.querySelectorAll('[data-tab]').forEach(el => el.onclick = () => { api.A.sfx.tap(); songTab = el.dataset.tab; render(); });
   main.querySelectorAll('[data-say]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.say(el.dataset.say); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); });
   if (page === 'parents') main.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => { api.A.sfx.tap(); lessonN = +b.dataset.lesson; render(); });
+  if (page === 'parents') mountReports(main, api, focusLesson().n, { switch: false });
   main.querySelectorAll('[data-play]').forEach(el => el.onclick = () => {
     const [k, i] = el.dataset.play.split(':'), item = api.PLAN.catalog[k][+i];
     api.A.unlock(); api.A.sfx.tap();

@@ -292,12 +292,12 @@ document.getElementById('kid1').innerHTML = `<div class="kid1"><div class="steps
   <div class="call">${IC.wave}엄마 아빠 불러요</div></div>`;
 
 const pcHTML = (phone) => `<div class="pc"><div class="top"><h3>부모님 확인</h3><span class="sub">Lesson 3 · Fluency Reading</span>
-  <div class="meta"><span class="when">녹음 12월 9일(화) 오후 4:12</span><span class="who"><img src="../assets/img/chars/bobo-jump.webp" alt="">Mina</span><span class="x">${IC.x}</span></div></div>
+  <div class="meta"><span class="when">녹음 12월 9일(수) 오후 4:12</span><span class="who"><img src="../assets/img/chars/bobo-jump.webp" alt="">Mina</span><span class="x">${IC.x}</span></div></div>
   <p class="hint">${IC.head}아이의 녹음을 들어 보고, 줄마다 표정을 골라 주세요.</p>
   <div class="${phone ? '' : 'grid'}"><div class="lines">${LINES.map(([t, r]) => `<div class="ln"><b>${t}</b><span class="play kid">${tri}아이 소리</span><span class="play nat">${IC.spk}원어민</span>${faces(r)}</div>`).join('')}</div>
   ${phone ? '' : `<div class="side"><div class="box"><h4>전체 평가 <small>6줄을 다 듣고 한 번</small></h4><div class="overall"><div class="on">${FACE[3]}최고예요</div><div>${FACE[2]}잘했어요</div><div>${FACE[1]}좋아요</div></div></div>
     <div class="box"><h4>아이에게 한마디</h4><div class="chips"><span class="on">${IC.spark}정말 잘 읽었어!</span><span>${IC.spk}목소리가 또랑또랑했어!</span><span>${IC.muscle}끝까지 열심히 했구나!</span><span>${IC.heart}네가 자랑스러워!</span></div><div class="mine">${IC.pen}&nbsp;직접 써도 돼요</div></div>
-    <div class="foot"><span>확인 12월 9일(화)</span><span>확인한 줄 5 / 6</span></div>
+    <div class="foot"><span>확인 12월 9일(수)</span><span>확인한 줄 5 / 6</span></div>
     <div class="acts"><span class="btn off">${IC.save}기록 저장하기</span><span class="btn ghost">${IC.copy}결과 복사</span></div>
     <p class="foot" style="justify-content:center">6줄과 전체 평가를 고르면 저장할 수 있어요</p></div>`}</div></div>`;
 document.getElementById('pc').innerHTML = pcHTML(false);
@@ -309,15 +309,15 @@ document.getElementById('kid3').innerHTML = `<div class="kid3"><div class="home"
 
 const GA = [['글자와 소리', 'S·s → /s/', 92, 'var(--go)'], ['소리 잇기', 's · a · m → am, Sam', 74, 'var(--go)'], ['문장 읽기', 'I am Sam. I can see Sam.', 58, 'var(--mint)'], ['자주 쓰는 낱말', 'see, a', 40, 'var(--lav)'], ['쓰기', 'S, s 쓰는 순서', 20, 'var(--coral)']];
 const W = (w, cls) => `<span class="wd ${cls}"><img src="../assets/words/${w}.webp" alt="">${w}${IC.spk}</span>`;
-const rpHTML = () => `<div class="rp"><div class="hd"><img class="av" src="../assets/img/chars/bobo-jump.webp" alt=""><div><h3>Mina의 이번 주</h3><p>Lesson 3 · Ss · 12월 8일(월) ~ 12일(금)</p></div>
+const rpHTML = () => `<div class="rp"><div class="hd"><img class="av" src="../assets/img/chars/bobo-jump.webp" alt=""><div><h3>Mina의 이번 주</h3><p>Lesson 3 · Ss · 12월 7일(월) ~ 11일(금)</p></div>
   <div class="tabs"><span class="on">이번 주</span><span>레슨별</span><span>말하기</span><span>워크시트</span></div></div>
   <div class="g">
-    <div class="bx c12"><h4>${IC.cal}이번 주 요약 <small>12/9(화) 기준</small></h4><div class="sum">
-      <div><small>학습한 날</small><div class="days"><span class="on">월</span><span class="on today">화</span><span>수</span><span>목</span><span>금</span></div></div>
+    <div class="bx c12"><h4>${IC.cal}이번 주 요약 <small>12/9(수) 기준</small></h4><div class="sum">
+      <div><small>학습한 날</small><div class="days"><span class="on">월</span><span class="on">화</span><span class="on today">수</span><span>목</span><span>금</span></div></div>
       <div><small>끝낸 칸</small><b>8<em>/ 18</em></b></div><div><small>모은 별</small><b>21<em>개</em></b></div><div><small>공부 시간</small><b>54<em>분</em></b></div></div></div>
     <div class="bx c7"><h4>${IC.target}레슨 목표별 진행 <small>목표마다 0~100 · 각각 따로</small></h4><div class="gauges">
       ${GA.map(([t, d, v, c]) => `<div class="ga"><b>${t}<small>${d}</small></b><div class="bar"><i style="width:${v}%;--c:${c}"></i></div><span>${v}</span></div>`).join('')}</div></div>
-    <div class="bx c5"><h4>${IC.mic}말하기 · 부모님 확인 <small>12/9(화)</small></h4><div class="spk">
+    <div class="bx c5"><h4>${IC.mic}말하기 · 부모님 확인 <small>12/9(수)</small></h4><div class="spk">
       ${LINES.slice(0, 4).map(([t, r]) => `<div class="sl"><b>${t}</b><span class="p">${tri}</span><span class="mini">${FACE[r || 1]}</span></div>`).join('')}</div>
       <div class="said">${IC.heart}엄마의 한마디 · “정말 잘 읽었어!” · 전체 평가 최고예요</div></div>
     <div class="bx c7"><h4>${IC.book}낱말 <small>누르면 소리</small></h4><p class="lbl">잘한 낱말 · 첫 시도에 맞혔어요</p><div class="wds">${['sun', 'sock', 'sip', 'soup', 'see'].map(w => W(w, 'ok')).join('')}</div>

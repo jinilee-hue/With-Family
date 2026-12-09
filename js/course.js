@@ -14,6 +14,10 @@ export const M_WORDS = ['mat', 'meat', 'mushroom', 'mirror', 'milk', 'mug', 'mop
 export const OTHER = ['lid', 'egg', 'doll', 'heart', 'gate', 'fox', 'gift', 'kite', 'ten'];
 export const isM = w => M_WORDS.includes(w);
 
+// Fluency Reading lines: read along → record each line → show the parents (the parent check, js/report.js)
+const FLU3 = [{ text: 'I am Sam.', key: 'iamsam' }, { text: 'I can see.', key: 'icansee' }, { text: 'I see a man.', key: 'iseeaman' }, { text: 'I can see Sam.', key: 'icanseesam' }];
+const FLU2 = [{ text: 'I can run.', key: 'icanrun' }, { text: 'Can I run?', key: 'canirun' }, { text: 'I like to dance.', key: 'iliketodance' }];
+
 export const COURSE = {
   unit: 1, unitTitle: 'Unit 1', unitTheme: 'Short a',
   lessons: [
@@ -126,7 +130,9 @@ export const COURSE = {
           { t: 'first', w: 'fan', opts: ['a', 'f', 's'] },
         ] },
         { id: 'l2-fluency', steps: [                     // Build Fluency [A-CR.BF]
-          { t: 'lines', title: 'Build Fluency', lines: [{ text: 'I can run.', key: 'icanrun' }, { text: 'Can I run?', key: 'canirun' }, { text: 'I like to dance.', key: 'iliketodance' }] },
+          { t: 'lines', flu: true, title: 'Build Fluency', lines: FLU2 },
+          { t: 'record', lines: FLU2 },                  // record each line → show the parents (parent report, 2026-12-09)
+          { t: 'show', lines: FLU2 },
         ] },
         { id: 'l2-fcheck', steps: [                      // Fluency Check [A-CA.FC]
           { t: 'lines', title: 'Fluency Check', lines: [{ text: 'I am happy.', key: 'iamhappy' }, { text: 'I can sit.', key: 'icansit' }, { text: 'I can hop.', key: 'icanhop' }, { text: 'I can run.', key: 'icanrun' }] },
@@ -181,7 +187,9 @@ export const COURSE = {
           { t: 'read', title: 'In Context', img: 'assets/context/p6.webp', text: 'Sam can hop.', key: 'x:samcanhop', page: 5, pages: 6 },
         ] },
         { id: 'l3-fluency', steps: [                     // FLUENCY READING [A-CR.BF]
-          { t: 'lines', title: 'Fluency Reading', lines: [{ text: 'I am Sam.', key: 'iamsam' }, { text: 'I can see.', key: 'icansee' }, { text: 'I see a man.', key: 'iseeaman' }, { text: 'I can see Sam.', key: 'icanseesam' }] },
+          { t: 'lines', flu: true, title: 'Fluency Reading', lines: FLU3 },
+          { t: 'record', lines: FLU3 },                  // record each line → show the parents (parent report, 2026-12-09)
+          { t: 'show', lines: FLU3 },
         ] },
         { id: 'l3-hfw', steps: [                         // High-Frequency Words: Read-Spell-Write see, a [A-HW.RW] · Use in Context [A-HW.UC]
           { t: 'build', title: 'Read · Spell · Write', w: 'see', letters: ['s', 'e', 'e'], extra: ['a', 'm'] },

@@ -6,7 +6,8 @@
 // with a detail strip (goal for parents + Start). Bag = stickers / badges (PF D backpack). Parents = PF D parent center (white modal
 // with a mint header band and tabs over the dimmed room). Way in = tilted wall of stop cards + white login card (FLOW_SKIN).
 import { lessons, stats, esc, LINE, stopArt } from './shell-common.js';
-import { LESSON_GOALS, STOP_GOALS } from './goals.js';
+import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
+import { mountReports, RI } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
@@ -16,11 +17,10 @@ const wsBadge = () => { const n = newCount(); return n ? `<i class="ws-n">${n}</
 
 const root = document.getElementById('shell');
 const qs = new URLSearchParams(location.search);
-let api = null, page = 'home', lessonN = 3, back = 'home', pending = null, selKey = null, songTab = 'songs', ptab = 'goals', bagTab = 'stickers', bagSel = 0, toGuide = false;
+let api = null, page = 'home', lessonN = 3, back = 'home', pending = null, selKey = null, songTab = 'songs', ptab = 'report', bagTab = 'stickers', bagSel = 0, toGuide = false;
 const PAGES = ['home', 'path', 'songs', 'bag', 'me', 'parents'];
 const MAIN = { home: 1 };
-const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1', 'line3'], ['line2'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
-  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
+// GOAL_STOPS: the shared goal → stops map (js/goals.js)
 const TIPS = ['하루 15~20분, 2~3칸이면 충분해요. 매일 조금씩이 가장 좋아요.', '정답을 바로 알려 주기보다 "다시 들어 볼까?" 하고 기다려 주세요.', '끝난 칸은 언제든 다시 할 수 있어요. 별 3개를 함께 목표로 해 보세요.'];
 const CH = 'assets/img/chars/';
 const BUDDY = {
@@ -345,8 +345,8 @@ const VIEWS = {
   },
   parents() {
     const ls = lessons(api), l = curLesson(), G = LESSON_GOALS[l.n] || LESSON_GOALS[3];
-    const TABS = [['goals', '학습 목표', ICX.target], ['flow', '학습 흐름', ICX.list], ['week', '이번 주', ICX.calendar], ['help', '도와주는 법', ICX.heart], ['guide', '사용 가이드', ICX.book], ['faq', '자주 묻는 질문', ICX.help]];
-    if (!TABS.some(t => t[0] === ptab)) ptab = 'goals';
+    const TABS = [['report', '리포트', RI.report], ['goals', '학습 목표', ICX.target], ['flow', '학습 흐름', ICX.list], ['week', '이번 주', ICX.calendar], ['help', '도와주는 법', ICX.heart], ['guide', '사용 가이드', ICX.book], ['faq', '자주 묻는 질문', ICX.help]];
+    if (!TABS.some(t => t[0] === ptab)) ptab = 'report';
     return `<section class="f-parents">
       <div class="f-behind" inert aria-hidden="true">${VIEWS.home()}</div><div class="f-dim"></div>
       <div class="f-sheet" data-i>
@@ -372,6 +372,7 @@ function detail(l, x) {
 
 // ---------------------------------------------------------------- parent center tabs (Korean)
 const PTAB = {
+  report() { return '<div class="f-rp" data-rp></div>'; },
   goals(l, G) {
     const s = stats(api), pct = Math.round(100 * l.done / l.total), C = 2 * Math.PI * 46, doneId = id => !!api.S.done[`L${l.n}.${id}`], map = GOAL_STOPS[l.n] || [];
     const goals = G.goals.map((g, i) => {
@@ -435,6 +436,7 @@ const PTAB = {
 
 // ---------------------------------------------------------------- after render (motion only at these moments)
 const AFTER = {
+  parents(main) { mountReports(main, api, curLesson().n, { switch: false }); },
   home(main) {
     if (!pending) return;
     const key = pending; pending = null;

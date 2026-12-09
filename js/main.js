@@ -16,6 +16,8 @@ import { PLAN } from './plan.js';
 import { VOICE } from './voice.js';
 import { needsStart, startFlow, learner } from './startflow.js';
 import { LESSON_GOALS, STOP_GOALS, STEP_TIPS, STEP_TIPS_BY_LESSON, MODE_TIPS } from './goals.js';
+import { openCheck, addPending, maybeArrival, seedDemo } from './report.js';
+import { takeId, putTake, playTake, stopTake, silentWav, recordTake, purgeTakes } from './takes.js';
 
 const qs = new URLSearchParams(location.search);
 const $ = s => document.querySelector(s);
@@ -92,7 +94,9 @@ if (qs.has('reset') || qs.has('demo')) {
   if (qs.get('lesson') === '1' || qs.has('demo1')) PLAN.lessons['FP.K.U1L1'].stops.forEach((st, i) => { S.done[`L1.${st.id}`] = [3, 2, 3][i % 3]; });
   if (n) S.days = weekDays().slice(0, Math.max(0, Math.min(n, todayIdx() + 1)));
   save();
+  if (qs.has('demo')) { if (n) { S.good = (LESSON_GOALS[dl]?.words || []).slice(0, Math.min(5, n)); save(); } seedDemo((learner() || { id: 'guest' }).id, weekDays(), S.days); }
 }
+purgeTakes();
 
 // ---------------------------------------------------------------- HTML
 ui.innerHTML = `
@@ -521,6 +525,21 @@ function kindOf(p) {
 }
 /** the stop name is left out of the chip line when the title already says it */
 function syncTask() { $('#task').classList.toggle('same', $('#lname').textContent.trim() === $('#ltitle').textContent.trim()); }
+/** Fluency Reading's three steps on top of its screens (the reference's 연습 · 녹음 · 들려주기) */
+const WAVE = '<svg viewBox="0 0 24 24"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6M16 11V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.6 1.6 0 0 1 2.6-1.9L7 13.5"/></svg>';
+const STAR_W = '<svg viewBox="0 0 24 24"><path d="M12 3.2c.4 0 .8.2 1 .6l2.2 4.5 4.9.7c.9.1 1.3 1.2.6 1.9l-3.6 3.5.9 4.9c.2.9-.8 1.6-1.6 1.2L12 18.2l-4.4 2.3c-.8.4-1.8-.3-1.6-1.2l.9-4.9-3.6-3.5c-.7-.7-.3-1.8.6-1.9l4.9-.7L11 3.8c.2-.4.6-.6 1-.6z"/></svg>';
+const fluSteps = i => `<div class="flu-steps">${[[I.speaker, 'Listen'], [I.mic, 'Record'], [WAVE, 'Show']].map(([ic, t], k) => `<span class="${k < i ? 'done' : k === i ? 'now' : ''}">${ic}${t}</span>`).join('')}</div>`;
+/** one line of plain text with the lesson's letter coloured at the start of a word (record / show cards) */
+const plainSent = t => String(t).split(' ').map(w => { const m = w.match(/^([A-Za-z]+)(.*)$/); return m && L.lesson ? hl(m[1]) + m[2] : w; }).join(' ');
+let recS = null;
+/** the microphone for recording: the app's open mic stream if any, else ask once (null = no mic / denied → silent take) */
+async function recStream() {
+  if (window.Mic && Mic.state === 'on' && Mic.stream) return Mic.stream;
+  if (recS) return recS;
+  try { recS = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); } catch (e) { recS = null; }
+  return recS;
+}
+function stopRecStream() { if (recS) { recS.getTracks().forEach(t => t.stop()); recS = null; } }
 const dots = n => `<div class="dots">${Array.from({ length: n }, () => '<i></i>').join('')}</div>`;
 const markDot = i => area.querySelectorAll('.dots i')[i]?.classList.add('on');
 
@@ -858,7 +877,7 @@ const STEPS = {
   /** sentences to read (Fluency / HFW in context): tap each row → it is read with the words lighting up */
   lines(st, tok) {
     return new Promise(res => {
-      setStep(st.title || 'Read the sentences', `<div class="lines">${st.lines.map(x => `<button class="opt card lrow" data-k="${x.key}"><span class="say">${I.speaker}</span><span class="sent">${sentHtml(x.text, 'span')}</span></button>`).join('')}</div>`, '',
+      setStep(st.title || 'Read the sentences', `${st.flu ? fluSteps(0) : ''}<div class="lines">${st.lines.map(x => `<button class="opt card lrow" data-k="${x.key}"><span class="say">${I.speaker}</span><span class="sent">${sentHtml(x.text, 'span')}</span></button>`).join('')}</div>`, '',
         { sub: 'Tap each sentence and read along.', main: 'Next' });
       const P = prompt(tok, ['t:lines']); P.play();
       const rows = [...area.querySelectorAll('.lrow')];
@@ -870,6 +889,56 @@ const STEPS = {
         r.classList.remove('playing'); r.classList.add('heard');
         if (!done && rows.every(x => x.classList.contains('heard'))) { done = true; P.stop(); await good(null, null, 'Great reading!'); res({ ok: true }); }
       });
+    });
+  },
+  /** RECORD (Fluency Reading, parent report 2026-12-09): tap the mic on each line, read it out loud; ▶ hears yourself. The takes stay on this
+      device (IndexedDB, js/takes.js, 7 days). Tests (?fake) or no microphone: a short silent take, so the flow goes on. Re-record any time. */
+  record(st, tok) {
+    return new Promise(res => {
+      const lid = (learner() || { id: 'guest' }).id, key = L.it?.key || 'free';
+      setStep('Record your reading', `${fluSteps(1)}<div class="recs">${st.lines.map(x => `<div class="rec" data-k="${x.key}"><button class="sent" data-nat="${x.key}"><span>${plainSent(x.text)}</span></button>
+        <button class="rme" aria-label="My voice"><i></i></button><button class="rmic" aria-label="Record">${I.mic}</button></div>`).join('')}</div>`, 'col',
+        { sub: 'Tap the mic and read each sentence out loud.', main: 'Next' });
+      const P = prompt(tok, ['t:lines']); P.play();
+      const rows = [...area.querySelectorAll('.rec')];
+      let busyRec = false, resolved = false;
+      rows.forEach(r => {
+        const id = takeId(lid, key, r.dataset.k);
+        r.querySelector('[data-nat]').onclick = () => { if (busyRec) return; stopTake(); A.stopVoice(); A.say('x:' + r.dataset.k); };
+        r.querySelector('.rme').onclick = async () => { if (busyRec) return; A.stopVoice(); r.classList.add('playing'); await playTake(id); r.classList.remove('playing'); };
+        r.querySelector('.rmic').onclick = async () => {
+          if (r.classList.contains('recording')) { recordTake.stop?.(); return; }
+          if (busyRec) return;
+          busyRec = true; P.stop(); A.stopVoice(); stopTake(); A.sfx.tap();
+          r.classList.add('recording');
+          const stream = qs.has('fake') ? null : await recStream();
+          const blob = stream ? await recordTake(stream, { onLevel: v => r.style.setProperty('--lv', v.toFixed(2)) }) : (await wait(700), silentWav());
+          r.classList.remove('recording'); r.style.removeProperty('--lv'); busyRec = false;
+          if (!blob) return;
+          L.recAt = L.recAt || Date.now();
+          await putTake({ id, lid, stop: key, line: r.dataset.k, blob, type: blob.type, fake: !stream });
+          r.classList.add('has-take'); A.sfx.pop();
+          if (!resolved && rows.every(x => x.classList.contains('has-take'))) { resolved = true; res({ ok: true }); }
+        };
+      });
+    });
+  },
+  /** SHOW: "You read it all!" — the cards replay the child's takes; "엄마 아빠 불러요" opens the parent check (js/report.js), "Later" leaves it
+      waiting in the report. No Next button: the stop goes on when the parents saved / closed, or Later. */
+  show(st, tok) {
+    return new Promise(res => {
+      stopRecStream();
+      const lid = (learner() || { id: 'guest' }).id, key = L.it?.key || 'free';
+      const entry = { key, lesson: L.lesson?.n, stop: L.node?.id, name: L.node?.name, lines: st.lines.map(({ key: k, text }) => ({ key: k, text })), recAt: L.recAt || Date.now() };
+      setStep('You read it all!', `${fluSteps(2)}<div class="shows">${st.lines.map(x => `<button class="show-c" data-k="${x.key}"><span class="ok">${STAR_W}</span><span>${plainSent(x.text)}</span><span class="pl"><i></i></span></button>`).join('')}</div>
+        <button class="callp" id="callP">${WAVE}엄마 아빠 불러요</button><button class="later" id="showLater">Later</button>`, 'col',
+        { sub: 'Show Mom and Dad what you read.', main: 'Next', noListen: true });
+      lessonEl.classList.add('show-step'); mainReady(false);
+      area.querySelectorAll('.show-c').forEach(c => c.onclick = async () => { A.stopVoice(); c.classList.add('playing'); const ok = await playTake(takeId(lid, key, c.dataset.k)); c.classList.remove('playing'); if (!ok) A.say('x:' + c.dataset.k); });
+      let over = false;
+      const done = () => { if (over) return; over = true; stopTake(); lessonEl.classList.remove('show-step'); res({ ok: true, hidden: true }); };
+      $('#callP').onclick = async () => { A.unlock(); A.sfx.tap(); stopTake(); A.stopVoice(); await openCheck(entry, API); if (alive(tok)) done(); };
+      $('#showLater').onclick = () => { A.sfx.tap(); addPending(API, entry); done(); };
     });
   },
   /** build a word (Word Building / Read-Spell-Write / Listen and Spell): tap letters into the slots → Check my word */
@@ -1053,6 +1122,7 @@ async function runQuiz(p, tok) {
     const r = await STEPS[st.t](st, tok);
     if (!alive(tok)) return;
     if (!st.again && !r.skipped) { L.asked++; if (r.ok) L.firstOk++; }
+    if (!st.again && r.ok && !r.miss && !r.skipped && !L.learn) { const w = r.w || st.w || st.word; if (w && /^[a-z]+$/i.test(w)) S.good = [...(S.good || []).filter(x => x !== w), w.toLowerCase()].slice(-20); }
     if (r.miss && !st.again && !L.learn) { L.queue.push({ ...st, again: true }); L.total++; L.allTotal++; if (r.w) L.missed.push(r.w); }
     if (st.again && r.ok && r.w) L.missed = L.missed.filter(x => x !== r.w);
     if (r.tried && r.w) L.missed.push(r.w);
@@ -1191,7 +1261,7 @@ function runShelf(p, tok) {
 $('#btnExit').addEventListener('click', () => { A.sfx.tap(); A.stopVoice(); closeFrame(); L.tok++; hideFb(); fadeTo(async () => goHome()); });
 const SHELL = window.SHELL || null;
 function goHome(opts = {}) {
-  if (SHELL) { if (H) H.active = false; setActive(null); document.getElementById('gl').style.visibility = 'hidden'; scr('shell'); SHELL.show(opts); return; }
+  if (SHELL) { if (H) H.active = false; setActive(null); document.getElementById('gl').style.visibility = 'hidden'; scr('shell'); SHELL.show(opts); setTimeout(() => maybeArrival(API), 700); return; }
   openHome(opts);
 }
 /** free play (Songs / Games): one content in the frame, Back to where it came from; counted for the Me tab */
@@ -1277,3 +1347,9 @@ if (qs.get('node')) {
 // test hook: tap a stop on the map through the real pointer path
 function tapAt(x, y) { const el = document.getElementById('gl'); const o = { clientX: x, clientY: y, bubbles: true, pointerId: 1 }; el.dispatchEvent(new PointerEvent('pointerdown', o)); dispatchEvent(new PointerEvent('pointerup', o)); }
 window.PP = { S, L, get H() { return H; }, startLesson, openHome, items, tickers, renderer, tapAt, API };
+// study minutes for the parent report (this device): time on the learning screens, per learner per day, in quarter minutes
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || document.body.dataset.screen !== 'lesson') return;
+  const k = 'pp.time.' + (learner() || { id: 'guest' }).id;
+  try { const t = JSON.parse(localStorage.getItem(k) || '{}'), d = day(); t[d] = Math.round(((t[d] || 0) + 0.25) * 100) / 100; localStorage.setItem(k, JSON.stringify(t)); } catch (e) { /* blocked */ }
+}, 15000);

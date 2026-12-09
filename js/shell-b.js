@@ -5,7 +5,8 @@
 // the step cards slide along under their numbered page dots, and a finished step pops its stars then slides on to the next.
 // Company art only (word pictures, POLY in context pages, content thumbnails, Tata / Bobo / Nunu); line icons on buttons.
 import { lessons, stats, badges, featured, esc, LINE, stopArt } from './shell-common.js';
-import { LESSON_GOALS, STOP_GOALS } from './goals.js';
+import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
+import { mountReports } from './report.js';
 import { GUIDE_SLIDES, DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 
@@ -24,8 +25,7 @@ const BUDDY = { tata: { img: 'assets/img/chars/tata.webp', bg: '#ffe6d3' }, bobo
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const PARENT = '<svg viewBox="0 0 24 24"><circle cx="8.5" cy="7" r="3"/><circle cx="16.5" cy="10" r="2.3"/><path d="M3 19.5c.6-3.5 2.8-5.5 5.5-5.5s4.9 2 5.5 5.5M13.5 19.5c.3-2.4 1.5-3.8 3-3.8s2.7 1.4 3 3.8"/></svg>';
 // which Lesson 3 stops make up each lesson goal (goals.js order): sound · blending · sentences · HFW · writing
-const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1'], ['line2', 'build'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
-  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
+// GOAL_STOPS: the shared goal → stops map (js/goals.js)
 const LETTER_NAME = { 1: '엠', 2: '에이', 3: '에스' };
 const PICTURED = new Set(['sun', 'sock', 'seal', 'sink', 'soap', 'saw', 'see', 'sip', 'soup', 'spoon', 'seven', 'moon', 'milk', 'mop', 'map', 'mouse', 'mug', 'man',
   'apple', 'ant', 'ax', 'cat', 'bag', 'fan', 'can', 'cap', 'hat', 'van', 'jam', 'pan', 'bat']);
@@ -299,6 +299,7 @@ const PAGES = {
         `<button class="b-gjump" data-gjump>${LINE.book}<span>사용 가이드</span></button>`)}
       <button class="b-gjump b-gjump-p" data-gjump data-i>${LINE.book}<span>사용 가이드 · 앱은 이렇게 써요</span>${LINE.next}</button>
       <div class="b-plchips" data-i>${chipsL}</div>
+      <div class="b-rp" data-i data-rp></div>
       <div class="b-pgrid">
         <article class="b-pcard b-pgoal" data-i>
           <small class="b-pover">Lesson ${L3.n} · ${L3.up}${L3.letter} · 이번 레슨 목표</small><h2>${esc(LG.title)}</h2><p>${esc(LG.summary)}</p>
@@ -355,6 +356,7 @@ LINE.lock = LINE.lock || LOCKI;
 // ---------------------------------------------------------------- after render: the step carousel
 const AFTER = {
   parents(main) {
+    mountReports(main, api, (lessons(api).find(x => x.n === pLesson && x.open) || { n: 3 }).n, { switch: false });
     // the four parts pop in, one by one, the first time they scroll into view
     const df = main.querySelector('.b-dayflow'), box = main.querySelector('.b-list');
     if (!df || !('IntersectionObserver' in window)) return;

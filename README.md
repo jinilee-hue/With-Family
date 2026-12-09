@@ -41,6 +41,12 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
   Word Blocks, Dancing Robot, Art Exhibition)은 프레임. /a/는 낱말 가운데서도 들리므로(cat, bag) course.js `has` 목록으로 판정(main.js `isT`·`hasLine`).
   낱말 그림 `tools/build_words.py`, 음성은 `tools/build_voice_l2.py`로 추가(전체 빌드 `build_voice.py`에도 같은 목록). 학부모 목표 `goals.js` 2, 워크시트 `ws-data.js` 레슨 2.
 
+- **학부모 리포트** (12/9, 시안 `mock/report.html` → "넣어줘"): Fluency Reading(L3 `fluency`, L2 `a-fluency`)에 Listen · **Record** · **Show** 단계
+  (main.js `record`/`show`) → "엄마 아빠 불러요" → **부모님 확인**(`js/report.js` openCheck: 줄마다 아이 소리/원어민 + 그린 표정 3단계, 전체 평가, 아이에게 한마디)
+  → 다음 홈에서 아이에게 **한마디 도착**(maybeArrival) · 학부모 페이지 **리포트**(renderReport: 이번 주 · 목표별 0~100 게이지 · 말하기 · 낱말 · 워크시트 ·
+  도와주는 법 · 복사 / PDF A4 가로 / 선생님께 보내기). 저장: 녹음 IndexedDB(`js/takes.js`, 이 기기만, 7일) · `pp.check.<learnerId>` · `pp.time.<learnerId>`(공부 분).
+  목표 → 칸 지도는 `goals.js` GOAL_STOPS 하나로 통일. 여섯 시안: A·B·C 학부모 페이지 맨 위, D·E·F 첫 탭(`?at=parents&tab=report`).
+
 ## Lesson Plan → 칸 (`js/plan.js`, `tools/build_plan.py`)
 - 원본: `data/constella/FP.K.U1L1.flow.json` (백오피스 `/api/v1/content/lessons/FP.K.U1L1/flow`, 로그인 필요 — 받는 법 `tools/fetch_plan.md`).
   콘텐츠는 제목으로 찾아 넣고, 없으면 빌드가 멈춘다. 썸네일은 `assets/thumbs/`로 받아 둔다.

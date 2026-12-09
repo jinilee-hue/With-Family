@@ -5,7 +5,8 @@
 // All steps = an overview grid, Songs = a carousel of songs and chants, Me = the learner card, Parents = PF A's parent center
 // (a centred white panel with tabs over the blurred home). Company art only, line icons, child text English, parent text Korean.
 import { lessons, stats, badges, featured, esc, LINE, stopArt } from './shell-common.js';
-import { LESSON_GOALS, STOP_GOALS } from './goals.js';
+import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
+import { mountReports, RI } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
@@ -66,15 +67,14 @@ const FILTERS = [
   ['check', 'Check', IC.star, n => n.kind === 'review' || (n.parts || []).some(p => p.type === 'quiz')],
   ['game', 'Game', IC.game, n => ['game', 'chest'].includes(n.kind)],
 ];
-const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1'], ['line2', 'build'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
-  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
+// GOAL_STOPS: the shared goal → stops map (js/goals.js)
 const LETTER_NAME = { 1: '엠', 2: '에이', 3: '에스' };
 let pLesson = 3;   // the lesson the parent center shows (chips in its header switch it)
 const PICTURED = new Set(['sun', 'sock', 'seal', 'sink', 'soap', 'saw', 'see', 'sip', 'soup', 'spoon', 'seven', 'moon', 'milk', 'mop', 'map', 'mouse', 'mug', 'man']);
 const pad = n => String(n).padStart(2, '0');
 const starRow = (on, cls = '') => `<span class="d-stars ${cls}">${[0, 1, 2].map(k => `<i class="${k < on ? 'on' : ''}">${IC.star}</i>`).join('')}</span>`;
 
-let api = null, page = 'home', lessonN = 3, filter = 'all', songTab = 'Alphabet Song', ptab = 'goals', justKey = null, car = null, openI = -1, busy = false;
+let api = null, page = 'home', lessonN = 3, filter = 'all', songTab = 'Alphabet Song', ptab = 'report', justKey = null, car = null, openI = -1, busy = false;
 
 // ---------------------------------------------------------------- card faces (shared by the carousel, grid, login ring, who, detail)
 /** one stop as a card: colour, picture, friend, texts, state */
@@ -435,7 +435,7 @@ function closeDetail() {
 }
 
 // ---------------------------------------------------------------- parent center (PF A: a centred white panel with tabs)
-const PTABS = [['goals', IC.target, '학습 목표'], ['flow', IC.list, '학습 흐름'], ['week', IC.calendar, '이번 주'], ['help', IC.bulb, '도와주는 법'], ['guide', IC.book, '사용 가이드'], ['faq', IC.help, '자주 묻는 질문']];
+const PTABS = [['report', RI.report, '리포트'], ['goals', IC.target, '학습 목표'], ['flow', IC.list, '학습 흐름'], ['week', IC.calendar, '이번 주'], ['help', IC.bulb, '도와주는 법'], ['guide', IC.book, '사용 가이드'], ['faq', IC.help, '자주 묻는 질문']];
 function sheet(on) {
   const sc = root.querySelector('#dScrim'), sh = root.querySelector('#dSheet');
   sc.hidden = !on; sh.hidden = !on; root.querySelector('#dCanvas').classList.toggle('is-sheet', on);
@@ -452,11 +452,12 @@ function sheet(on) {
   setTab(ptab, true);
 }
 function setTab(t, first) {
-  ptab = PT[t] ? t : 'goals';
+  ptab = PT[t] ? t : 'report';
   const sh = root.querySelector('#dSheet'), pb = sh.querySelector('#dPb');
   sh.querySelectorAll('[data-ptab]').forEach(b => b.classList.toggle('on', b.dataset.ptab === ptab));
   sh.querySelector(`[data-ptab="${ptab}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   pb.innerHTML = PT[ptab](); pb.scrollTop = 0;
+  if (ptab === 'report') mountReports(pb, api, L3().n, { switch: false });
   if (!first) { pb.classList.remove('swap'); void pb.offsetWidth; pb.classList.add('swap'); }
   pb.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.sfx.tap(); api.A.say(b.dataset.say); });
   pb.querySelectorAll('[data-stop3]').forEach(b => b.onclick = () => { const x = L3().stops[+b.dataset.stop3]; lessonN = L3().n; api.A.unlock(); api.A.sfx.tap(); page = 'home'; sheet(false); api.startLesson(x.it); });
@@ -468,6 +469,7 @@ const LGo = () => LESSON_GOALS[L3().n] || LESSON_GOALS[3];
 const curOf = l => l.cur || l.stops.find(x => x.st !== 'done') || l.stops[l.stops.length - 1];
 const miniFace = (x, i, l) => { const c = stopCard(x, i, l.stops); return `<span class="d-mface" style="--c:${c.col}"><img class="${c.obj ? 'obj' : 'ph'}" src="${c.art}" alt="" loading="lazy"></span>`; };
 const PT = {
+  report() { return '<div class="d-rp" data-rp></div>'; },
   goals() {
     const l = L3(), LG = LGo(), s = stats(api), byId = Object.fromEntries(l.stops.map(x => [x.it.n.id, x])), weak = [...new Set(api.S.weak || [])].slice(0, 8);
     const goals = LG.goals.map((g, i) => { const ids = (GOAL_STOPS[l.n] || [])[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';

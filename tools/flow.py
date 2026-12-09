@@ -44,6 +44,8 @@ ANSWER = """async (wrongFirst) => {
     for (const p of qa('.mpic')) { p.click(); await sleep(150); q(`.mword[data-w="${p.dataset.w}"]`).click(); await sleep(700); }
     return 'match'; }
   if (st.t === 'read') return 'read';
+  if (st.t === 'record') { for (const r of qa('.rec')) { r.querySelector('.rmic').click(); await until(() => r.classList.contains('has-take'), 60); await sleep(150); } return 'record'; }
+  if (st.t === 'show') { await sleep(300); q('#showLater').click(); return 'show(later)'; }
   if (st.t === 'lines') { for (const r of qa('.lrow')) { r.click(); await sleep(2800); } return 'lines'; }
   if (st.t === 'build') {
     const fill = async order => { for (const c of order) { const t = qa('#tiles .tile:not(.used)').find(x => x.dataset.c === c); if (t) { t.click(); await sleep(220); } } };
