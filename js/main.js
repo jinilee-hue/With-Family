@@ -1170,8 +1170,10 @@ function showPlan(tok, i) {
       return `<div class="prow ${st} t-${f.tone}" style="--i:${k}"><span class="pi">${f.icon}</span><span class="pt"><b>${f.name}</b><small>${f.sub}</small></span><span class="ps">${st === 'done' ? I.check : st === 'now' ? I.play : k + 1}</span></div>`;
     }).join('');
     const g = STOP_GOALS[L.node.id];
-    setStep(intro ? L.node.name : 'Nice work!', `<div class="plan card${intro ? '' : ' mid'}">${rows}</div>${intro && g ? `<p class="plan-goal"><span>${I.parent}For parents</span>${g.goal}</p>` : ''}`, 'col',
+    setStep(intro ? L.node.name : 'Nice work!', `<div class="plan card${intro ? '' : ' mid'}">${rows}</div>${intro && g ? `<p class="plan-goal"><span>${I.parent}For parents</span>${g.goal}</p>` : ''}${intro && !L.free ? `<button class="plan-skip" id="planSkip">${SKIP2}<span>Skip this step</span></button>` : ''}`, 'col',
       { sub: intro ? `Lesson ${L.lesson.n} · ${L.node.sec || ''}` : `Up next: ${partInfo(L.parts[i]).name}`, main: intro ? "Let's start" : 'Next', noListen: true });
+    // demo: skip the whole step from its start screen (every concept; user 2026-12-09 "넣어줘")
+    $('#planSkip')?.addEventListener('click', () => { L.tok++; hideFb(); skipStop(L.it); });
     tata(intro ? 'stand' : 'cheer');
     if (!intro) { A.sfx.pop(); setTimeout(() => { if (alive(tok)) tata('stand'); }, 1000); }
     let t = null;
@@ -1346,6 +1348,7 @@ $('#btnContinue').addEventListener('click', () => { A.sfx.tap(); A.stopVoice(); 
 await fontsReady;
 /** DEMO: skip a whole stop from its start card (user 2026-12-09: "활동 통으로 skip 할수 있게") — it counts as done (3 stars) and the
     home plays its usual "done → next opens" moment */
+const SKIP2 = '<svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM13 6l7 6-7 6z"/></svg>';
 function skipStop(it) {
   if (!it || !it.key) return;
   A.unlock(); A.stopVoice(); A.sfx.pop();
