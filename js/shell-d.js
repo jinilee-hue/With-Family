@@ -297,7 +297,9 @@ function carousel(main, { count, start, onOpen, onFocus }) {
     const W = row.clientWidth, H = row.clientHeight, pp = W < 520;
     CHt = Math.max(150, Math.min(470, (H - 12) / 1.34)); CW = CHt * 36 / 38;
     if (pp) { CW = Math.min(CW, W - 120); CHt = CW * 38 / 36; }
-    STEP = CW + (pp ? 22 : 36); X0 = pp ? 26 : 56; BOT = H - 6;
+    // the cards (with the art popping ~7% over their top) sit in the vertical middle of the row, not on its floor
+    // (user 2026-12-09: "너무 카드들이 밑으로 내려온거 아냐? 화면의 중앙으로 옮겨")
+    STEP = CW + (pp ? 22 : 36); X0 = pp ? 26 : 56; BOT = Math.min(H - 6, (H + CHt) / 2 + CHt * .06);
     row.style.setProperty('--cw', CW + 'px'); row.style.setProperty('--ch', CHt + 'px'); dirty = true;
   };
   const clamp = i => Math.max(0, Math.min(count - 1, i));
