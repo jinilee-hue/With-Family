@@ -279,3 +279,9 @@ body.ws-flow .vbot, body.ws-scroll .vbot { position: sticky; bottom: 0; z-index:
   #print .sheet:last-child { break-after: auto; page-break-after: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* lesson button (js/lessonpick.js) instead of the lesson chips (user 2026-12-09: "레슨선택은 A로 할께"); the other lessons with new sheets stay one tap away */
+body { --lp-acc: var(--acc); --lp-acc-l: var(--chip); --lp-gl-bg: var(--acc); --lp-gl-ink: var(--acc-ink); }
+.lchips.lp-row { align-items: center; }
+.lchips .lnew { height: 28px; padding: 0 10px; border-radius: 14px; background: #ff5f8f; color: #fff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; }
+.lchips .lother { height: 44px; padding: 0 14px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); font-weight: 700; font-size: 14px; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; }
+.lchips .lother i { font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: #ff5f8f; border-radius: 10px; padding: 2px 7px; }

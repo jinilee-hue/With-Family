@@ -631,10 +631,10 @@ em.s { font-style: normal; color: var(--s); }
 .plan-goal span { flex: none; display: inline-flex; align-items: center; gap: 5px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 13px; color: var(--sel-d); }
 .plan-goal svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .res-parent:empty { display: none; }
-.res-parent { width: 100%; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: #fffaea; border: 1.5px solid #ffeab0; text-align: left; font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
-.rp-ic { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: #c28a00; display: grid; place-items: center; flex: none; }
+.res-parent { width: 100%; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: #f3f4f7; border: 1.5px solid #e6e8ee; text-align: left; font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
+.rp-ic { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: #6b7086; display: grid; place-items: center; flex: none; }
 .rp-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.res-parent b { font-family: 'Nunito', 'Apple SD Gothic Neo', sans-serif; font-weight: 900; font-size: 13px; color: #a87400; }
+.res-parent b { font-family: 'Nunito', 'Apple SD Gothic Neo', sans-serif; font-weight: 900; font-size: 13px; color: #5b6178; }   /* gray tone in every concept (user 2026-12-09) */
 .res-parent p { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
 .rp-miss { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .rp-miss button { height: 30px; font-size: 15px; padding: 0 10px; }

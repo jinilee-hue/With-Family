@@ -8,6 +8,7 @@
 // Storage (this device only): checks 'pp.check.<learnerId>' (newest first) · study minutes 'pp.time.<learnerId>' = { 'YYYY-MM-DD': min }
 // · takes in IndexedDB (js/takes.js, 7 days). Parent text Korean, child text English; no emoji — drawn faces, rounded stars, line icons.
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
+import { lessonButton, mountLessonPick, infoFromApi } from './lessonpick.js';
 import { lessons, esc } from './shell-common.js';
 import { CLASSES, sheetsFor, progress, KINDS, TEACHER } from './ws-data.js';
 import { takeId, getTake, playTake, stopTake, purgeTakes } from './takes.js';
@@ -57,6 +58,7 @@ export const FACE = {
 };
 const RATE = { 3: '최고예요', 2: '잘했어요', 1: '좋아요' };
 const MSGS = [['spark', '정말 잘 읽었어!'], ['spk', '목소리가 또랑또랑했어!'], ['muscle', '끝까지 열심히 했구나!'], ['heart', '네가 자랑스러워!']];
+const RARROW = '<svg class="rp-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const KEEP_NOTE = '아이 녹음은 이 기기에만 저장되고, 서버로 보내지 않아요. 7일이 지나면 자동으로 지워져요.';
 const when = t => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]}) ${d.getHours() < 12 ? '오전' : '오후'} ${(d.getHours() % 12) || 12}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const dayK = t => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`; };
@@ -197,7 +199,7 @@ export function renderReport(el, api, opts = {}) {
   el.classList.add('rp-root'); el.dataset.lesson = n;
   el.innerHTML = `<div class="rp">
     <header class="rp-hd"><img class="rp-av" src="assets/img/chars/${learner.buddy || 'bobo'}-jump.webp" alt=""><div><h3>${esc(who)}의 이번 주</h3><p>Lesson ${n} · ${l.up}${l.letter} · ${range}</p></div>
-      ${opts.switch === false ? '' : `<div class="rp-ls">${open.map(x => `<button class="${x.n === n ? 'on' : ''}" data-rpl="${x.n}">${x.up}${x.letter}</button>`).join('')}</div>`}</header>
+      ${opts.switch === false ? '' : `<div class="rp-ls rp-lp">${lessonButton(n, { info: infoFromApi(api) })}</div>`}</header>
     <div class="rp-g">
       <section class="rp-bx rp-c12"><h4>${RI.cal}이번 주 요약 <small>${dayK(Date.now())} 기준</small></h4><div class="rp-sum">
         <div class="rp-days-w"><small>학습한 날</small><div class="rp-days">${['월', '화', '수', '목', '금'].map((d, i) => `<span class="${daysOn[i] ? 'on' : ''}${i === ti ? ' today' : ''}">${d}</span>`).join('')}</div></div>
@@ -208,7 +210,11 @@ export function renderReport(el, api, opts = {}) {
         ${pending.map(p => `<button class="rp-pend" data-pend="${esc(p.id)}">${RI.head}<span><b>${esc(p.name)}</b> 녹음을 기다려요 · ${when(p.recAt)}</span><em>확인하기</em></button>`).join('')}
         ${last ? `<div class="rp-spk">${last.lines.map(x => `<div class="rp-sl"><b>${hl(x.text, L)}</b><button class="rp-p" data-take="${esc(last.key)}|${x.key}" aria-label="아이 소리">${TRI}</button><span class="rp-mini">${FACE[last.rates?.[x.key] || 1]}</span></div>`).join('')}</div>
           ${last.msg ? `<div class="rp-said">${RI.heart}<span>남긴 한마디 · “${esc(last.msg)}” · 전체 평가 ${RATE[last.overall] || '-'}</span></div>` : ''}`
-          : pending.length ? '' : `<p class="rp-empty">${n === 1 ? 'Lesson 1에는 녹음 칸이 없어요.' : `${esc((l.stops.find(x => /fluency/.test(x.it.n.id)) || l.stops[0]).it.n.name)} 칸을 끝내면 아이 녹음을 여기서 들을 수 있어요.`}</p>`}
+          : pending.length ? '' : (() => {   // where to record (user 2026-12-09: "어디로 가야 할수 있어?") — the stop's place + a button that opens it
+            if (n === 1) return '<p class="rp-empty">Lesson 1에는 녹음 칸이 없어요. Lesson 2 · 3의 Fluency 칸에서 녹음해요.</p>';
+            const fs = l.stops.find(x => /fluency/.test(x.it.n.id)) || l.stops[0], at = l.stops.indexOf(fs) + 1;
+            return `<p class="rp-empty">아이가 <b>Lesson ${n} · ${at}번째 칸 “${esc(fs.it.n.name)}”</b>에서 문장을 녹음하고 “엄마 아빠 불러요”를 누르면 여기서 들을 수 있어요.</p>
+              <button class="rp-go" data-gofluency="${n}">${RI.mic}<span>${esc(fs.it.n.name)} 하러 가기</span>${RARROW}</button>`; })()}
         <p class="rp-note">${KEEP_NOTE}</p></section>
       <section class="rp-bx rp-c7"><h4>${RI.book}낱말 <small>누르면 소리</small></h4>
         <p class="rp-lbl">잘한 낱말 · 첫 시도에 맞혔어요</p><div class="rp-wds">${good.length ? good.map(w => word(w, 'ok')).join('') : '<span class="rp-empty">아직 기록이 없어요</span>'}</div>
@@ -223,9 +229,12 @@ export function renderReport(el, api, opts = {}) {
     </div></div>`;
   const $$ = s => [...el.querySelectorAll(s)];
   $$('[data-rpl]').forEach(b => b.onclick = () => { api.A?.sfx?.tap?.(); renderReport(el, api, { ...opts, lessonN: +b.dataset.rpl }); });
+  if (opts.switch !== false) mountLessonPick(el, api, { current: n, onPick: m => renderReport(el, api, { ...opts, lessonN: m }) });
   $$('[data-w]').forEach(b => b.onclick = () => { api.A?.unlock?.(); api.A?.stopVoice?.(); api.A?.say?.('w:' + b.dataset.w); });
   $$('[data-take]').forEach(b => b.onclick = async () => { const [k, line] = b.dataset.take.split('|'); b.classList.add('playing'); const ok = await playTake(takeId(lid, k, line));
     b.classList.remove('playing'); if (!ok) toast(last?.demo ? '데모 기록이라 녹음이 없어요' : '녹음이 없어요 (7일이 지나 지워졌을 수 있어요)'); });
+  $$('[data-gofluency]').forEach(b => b.onclick = () => { const n = +b.dataset.gofluency; const l = lessons(api).find(x => x.n === n);
+    const fs = l && (l.stops.find(x => /fluency/.test(x.it.n.id)) || l.stops[0]); if (!fs) return; api.A?.unlock?.(); api.startLesson(fs.it); });
   $$('[data-pend]').forEach(b => b.onclick = async () => { const p = checks.find(x => x.id === b.dataset.pend); if (!p) return; await openCheck(p, api); renderReport(el, api, opts); });
   el.querySelector('[data-rcopy]').onclick = async () => {
     const txt = [`[With Family] ${who} · Lesson ${n} · ${range}`, `학습한 날 ${daysOn.filter(Boolean).length}일 · 끝낸 칸 ${l.done}/${l.total} · 별 ${stars}개 · 공부 ${weekMin}분`,

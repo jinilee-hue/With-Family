@@ -395,3 +395,8 @@
 .d-plch button { height: 40px; min-width: 48px; padding: 0 12px; border-radius: 20px; font-family: var(--d-font); font-size: 16px; font-weight: 700; color: var(--d-ink2); }
 .d-plch button.on { background: var(--d-ink); color: var(--d-white); }
 .dstage.pp .d-plch { order: 2; }
+
+/* lesson button (js/lessonpick.js) where the Mm · Aa · Ss chips were (user 2026-12-09: "레슨선택은 A로 할께") */
+.d-count .d-lpb { margin-right: 14px; }
+.d-plch:has(.d-lpb) { padding: 0; background: none; }
+.dstage.pp .d-count .d-lpb { margin-right: 6px; }

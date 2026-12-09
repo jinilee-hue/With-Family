@@ -10,6 +10,7 @@ import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports, RI } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
+import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
 const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('f'); }, true);
@@ -242,7 +243,7 @@ const VIEWS = {
     return `<section class="f-home">
       <header class="f-top" data-i>
         <div class="f-left"><button class="f-kchip" data-act="switch" aria-label="Switch learner">${kavatar()}<b>${esc(who())}</b><span class="f-ksw">${ICX.swap}</span></button>
-          <button class="f-pill f-lpill" data-go="path"><span class="f-ltile">${l.up}${l.letter}</span><span class="f-lt"><b>Lesson ${l.n}</b><small>${l.done} / ${l.total} stops</small></span></button></div>
+          ${lessonButton(l.n, { info: infoFromApi(api), cls: 'f-lpb' })}${todayPill({ cls: 'f-lpt' })}</div>
         <div class="f-right"><button class="f-pill f-ppill f-wsp" data-ws aria-label="Worksheets">${WS_IC}<span>Worksheets</span>${wsBadge()}</button>${starPill(s)}${parentPill()}</div>
       </header>
       <div class="f-hgrid">
@@ -268,14 +269,13 @@ const VIEWS = {
   },
   path() {
     const ls = lessons(api), l = curLesson(), pct = Math.round(100 * l.done / l.total);
-    const chips = ls.map(x => `<button class="f-lchip${x.n === l.n ? ' on' : ''}${x.open ? '' : ' off'}" ${x.open ? `data-lesson-switch="${x.n}"` : ''} aria-label="Lesson ${x.n}">${x.open ? `<b>${x.up}${x.letter}</b>` : ICX.lock}</button>`).join('');
     const byId = Object.fromEntries(l.stops.map((x, i) => [x.it.n.id, { x, i }]));
     let groups = (CHAPTERS[l.n] || []).map(([t, ids]) => [t, ids.map(id => byId[id]).filter(Boolean)]);
     const used = new Set(groups.flatMap(g => g[1].map(o => o.i)));
     if (!groups.length || used.size !== l.stops.length) groups = [0, 6, 12].map(k => [`Stops ${k + 1}–${Math.min(k + 6, l.stops.length)}`, l.stops.slice(k, k + 6).map((x, j) => ({ x, i: k + j }))]).filter(g => g[1].length);
     const sel = l.stops.find(x => x.it.key === selKey) || l.cur || l.stops[l.stops.length - 1];
     return `<section class="f-path">
-      ${topbar(`Lesson ${l.n} · <span class="f-nt">${l.up}${l.letter}</span>`, `<div class="f-lchips">${chips}</div><div class="f-pill f-ppct"><span class="f-xp dark"><i style="width:${pct}%"></i></span><b>${l.done} / ${l.total}</b></div>`)}
+      ${topbar(`Lesson ${l.n} · <span class="f-nt">${l.up}${l.letter}</span>`, `<div class="f-lchips f-lp">${lessonButton(l.n, { info: infoFromApi(api), cls: 'f-lpb' })}</div><div class="f-pill f-ppct"><span class="f-xp dark"><i style="width:${pct}%"></i></span><b>${l.done} / ${l.total}</b></div>`)}
       <div class="f-chaps" id="fChaps">${groups.map(([t, list], g) => `<section class="f-chap" data-i><h3><span>${g + 1}</span>${t}</h3>
         <div class="f-crow">${list.map(o => stopCard(o.x, o.i, o.i + 1, o.x === sel ? ' sel' : '')).join('')}</div></section>`).join('')}</div>
       <div class="f-detail" id="fDet">${detail(l, sel)}</div>
@@ -351,7 +351,7 @@ const VIEWS = {
       <div class="f-behind" inert aria-hidden="true">${VIEWS.home()}</div><div class="f-dim"></div>
       <div class="f-sheet" data-i>
         <header class="f-shead"><span class="f-shb">${BRAND(40, 'sym')}</span><h2 class="kr">부모님 센터</h2><span class="f-sh-sub">${esc(who())} · Lesson ${l.n} · ${l.up}${l.letter}</span>
-          <div class="f-plchips">${ls.filter(x => x.open).map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-plesson="${x.n}">L${x.n} · ${x.up}${x.letter}</button>`).join('')}</div>
+          <div class="f-plchips f-lp">${lessonButton(l.n, { info: infoFromApi(api), cls: 'f-lpb' })}</div>
           <button class="f-close" data-go="home" aria-label="닫기">${ICX.close}</button></header>
         <nav class="f-stabs">${TABS.map(([k, t, ic]) => `<button class="f-stab${k === ptab ? ' on' : ''}" data-ptab="${k}">${ic}<span>${t}</span></button>`).join('')}</nav>
         <div class="f-sbody" id="fSbody">${PTAB[ptab](l, G)}</div>
@@ -477,6 +477,7 @@ function bind(main) {
   main.querySelectorAll('[data-bsel]').forEach(el => el.onclick = () => { bagSel = +el.dataset.bsel; api.A.sfx.tap(); render(); });
   main.querySelectorAll('[data-ptab]').forEach(el => el.onclick = () => { ptab = el.dataset.ptab; api.A.sfx.tap(); render(); });
   main.querySelectorAll('[data-plesson]').forEach(el => el.onclick = () => { lessonN = +el.dataset.plesson; api.A.sfx.tap(); render(); });
+  mountLessonPick(main, api, { current: curLesson().n, onPick: n => { lessonN = n; selKey = null; render(); } });
   main.querySelectorAll('[data-say-w]').forEach(el => el.onclick = e => { e.stopPropagation(); api.A.unlock(); api.A.stopVoice?.(); api.A.say('w:' + el.dataset.sayW); });
   main.querySelectorAll('[data-say-x]').forEach(el => el.onclick = e => { e.stopPropagation(); api.A.unlock(); api.A.stopVoice?.(); el.classList.add('playing'); api.A.say(el.dataset.sayX).then(() => el.classList.remove('playing')); });
   main.querySelectorAll('[data-guide-replay]').forEach(el => el.onclick = () => {

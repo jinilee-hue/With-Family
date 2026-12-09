@@ -8,11 +8,15 @@
 import * as A from './audio.js';
 import { STROKES } from './course.js';
 import { CLASSES, classOf, KINDS, TEACHER, currentLearner, progress, saveProgress, pickWords, shuffle, sheetsFor, statusOf } from './ws-data.js';
+import { lessonButton, bindLessonPick, CLASS } from './lessonpick.js';
 
 const SW = 1122, SH = 793;
 const qs = new URLSearchParams(location.search);
 const FROM = ['a', 'b', 'c', 'd', 'e', 'f'].includes(qs.get('from')) ? qs.get('from') : '';
 const learner = currentLearner();
+/** for the lesson picker: a lesson has content here when the teacher sent sheets for it; done / total = sheets */
+const wsInfo = p => n => { const cl = CLASSES.find(x => x.n === n); if (!cl) return { content: false, done: 0, total: 0, stars: 0 };
+  const L = classSheets(cl); return { content: true, done: L.filter(s => statusOf(p, s.id) === 'done').length, total: L.length, stars: L.reduce((a, s) => a + ((p[s.id] || {}).stars || 0), 0) }; };
 let lessonN = +qs.get('lesson'); if (!CLASSES.some(c => c.n === lessonN)) lessonN = CLASSES[0].n;
 const app = document.getElementById('app'), printEl = document.getElementById('print');
 if (FROM) document.body.dataset.from = FROM;
@@ -242,8 +246,8 @@ function renderList() {
   <main class="list">
     <div class="intro"><h1>${IC.sheet}선생님이 보낸 워크시트</h1>
       <p>수업에서 배운 내용으로 <b>${esc(learner.name)}</b>에게 맞춰 보낸 워크시트예요. 화면에서 손가락으로 바로 하고, 종이로 뽑아서도 할 수 있어요.</p></div>
-    <nav class="lchips">${CLASSES.map(cl => { const L = classSheets(cl), n = L.filter(s => statusOf(p, s.id) === 'new').length;
-      return `<button class="lchip${cl.n === c.n ? ' on' : ''}" data-n="${cl.n}"><b>${cl.title}</b><span>Lesson ${cl.n}<small>${cl.date}(${cl.day}) 수업</small></span>${n ? `<i>${n} new</i>` : ''}</button>`; }).join('')}</nav>
+    <nav class="lchips lp-row">${lessonButton(c.n, { info: wsInfo(p) })}${(() => { const n = classSheets(c).filter(s => statusOf(p, s.id) === 'new').length; return n ? `<span class="lnew">${n} new</span>` : ''; })()}
+      ${CLASSES.filter(cl => cl.n !== c.n && classSheets(cl).some(s => statusOf(p, s.id) === 'new')).map(cl => `<button class="lother" data-n="${cl.n}">Lesson ${cl.n} · ${cl.title}<i>${classSheets(cl).filter(s => statusOf(p, s.id) === 'new').length} new</i></button>`).join('')}</nav>
     <section class="cls">
       <div class="cls-h">
         <div class="cls-t"><span class="from">${IC.user}From ${TEACHER} · ${c.date}(${c.day}) 수업</span><h2>Lesson ${c.n} · ${c.title}</h2></div>
@@ -264,7 +268,9 @@ function renderList() {
     </section>
     <p class="note">${IC.print}인쇄는 A4 가로로 나와요. 종이로 할 때는 이름 칸이 생기고, 따라 쓰기에는 혼자 써 보는 줄이 더 있어요.</p>
   </main>`;
-  app.querySelectorAll('.lchip').forEach(b => b.onclick = () => { lessonN = +b.dataset.n; renderList(); window.scrollTo(0, 0); });
+  app.querySelectorAll('.lchip, .lother').forEach(b => b.onclick = () => { lessonN = +b.dataset.n; renderList(); window.scrollTo(0, 0); });
+  bindLessonPick(app, { current: c.n, info: wsInfo(p), tap: () => A.unlock(), onPick: n => { lessonN = n; renderList(); window.scrollTo(0, 0); },
+    onToday: () => { lessonN = CLASSES.some(x => x.n === CLASS.lesson) ? CLASS.lesson : lessonN; renderList(); window.scrollTo(0, 0); } });
   app.querySelectorAll('.card').forEach(card => {
     const s = list.find(x => x.id === card.dataset.id);
     card.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { A.unlock(); openSheet(s); });

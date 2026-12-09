@@ -11,6 +11,7 @@ import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports, RI } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
+import { lessonButton, mountLessonPick, infoFromApi } from './lessonpick.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
 const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('e'); }, true);
@@ -258,7 +259,7 @@ const VIEW = {
         </article>
       </aside>
       <section class="e-railbox" data-i>
-        <header class="rhead"><h2>${IC.grid}<span>All stops</span></h2>${lswitch(l)}<div class="rnav"><button class="e-see" data-rail="-1" aria-label="Back">${IC.left}</button><button class="e-see" data-rail="1" aria-label="More">${IC.right}</button></div></header>
+        <header class="rhead"><h2>${IC.grid}<span>All stops</span></h2>${lswitch(l, true)}<div class="rnav"><button class="e-see" data-rail="-1" aria-label="Back">${IC.left}</button><button class="e-see" data-rail="1" aria-label="More">${IC.right}</button></div></header>
         <div class="e-rail" id="erail">${l.stops.map((x, i) => { const n = x.it.n;
           return `<button class="e-rc is-${x.st}" ${x.st !== 'lock' ? `data-stop="${n.id}"` : 'data-locked'}><span class="cv">${art(stopArt(n), 1)}</span>
             <span class="no">${pad2(i + 1)}</span>${x.st === 'cur' ? '<span class="tg">NOW</span>' : x.st === 'lock' ? `<span class="lk">${LINE.lock}</span>` : ''}
@@ -349,7 +350,8 @@ const VIEW = {
     </section>`;
   },
 };
-const lswitch = l => `<div class="e-sw">${lessons(api).map(x => `<button class="${x.n === l.n ? 'on' : ''}${x.open ? '' : ' off'}" ${x.open ? `data-lesson="${x.n}"` : 'disabled'}>${x.open ? '' : LINE.lock}${x.up}${x.letter}</button>`).join('')}</div>`;
+// the lesson button (js/lessonpick.js) where the lesson chips were (user 2026-12-09: "레슨선택은 A로 할께")
+const lswitch = (l, compact = false) => `<div class="e-sw e-lpw">${lessonButton(l.n, { info: infoFromApi(api), compact })}</div>`;
 
 // the parent panels (Korean)
 const PANEL = {
@@ -481,6 +483,7 @@ function bind(main) {
   main.querySelectorAll('[data-tab]').forEach(el => el.onclick = () => { api.A.sfx.tap(); songTab = el.dataset.tab; render(); });
   main.querySelectorAll('[data-gtab]').forEach(el => el.onclick = () => { api.A.sfx.tap(); gameTab = el.dataset.gtab; render(); });
   main.querySelectorAll('[data-lesson]').forEach(b => b.onclick = e => { e.stopPropagation(); api.A.sfx.tap(); lessonN = +b.dataset.lesson; justKey = null; render(); });
+  mountLessonPick(main, api, { current: focusLesson().n, onPick: n => { lessonN = n; justKey = null; render(); } });
   main.querySelectorAll('[data-say]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.say(el.dataset.say); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); });
   main.querySelectorAll('[data-play]').forEach(el => el.onclick = () => {
     const [k, i] = el.dataset.play.split(':'), item = api.PLAN.catalog[k][+i];

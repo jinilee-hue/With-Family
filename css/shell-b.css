@@ -632,3 +632,9 @@ body.phone-portrait .b-home .b-tiles:has(.b-wst) .b-tile[data-tile="me"] > b { f
 .b-plchips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
 .b-plchip { height: 40px; padding: 0 16px; border-radius: 20px; background: var(--b-card); border: 1.5px solid var(--b-line); font-weight: 800; font-size: 15px; color: var(--b-soft); }
 .b-plchip.on { background: var(--b-or); border-color: transparent; color: var(--b-card); }
+
+/* lesson button + 오늘 수업 (js/lessonpick.js) where the lesson chips were (user 2026-12-09: "레슨선택은 A로 할께") */
+.b-sws.b-lp { padding: 0; background: none; box-shadow: none; gap: 8px; align-items: center; }
+body.phone-portrait .b-sws.b-lp { flex-wrap: wrap; } body.phone-portrait .b-sws.b-lp .lp-btn { flex: 1 1 auto; }
+body.phone-land .b-sws.b-lp .lp-btn, body.phone-land .b-sws.b-lp .lp-today { height: 64px; }
+.b-plchips .lp-btn { margin: 0; }

@@ -629,3 +629,9 @@ body.phone-land .crail .c-nav { height: 66px; }
 body.phone-land .c-ws span { font-size: 14px; }
 body.phone-portrait .c-ws span { font-size: 0; } body.phone-portrait .c-ws span::after { content: attr(data-s); font-size: 13.5px; }
 body.phone-portrait .crail .c-nav { flex: 1 1 0; min-width: 0; }
+
+/* lesson button + 오늘 수업 (js/lessonpick.js) where the lesson chips were (user 2026-12-09: "레슨선택은 A로 할께") */
+.c-lp { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+body.phone-portrait .c-lp { margin-left: auto; }
+body.phone-portrait .c-mappage .c-lp .lp-today { display: none; }
+body.phone-land .c-lp .lp-btn, body.phone-land .c-lp .lp-today { height: 64px; }

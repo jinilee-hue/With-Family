@@ -565,3 +565,19 @@ body.phone-portrait .f-mc .f-crowd:not(.tiles) { bottom: 86px; }
 .f-wsp { position: relative; }
 .f-wsp svg { color: var(--band1); }
 .f-wsp .ws-n { position: absolute; right: -6px; top: -8px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: var(--hot); color: var(--white); font-style: normal; font-weight: 700; font-size: 14px; line-height: 26px; text-align: center; box-shadow: 0 0 0 3px var(--ground); }
+
+/* lesson button + 오늘 수업 (js/lessonpick.js) where the lesson pill / chips were (user 2026-12-09: "레슨선택은 A로 할께") */
+.f-left .f-lpb, .f-left .f-lpt { height: 64px; box-shadow: 0 5px 0 var(--ground-edge); }
+.f-left .f-lpb .lp-gl { width: 50px; height: 50px; font-size: 21px; }
+.f-left .f-lpt { background: var(--white); }
+.f-lchips.f-lp { gap: 0; }
+.f-plchips.f-lp { padding: 0; background: none; }
+.f-plchips.f-lp .lp-btn { height: 50px; padding: 0 14px 0 5px; color: var(--lp-btn-ink) !important; font-family: var(--lp-font) !important; box-shadow: none; }
+body.phone-portrait .f-left .f-lpt { display: none; }
+body.phone-portrait .f-left .f-lpb { height: 54px; padding: 0 8px 0 5px; } body.phone-portrait .f-left .f-lpb .lp-tx { display: none; }
+body.phone-portrait .f-left .f-lpb .lp-gl { width: 42px; height: 42px; font-size: 18px; }
+body.phone-portrait .f-plchips.f-lp .lp-btn { width: 100%; }
+body.phone-land .f-left .f-lpt { display: none; }
+/* portrait home top row: learner chip shows the avatar only so the lesson button is never covered by the right-hand pills (2026-12-09) */
+body.phone-portrait .f-home .f-kchip b { display: none; }
+body.phone-portrait .f-home .f-top .f-left { flex: none; }

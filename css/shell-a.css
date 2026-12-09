@@ -701,3 +701,10 @@ body.phone-portrait .a-tile[data-ws] { grid-column: 1 / -1; height: 130px; }
 body.phone-portrait .a-tile[data-ws] .tart { left: auto; right: 54px; width: 160px; height: 110px; }
 body.phone-portrait .a-tile[data-ws] .tart .tw { height: 118px; top: -4px; }
 body.phone-portrait .a-tile[data-ws] .tart .tws { top: 26px; left: 0; }
+
+/* lesson button + 오늘 수업 (js/lessonpick.js) where the lesson chips were (user 2026-12-09: "레슨선택은 A로 할께") */
+.ap-chips.ap-lp { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+body.phone-portrait .ap-chips.ap-lp { display: flex; }
+body.phone-portrait .ap-chips.ap-lp .lp-btn { flex: 1 1 auto; }
+body.phone-portrait .pp-head .a-fchips.a-lp .lp-btn { width: 100%; }
+body.phone-land .ap-chips.ap-lp .lp-btn, body.phone-land .ap-chips.ap-lp .lp-today { height: 64px; }

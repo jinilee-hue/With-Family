@@ -346,7 +346,7 @@ body.skin-d[data-screen="result"] .res-card::before { animation: dflip .7s var(-
 .skin-d .res-next.open .pi { color: var(--c); }
 .skin-d .res-next.open .lk { background: #fff; color: var(--c); }
 .skin-d .res-next.gone ~ .res-parent { grid-row: 2 / 6; align-self: center; }
-.skin-d .res-parent { grid-column: 2; grid-row: 5; align-self: center; border-radius: 22px; background: color-mix(in srgb, #fff 90%, var(--k-review)); border: 0; font-family: var(--d-ko); }
+.skin-d .res-parent { grid-column: 2; grid-row: 5; align-self: center; border-radius: 22px; background: #f3f4f7; border: 0; font-family: var(--d-ko); }
 .skin-d .res-btns { gap: 14px; }
 .skin-d .res-btns .ghostbtn { height: 60px; padding: 0 26px; }
 .skin-d .res-btns .primary { min-width: 260px; }

@@ -8,6 +8,7 @@ import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
+import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
 const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('c'); }, true);
@@ -165,7 +166,7 @@ const VIEW = {
       : `<article class="c-next done" data-i><span class="tx"><small>Lesson ${l.n} · ${l.up}${l.letter}</small><b>All done!</b><em>Pick any step to play again.</em></span></article>`;
     return `<section class="c-page c-mappage">
       <div class="c-map" id="cmap"><div class="c-track" id="ctrack"></div></div>
-      ${head(`Hi, ${esc(me().name)}!`, `Lesson ${l.n} · ${l.up}${l.letter} · ${l.done} of ${l.total} steps`, `<div class="c-sw">${ls.map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-lesson="${x.n}">${x.up}${x.letter}</button>`).join('')}</div>`)}
+      ${head(`Hi, ${esc(me().name)}!`, `Lesson ${l.n} · ${l.up}${l.letter} · ${l.done} of ${l.total} steps`, `<div class="c-lp">${lessonButton(l.n, { info: infoFromApi(api) })}${todayPill()}</div>`)}
       <div class="c-mapbar" data-i><div class="c-bar"><i style="width:${pct(l)}%"></i></div></div>
       ${nextCard}
     </section>`;
@@ -187,7 +188,7 @@ const VIEW = {
     const today = api.todayIdx(), DAYS = ['월', '화', '수', '목', '금'];
     const weak = (api.S.weak || []).filter(w => /^[a-z]+$/.test(w)).slice(0, 8);
     return `<section class="c-page c-parents">
-      ${head('For parents', `Lesson ${l.n} · ${LG.title || l.up + l.letter}`, `<button class="p-back" data-go="home" aria-label="Back to the map">${LINE.back}<span>Map</span></button><div class="c-sw">${lessons(api).filter(x => x.open).map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-lesson="${x.n}">${x.up}${x.letter}</button>`).join('')}</div>`)}
+      ${head('For parents', `Lesson ${l.n} · ${LG.title || l.up + l.letter}`, `<button class="p-back" data-go="home" aria-label="Back to the map">${LINE.back}<span>Map</span></button><div class="c-lp">${lessonButton(l.n, { info: infoFromApi(api) })}</div>`)}
       <div class="p-rp" data-i data-rp></div>
       <div class="p-grid">
         <div class="p-col">
@@ -416,6 +417,7 @@ function bind(main) {
   main.querySelectorAll('[data-tab]').forEach(el => el.onclick = () => { api.A.sfx.tap(); songTab = el.dataset.tab; render(); });
   main.querySelectorAll('[data-say]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.say(el.dataset.say); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); });
   if (page === 'parents') main.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => { api.A.sfx.tap(); lessonN = +b.dataset.lesson; render(); });
+  mountLessonPick(main, api, { current: focusLesson().n, onPick: n => { lessonN = n; justKey = null; render(); } });
   if (page === 'parents') mountReports(main, api, focusLesson().n, { switch: false });
   main.querySelectorAll('[data-play]').forEach(el => el.onclick = () => {
     const [k, i] = el.dataset.play.split(':'), item = api.PLAN.catalog[k][+i];

@@ -568,3 +568,10 @@ body.phone-portrait .e-week.big { gap: 0; justify-content: space-between; }
 .e-ws .ws-n { position: absolute; right: -4px; top: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--pinkpill, linear-gradient(90deg, #ff5f8f, #ff7aa8)); color: #fff; font-style: normal; font-weight: 900; font-size: 12.5px; line-height: 22px; letter-spacing: 0; text-align: center; box-shadow: 0 0 10px rgba(255, 79, 163, .6); }
 body.phone-portrait .e-bnav { grid-template-columns: repeat(6, 1fr); }
 body.phone-portrait .e-bt.e-ws .ws-n { right: 6px; top: 2px; }
+
+/* lesson button (js/lessonpick.js) where the lesson chips were (user 2026-12-09: "레슨선택은 A로 할께") */
+.e-sw.e-lpw { padding: 0; border: 0; background: none; }
+.e-sw.e-lpw .lp-btn { height: 52px; min-width: 0; padding: 0 12px 0 5px; gap: 9px; justify-content: flex-start; color: var(--lp-btn-ink); font-size: inherit; box-shadow: var(--lp-btn-edge); background: var(--lp-btn-bg); }
+.e-sw.e-lpw .lp-btn.compact { height: 42px; padding: 0 9px 0 4px; } .e-sw.e-lpw .lp-btn.compact .lp-gl { width: 34px; height: 34px; font-size: 15px; }
+body.phone-land .e-sw.e-lpw .lp-btn { height: 60px; } body.phone-land .e-sw.e-lpw .lp-btn.compact { height: 52px; }
+body.phone-portrait .e-ph .e-sw.e-lpw { display: flex; margin-left: auto; }

@@ -177,7 +177,7 @@ body.skin-f .result { background: var(--ground); }
 .skin-f .res-next.open .lk { background: var(--white); color: var(--gdeep); }
 .skin-f .res-btns .ghostbtn { box-shadow: inset 0 0 0 2px var(--line), 0 5px 0 var(--ground-edge); }
 .skin-f .res-btns .primary { min-width: 300px; box-shadow: inset 0 3px 0 var(--w35), 0 6px 0 var(--b-edge), 0 10px 0 var(--ground-edge); }
-.skin-f .res-parent { border: 0; background: var(--white); box-shadow: 0 0 0 2px var(--a1); font-family: var(--kr); }
+.skin-f .res-parent { border: 0; background: #f3f4f7; box-shadow: none; font-family: var(--kr); }
 
 /* tablet / PC / landscape phone: two columns — res-card becomes `display: contents`, its pieces sit on the stage grid */
 body.skin-f:not(.phone-portrait) .rstage { display: grid; grid-template-columns: 360px 580px; grid-template-rows: repeat(7, auto); column-gap: 40px; row-gap: 10px; align-content: center; justify-content: center; }

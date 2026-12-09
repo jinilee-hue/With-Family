@@ -9,6 +9,7 @@ import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports } from './report.js';
 import { GUIDE_SLIDES, DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
+import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
 
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
 const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
@@ -240,10 +241,10 @@ const PAGES = {
         <span class="b-csec">${esc(n.sec || '')}</span><b>${esc(n.name)}</b>${STOP_GOALS[n.id] && l.n === 3 ? `<p class="b-cgoal">${esc(STOP_GOALS[n.id].goal)}</p>` : `<small>${parts} ${parts === 1 ? 'part' : 'parts'}</small>`}
         <div class="b-cfoot">${foot}</div></article>`;
     }).join('');
-    const sw = ls.filter(x => x.open).map(x => `<button class="b-sw${x.n === l.n ? ' on' : ''}" data-switch="${x.n}">${x.up}${x.letter}</button>`).join('');
+    const sw = `${lessonButton(l.n, { info: infoFromApi(api) })}${todayPill()}`;
     const cur = l.stops[Math.max(0, curI)];
     return `<section class="b-page b-path">
-      ${head(`Lesson ${l.n} · ${l.up}${l.letter}`, `${l.done} of ${l.total} steps done. Swipe and pick a step.`, shot(stopArt(cur.it.n), artCls(stopArt(cur.it.n))), `<div class="b-sws">${sw}</div>`)}
+      ${head(`Lesson ${l.n} · ${l.up}${l.letter}`, `${l.done} of ${l.total} steps done. Swipe and pick a step.`, shot(stopArt(cur.it.n), artCls(stopArt(cur.it.n))), `<div class="b-sws b-lp">${sw}</div>`)}
       <div class="b-car" id="bCar" data-cur="${curI}">${cards}</div>
       <nav class="b-dots" id="bDots">${l.stops.map((x, i) => `<button class="b-dot is-${x.st}" data-dot="${i}">${i + 1}</button>`).join('')}<i class="b-dotmark" id="bMark"></i></nav>
     </section>`;
@@ -276,7 +277,7 @@ const PAGES = {
   },
   parents() {
     const L3 = lessons(api).find(x => x.n === pLesson && x.open) || lessons(api).find(x => x.n === 3), LG = LESSON_GOALS[L3.n] || LESSON_GOALS[3], s = stats(api), byId = Object.fromEntries(L3.stops.map(x => [x.it.n.id, x]));
-    const GS = GOAL_STOPS[L3.n] || [], chipsL = lessons(api).filter(x => x.open).map(x => `<button class="b-plchip${x.n === L3.n ? ' on' : ''}" data-plesson="${x.n}">Lesson ${x.n} · ${x.up}${x.letter}</button>`).join('');
+    const GS = GOAL_STOPS[L3.n] || [], chipsL = lessonButton(L3.n, { info: infoFromApi(api) });
     const cur = L3.cur || L3.stops.find(x => x.st !== 'done') || L3.stops[L3.stops.length - 1], cg = L3.n !== 1 ? STOP_GOALS[cur.it.n.id] : null;
     const goals = LG.goals.map((g, i) => {
       const ids = GS[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';
@@ -427,6 +428,7 @@ function bind(main) {
     api.A.unlock(); api.A.sfx.tap(); el.closest('.b-card')?.classList.add('press'); api.startLesson(x.it);
   });
   main.querySelectorAll('[data-plesson]').forEach(el => el.onclick = () => { api.A.sfx.tap(); pLesson = +el.dataset.plesson; render(true); });
+  mountLessonPick(main, api, page === 'parents' ? { current: pLesson, onPick: n => { pLesson = n; render(true); } } : { current: lessonN, onPick: n => { if (n === lessonN) return; lessonN = n; render(); } });
   main.querySelectorAll('[data-stop3]').forEach(el => el.onclick = () => { const ln = +(el.dataset.ln || 3), x = lessons(api).find(l => l.n === ln).stops[+el.dataset.stop3]; lessonN = ln; api.A.unlock(); api.A.sfx.tap(); api.startLesson(x.it); });
   main.querySelectorAll('[data-say]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.sfx.tap(); api.A.say(el.dataset.say); });
   main.querySelectorAll('[data-gjump]').forEach(el => el.onclick = () => { api.A.sfx.tap(); main.querySelector('#bGuide')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });

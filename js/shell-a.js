@@ -7,6 +7,7 @@ import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
+import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
 
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
 const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
@@ -215,7 +216,6 @@ const VIEWS = {
       const g = l.n !== 1 && STOP_GOALS[n.id] ? `<em class="rg">${STOP_GOALS[n.id].goal}</em>` : '';
       return `${h}<button class="a-row is-${x.st}" data-row="${i}" data-key="${x.it.key}"><img class="rt" src="${stopArt(n)}" alt=""><span class="rn"><b>${esc(n.name)}</b><small>${sub}</small>${g}</span>${end}</button>`;
     }).join('');
-    const chips = ls.map(x => `<button class="a-lchip${x.n === l.n ? ' on' : ''}${x.open ? '' : ' off'}" ${x.open ? `data-lesson-switch="${x.n}"` : ''}>${x.open ? '' : ICX.lockS}<b>${x.up}${x.letter}</b></button>`).join('');
     return `<section class="a-path">
       <aside class="ap-left">
         <header class="ap-head" data-i><span class="ap-icon"><b>${l.up}${l.letter}</b></span><div><h1>Lesson ${l.n} · ${l.up}${l.letter}</h1><p>${{ 3: 'Sounds, words and reading with S', 2: 'Short a, words and reading with A' }[l.n] || 'Sounds and words with M'}</p></div></header>
@@ -224,7 +224,7 @@ const VIEWS = {
           <div class="lo-art"><span class="lo-l"><b>${l.up}</b><b class="lo">${l.letter}</b></span><img src="assets/words/${word}.webp" alt=""></div>
           <div class="lo-foot"><span><em>${l.letter}</em> is for ${word}</span><button class="a-play" data-say="${l.letter}|${word}" aria-label="Play">${ICX.play}</button></div>
         </article>
-        <div class="ap-chips" data-i>${chips}</div>
+        <div class="ap-chips ap-lp" data-i>${lessonButton(l.n, { info: infoFromApi(api) })}${todayPill()}</div>
         ${l.cur ? `<button class="ap-next" data-i data-row="${l.stops.indexOf(l.cur)}"><img src="${stopArt(l.cur.it.n)}" alt=""><span><small>Up next</small><b>${esc(l.cur.it.n.name)}</b></span><span class="a-cta">Start ${ICX.play}</span></button>` : ''}
       </aside>
       <div class="ap-list" id="apList">${rows}</div>
@@ -309,7 +309,7 @@ const VIEWS = {
     return `<section class="a-sub a-parents">
       <header class="a-head pp-head" data-i><button class="a-back pp-close" data-go="home" aria-label="Close">${api.I.close}</button><span class="pp-ic">${api.I.parent}</span><div><h1>For parents</h1><p>${esc(who())} · 이번 레슨의 목표와 순서, 집에서 도와주는 방법</p></div>
         <button class="a-ghost pp-gbtn" data-guide-jump>${ICX.help}<span>사용 가이드</span></button>
-        <div class="a-fchips">${ls.filter(x => x.open).map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-plesson="${x.n}">Lesson ${x.n} · ${x.up}${x.letter}</button>`).join('')}</div></header>
+        <div class="a-fchips a-lp">${lessonButton(l.n, { info: infoFromApi(api) })}</div></header>
       <div class="pp-report" data-i data-rp></div>
       <div class="pp-row1">
         <article class="pp-goal" data-i><small class="pp-k">이번 레슨의 목표</small><h2>${G.title}</h2><p>${G.summary}</p><ol class="pp-goals">${goals}</ol></article>
@@ -418,6 +418,7 @@ function bind(main) {
   main.querySelectorAll('[data-say-w]').forEach(el => el.onclick = e => { e.stopPropagation(); api.A.unlock(); api.A.stopVoice?.(); api.A.say('w:' + el.dataset.sayW); });
   main.querySelectorAll('[data-say-x]').forEach(el => el.onclick = e => { e.stopPropagation(); api.A.unlock(); api.A.stopVoice?.(); el.classList.add('playing'); api.A.say(el.dataset.sayX).then(() => el.classList.remove('playing')); });
   main.querySelectorAll('[data-plesson]').forEach(el => el.onclick = () => { lessonN = +el.dataset.plesson; api.A.sfx.tap(); render(); });
+  mountLessonPick(main, api, { current: lessonN, onPick: n => { lessonN = n; render(); } });
   main.querySelectorAll('[data-guide-jump]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.sfx.tap(); main.querySelector('#ppGuide')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   main.querySelectorAll('[data-guide-replay]').forEach(el => el.onclick = () => {
     api.A.unlock(); api.A.sfx.tap();

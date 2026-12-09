@@ -198,9 +198,9 @@ body.skin-e .res-next .lk { background: rgba(255, 255, 255, .08); color: #8f95c8
 body.skin-e .res-next.open { border-color: rgba(177, 75, 255, .6); background: rgba(139, 92, 255, .16); box-shadow: 0 0 24px rgba(139, 92, 255, .3); }
 body.skin-e .res-next.open .pi { background: #fff; color: var(--sel-d); }
 body.skin-e .res-next.open .lk { background: var(--pillg); }
-body.skin-e .res-parent { background: rgba(255, 209, 102, .08); border-color: rgba(255, 209, 102, .32); }
-body.skin-e .res-parent b { color: #ffd166; } body.skin-e .res-parent p { color: #e7e8fb; }
-body.skin-e .rp-ic { background: rgba(255, 209, 102, .16); color: #ffd166; }
+body.skin-e .res-parent { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); }
+body.skin-e .res-parent b { color: #c9cbe0; } body.skin-e .res-parent p { color: #e7e8fb; }
+body.skin-e .rp-ic { background: rgba(255, 255, 255, .12); color: #c9cbe0; }
 body.skin-e .res-btns .ghostbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #fff; }
 
 /* ================================================================ the way in: the neon night with a moving grid floor */

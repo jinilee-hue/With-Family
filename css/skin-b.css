@@ -255,7 +255,7 @@ body.skin-b .flow { background: var(--b-bg); }
 .skin-b .ps-parts li.done { color: var(--b-teal); }
 /* result: the parent line spans the grid; stars a little smaller so it all fits the 800 px stage */
 .skin-b .res-card { grid-template-areas: "char char" "title title" "sub sub" "stars stars" "week next" "parent parent"; }
-.skin-b .res-parent { grid-area: parent; justify-self: center; width: 760px; margin-top: 10px; background: #fff; border: 0; box-shadow: var(--b-sh); }
+.skin-b .res-parent { grid-area: parent; justify-self: center; width: 760px; margin-top: 10px; background: #f3f4f7; border: 0; box-shadow: none; }
 .skin-b .res-char { width: 200px; height: 200px; } .skin-b .res-char .tata { height: 220px; }
 .skin-b .res-title { font-size: 58px; }
 .skin-b .res-stars { margin: 12px 0 10px; }

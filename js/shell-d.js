@@ -9,6 +9,7 @@ import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports, RI } from './report.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
+import { lessonButton, mountLessonPick, infoFromApi } from './lessonpick.js';
 // Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
 const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('d'); }, true);
@@ -223,7 +224,7 @@ function TOP(v) {
     return `${backBtn}<h1 class="d-ttl">Songs</h1><nav class="d-chips" aria-label="Songs">${tabs.map(t => `<button class="d-chip${t === songTab ? ' on' : ''}" data-tab="${t}">${t === 'Chants' || t === 'Letter Chants' ? IC.mic : IC.note}<span>${t}</span></button>`).join('')}</nav>
     <div class="d-tr">${kidChip()}${parBtn}</div>`; }
   if (v === 'path') { const ls = lessons(api).filter(l => l.open);
-    return `${backBtn}<h1 class="d-ttl">All steps</h1><nav class="d-chips" aria-label="Lesson">${ls.map(l => `<button class="d-chip${l.n === lessonN ? ' on' : ''}" data-lesson="${l.n}"><span class="d-lt">${l.up}${l.letter}</span><span>Lesson ${l.n}</span></button>`).join('')}</nav>
+    return `${backBtn}<h1 class="d-ttl">All steps</h1>${lessonButton(lessonN, { info: infoFromApi(api), cls: 'd-lpb' })}
     <div class="d-tr">${kidChip()}${parBtn}</div>`; }
   return `${backBtn}<h1 class="d-ttl">My cards</h1><div class="d-tr">${parBtn}</div>`;
 }
@@ -247,7 +248,7 @@ const PAGES = {
     return `<section class="d-home">
       <div class="d-row" id="dRow">${cards || '<p class="d-empty">No steps here yet.</p>'}</div>
       <footer class="d-bottom">
-        <div class="d-count">${ls.length > 1 ? `<div class="d-seg">${ls.map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-lesson="${x.n}" aria-label="Lesson ${x.n}">${x.up}${x.letter}</button>`).join('')}</div>` : ''}
+        <div class="d-count">${lessonButton(l.n, { compact: !!root.querySelector('.dstage.pp'), info: infoFromApi(api), cls: 'd-lpb' })}
           <b id="dNow">01</b><span id="dAll">/ ${pad(list.length)}</span><i class="d-track"><i id="dThumb"></i></i></div>
         <div class="d-today"><small>TODAY</small>${today}</div>
         <div class="d-nav"><button class="d-nbtn sq d-wsb" data-ws aria-label="Worksheets" title="Worksheets">${WS_IC}${wsBadge()}</button><button class="d-nbtn sq" data-go="path" aria-label="All steps" title="All steps">${IC.grid}</button>
@@ -441,12 +442,12 @@ function sheet(on) {
   sc.hidden = !on; sh.hidden = !on; root.querySelector('#dCanvas').classList.toggle('is-sheet', on);
   if (!on) return;
   sh.innerHTML = `<header class="d-ph"><h2><small>PARENTS</small>부모님</h2>
-      <nav class="d-plch" id="dPlch">${lessons(api).filter(x => x.open).map(x => `<button class="${x.n === L3().n ? 'on' : ''}" data-plesson="${x.n}">${x.up}${x.letter}</button>`).join('')}</nav>
+      <div class="d-plch" id="dPlch">${lessonButton(L3().n, { info: infoFromApi(api), compact: root.querySelector('.dstage')?.classList.contains('pp'), cls: 'd-lpb' })}</div>
       <nav class="d-ptabs" id="dPtabs">${PTABS.map(([k, ic, t]) => `<button class="d-ptab${k === ptab ? ' on' : ''}" data-ptab="${k}">${ic}<span>${t}</span></button>`).join('')}</nav>
       <button class="d-x" data-close aria-label="닫기">${IC.x}</button></header>
     <div class="d-pb" id="dPb"></div>`;
   sh.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { api.A.sfx.tap(); setTab(b.dataset.ptab); });
-  sh.querySelectorAll('[data-plesson]').forEach(b => b.onclick = () => { api.A.sfx.tap(); pLesson = +b.dataset.plesson; sh.querySelectorAll('[data-plesson]').forEach(x => x.classList.toggle('on', x === b)); setTab(ptab); });
+  mountLessonPick(sh, api, { current: L3().n, onPick: n => { pLesson = n; sheet(true); } });
   sh.querySelector('[data-close]').onclick = () => { api.A.sfx.tap(); page = 'home'; sheet(false); markPage(); };
   sc.onclick = () => { page = 'home'; sheet(false); markPage(); };
   setTab(ptab, true);
@@ -532,6 +533,7 @@ function bind(cv) {
   cv.querySelectorAll('[data-parents]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.sfx.tap(); page = 'parents'; sheet(true); markPage(); });
   cv.querySelectorAll('[data-filter]').forEach(el => el.onclick = () => { if (el.dataset.filter === filter) return; api.A.sfx.tap(); filter = el.dataset.filter; render(); });
   cv.querySelectorAll('[data-tab]').forEach(el => el.onclick = () => { if (el.dataset.tab === songTab) return; api.A.sfx.tap(); songTab = el.dataset.tab; render(); });
+  mountLessonPick(cv, api, { current: lessonN, onPick: n => { if (n === lessonN) return; lessonN = n; api.focusN = n; filter = 'all'; render(); } });
   cv.querySelectorAll('[data-lesson]').forEach(el => el.onclick = () => { if (+el.dataset.lesson === lessonN) return; api.A.sfx.tap(); lessonN = +el.dataset.lesson; api.focusN = lessonN; render(); });
   cv.querySelectorAll('[data-switch-learner]').forEach(el => el.onclick = () => { api.A.sfx.tap(); api.switchLearner(); });
   cv.querySelectorAll('[data-signout]').forEach(el => el.onclick = () => { api.A.sfx.tap(); api.signOut(); });
