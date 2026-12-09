@@ -130,5 +130,6 @@ body.skin-a { --rp-acc: #14a39a; --rp-tint: #e0f5f2; --rp-tint-ink: #0f7d75; }
 body.skin-b { --rp-acc: #ef7d22; --rp-tint: #fff0e0; --rp-tint-ink: #e06a10; }   /* orange, not brown (user 2026-12-09) */
 body.skin-c { --rp-acc: #5b3fd6; --rp-tint: #efeaff; --rp-tint-ink: #4a31b8; }
 body.skin-d { --rp-acc: #1c2032; --rp-tint: #efebff; --rp-tint-ink: #5a3fd6; }
+body { --rp-ring: var(--rp-acc); } body.skin-d { --rp-ring: #7a5cf0; }   /* selection lines: D's purple, not its near-black navy */
 body.skin-e { --rp-acc: #8b3cff; --rp-tint: #f3eaff; --rp-tint-ink: #7a2fe6; }
 body.skin-f { --rp-acc: #138577; --rp-tint: #e1f6f2; --rp-tint-ink: #0e6a5f; }
