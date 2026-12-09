@@ -144,7 +144,7 @@ def C3(title, label):
     return {**F3(title, label), 'kind': 'chant'}
 
 
-# Lesson 3 (user 2026-12-08: "본학습은 … 내용만 가져오고 내가 래퍼런스 준 디자인 스타일로 다시 만들어야하는거 아냐? 물론 찬트나 파닉스 게임은
+# Lesson 3 (user 2026-12-08: "본학습은 … 내용만 가져오고 내가 래퍼런스 준 디자인 스타일로 다시 만들어야하는거 아냐? 물론 챈트나 파닉스 게임은
 # 개별 콘텐츠라 별개지만"): the Lesson Plan's main activities are rebuilt here ('learn' parts, js/course.js l3-*), the chants,
 # songs and games stay Constella / G-Learning contents ('frame' parts). Checks ('quiz') after some stops cost stars.
 STOPS3 = [

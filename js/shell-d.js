@@ -519,7 +519,7 @@ const PT = {
     const DCOL = { learn: 'var(--k-learn1)', chant: 'var(--k-chant)', check: 'var(--k-review)', game: 'var(--k-game)' };
     const DCH = { learn: 'bobo-point', chant: 'tata-jump', check: 'bobo-think', game: 'nunu-jump' };
     return `<div class="d-gban"><span class="d-faces"><img src="${CH('bobo-jump')}" alt=""><img src="${CH('tata-jump')}" alt=""><img src="${CH('nunu-jump')}" alt=""></span>
-        <div><b>한 칸 안에서는 이렇게 이어져요</b><p>본학습으로 배우고, 찬트로 소리 내고, 확인으로 별을 지키고, 게임으로 연습해요. 화면이 알아서 다음 단계로 데려가요.</p></div>
+        <div><b>한 칸 안에서는 이렇게 이어져요</b><p>본학습으로 배우고, 챈트로 소리 내고, 확인으로 별을 지키고, 게임으로 연습해요. 화면이 알아서 다음 단계로 데려가요.</p></div>
         <button class="d-mbtn dark" data-guide>${IC.replay}<span>가이드 다시 보기</span></button></div>
       <ol class="d-dflow">${DAY_FLOW.map((f, i) => `<li style="--c:${DCOL[f.k]};--i:${i}">${i ? `<span class="d-ar">${IC.right}</span>` : ''}<div class="d-face isobj d-dfc" style="--c:${DCOL[f.k]}"><img class="d-hero" src="${CH(DCH[f.k])}" alt=""><span class="d-tag">${pad(i + 1)}</span>
         <div class="d-ctext"><small>${esc(f.d)}</small><b>${esc(f.t)}</b><div class="d-meta"><span>${IC[f.icon] || IC.book}</span></div></div></div></li>`).join('')}</ol>

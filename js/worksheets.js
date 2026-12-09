@@ -24,6 +24,7 @@ const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;'
 const sv = (d, extra = '') => `<svg viewBox="0 0 24 24"${extra}>${d}</svg>`;
 const IC = {
   back: sv('<path d="M15 5l-7 7 7 7"/>'), next: sv('<path d="M5 12h13M13 6l6 6-6 6"/>'),
+  send: sv('<path d="M4 12l16-7-6 16-3-6.5z"/><path d="M11 14.5l9-9.5"/>'),
   print: sv('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>'),
   spk: sv('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
   check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), again: sv('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>'),
@@ -254,13 +255,15 @@ function renderList() {
         <div class="cls-t"><span class="from">${IC.user}From ${TEACHER} · ${c.date}(${c.day}) 수업</span><h2>Lesson ${c.n} · ${c.title}</h2></div>
         <span class="due">${IC.clock}${c.due}(${c.dueDay})까지</span>
         <span class="prog"><span><b>${done}</b> / ${list.length} 완료</span><i><em style="width:${Math.round(100 * done / list.length)}%"></em></i></span>
+        ${(() => { const ready = list.filter(x => statusOf(p, x.id) === 'done' && !(p[x.id] || {}).sent).length, sentN = list.filter(x => (p[x.id] || {}).sent).length;
+          return ready ? `<button class="send" id="sendAll">${IC.send}<span>선생님께 보내기 (${ready})</span></button>` : sentN ? `<span class="sentchip">${IC.check}${sentN}장 보냄</span>` : ''; })()}
         <button class="ghost" id="printAll">${IC.print}<span>전체 인쇄</span></button>
       </div>
       <div class="cards">${list.map((s, k) => {
         const st = statusOf(p, s.id), r = p[s.id] || {}, K = KINDS[s.kind];
         return `<article class="card st-${st}" data-id="${s.id}">
           <div class="pv" data-open role="button" tabindex="0" aria-label="${esc(K.t(s.c))}"><div class="pv-in" inert>${sheetHTML(s, { ans: r.ans, idx: k + 1, total: list.length })}</div>
-            <span class="stc">${st === 'done' ? `<span class="mini">${stars(r.stars || 0)}</span>` : ''}${ST_LABEL[st]}</span></div>
+            <span class="stc">${st === 'done' ? `<span class="mini">${stars(r.stars || 0)}</span>` : ''}${st === 'done' && r.sent ? '보냄' : ST_LABEL[st]}</span></div>
           <div class="cb"><div class="cb-k"><span class="kind">${typeof K.ko === 'function' ? K.ko(c) : K.ko}</span>${s.personal ? `<span class="me">${esc(learner.name)} 맞춤</span>` : ''}</div>
             <h3>${esc(K.t(s.c))}</h3><p class="tip">${esc(K.tip(s.c))}</p>
             <div class="ca"><button class="primary" data-open>${st === 'done' ? IC.eye : IC.play}<span>${st === 'new' ? '시작하기' : st === 'doing' ? '이어서 하기' : '다시 보기'}</span></button>
@@ -278,11 +281,16 @@ function renderList() {
     card.querySelector('[data-print]').onclick = () => printSheets([s]);
   });
   app.querySelector('#printAll').onclick = () => printSheets(list);
+  const sa = app.querySelector('#sendAll');
+  if (sa) sa.onclick = () => { A.sfx.tap(); const pp = progress(learner.id); const ids = list.filter(x => statusOf(pp, x.id) === 'done' && !(pp[x.id] || {}).sent).map(x => x.id); markSent(ids); toast(`${ids.length}장을 ${TEACHER}께 보냈어요`); renderList(); };
   fitThumbs();
   requestAnimationFrame(() => app.querySelectorAll('.pv-in .sheet').forEach(sh => { const s = list.find(x => x.id === sh.dataset.id); drawLines(sh, (p[s.id] || {}).ans || {}); }));
 }
 function fitThumbs() { app.querySelectorAll('.pv').forEach(pv => pv.style.setProperty('--pk', pv.clientWidth / SW)); }
 
+/** send to the teacher (user 2026-12-09: "워크시트 하고나서 선생님한테 전송하는 버튼") — prototype: marks the sheet sent on this device + a toast */
+function toast(msg) { const t = document.createElement('div'); t.className = 'ws-toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.classList.add('on'), 10); setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 300); }, 2200); }
+function markSent(ids) { const pp = progress(learner.id), now = Date.now(); ids.forEach(id => { if (pp[id]) pp[id].sent = now; }); saveProgress(learner.id, pp); }
 let cur = null;   // { s, ans, el }
 function openSheet(s) {
   setURL(s.id); A.stopVoice();
@@ -319,9 +327,14 @@ function openSheet(s) {
     const nx = list[idx + 1];
     bar.innerHTML = `<div class="res${all ? ' all' : ''}"><span class="rs">${stars(res.stars)}</span><b>${all ? 'All done!' : 'Almost there!'}</b><small>${res.ok} / ${res.total}</small></div>
       <button class="rb" id="again">${IC.again}<span>Try again</span></button>
+      <button class="send" id="send">${IC.send}<span>선생님께 보내기</span></button>
       ${nx ? `<button class="primary" id="nx"><span>Next sheet</span>${IC.next}</button>` : `<button class="primary" id="nx"><span>All sheets</span>${IC.next}</button>`}`;
     bar.querySelector('#again').onclick = () => { A.sfx.tap(); cur.el.classList.remove('checked'); cur.el.querySelectorAll('.m-ok, .m-again').forEach(x => x.classList.remove('m-ok', 'm-again')); work(); };
     bar.querySelector('#nx').onclick = () => { A.sfx.tap(); nx ? openSheet(nx) : renderList(); };
+    const sendB = bar.querySelector('#send');
+    const sentUI = () => { sendB.classList.add('sent'); sendB.disabled = true; sendB.innerHTML = `${IC.check}<span>보냈어요</span>`; };
+    if ((progress(learner.id)[s.id] || {}).sent) sentUI();
+    sendB.onclick = () => { A.sfx.tap(); markSent([s.id]); sentUI(); toast(`${TEACHER}께 보냈어요`); };
   };
   work();
   openSheetEl();

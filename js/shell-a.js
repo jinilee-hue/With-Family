@@ -350,7 +350,7 @@ const FLOW_TONE = { learn: 'mint', chant: 'pink', check: 'yel', game: 'lav' };
 function guidePart() {
   const flow = DAY_FLOW.map((f, i) => `${i ? `<li class="pg-ar" aria-hidden="true">${ICX.chev}</li>` : ''}<li class="pg-node t-${FLOW_TONE[f.k] || 'mint'}"><span class="pg-n">${i + 1}</span><b class="pg-fi">${ICX[f.icon] || ICX.star}</b><span class="pg-tx"><b>${f.t}</b><small>${f.d}</small></span></li>`).join('');
   return `<section class="pp-guide" id="ppGuide">
-        <header class="pg-head" data-i><span class="pg-ic">${ICX.help}</span><div><h2>사용 가이드</h2><p>본학습에서 찬트, 확인, 게임까지 — 앱이 이렇게 이어지고, 옆에서 이렇게 도와주면 돼요.</p></div>
+        <header class="pg-head" data-i><span class="pg-ic">${ICX.help}</span><div><h2>사용 가이드</h2><p>본학습에서 챈트, 확인, 게임까지 — 앱이 이렇게 이어지고, 옆에서 이렇게 도와주면 돼요.</p></div>
           <button class="a-cta sm pg-replay" data-guide-replay>${ICX.replay}<span>가이드 다시 보기</span></button></header>
         <article class="pg-day" data-i><small class="pp-k">한 칸의 흐름 <em>화면이 알아서 다음 단계로 데려가요</em></small>
           <ol class="pg-flow">${flow}</ol>

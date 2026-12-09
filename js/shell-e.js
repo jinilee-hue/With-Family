@@ -394,7 +394,7 @@ const PANEL = {
       <h5 class="e-h5">다시 볼 낱말</h5>${weak.length ? `<div class="e-wchips">${weak.map(w => `<button data-say="w:${w}">${IC.speak}<span>${w}</span></button>`).join('')}</div>` : '<p class="e-empty">다시 볼 낱말이 아직 없어요. 확인 문제에서 틀린 낱말이 여기에 모여요.</p>'}`;
   },
   guide() {
-    return `<p class="e-lead">한 칸 안에서 본학습 → 찬트 → 확인 → 게임이 이어져요. 아이 옆에서 이 순서만 따라가 주세요.</p>
+    return `<p class="e-lead">한 칸 안에서 본학습 → 챈트 → 확인 → 게임이 이어져요. 아이 옆에서 이 순서만 따라가 주세요.</p>
       <div class="e-dflow">${DAY_FLOW.map((f, i) => `${i ? `<i class="ar">${IC.right}</i>` : ''}<div class="nd n-${f.k}"><span class="hx">${LINE[f.icon]}</span><b>${f.t}</b><small>${f.d}</small></div>`).join('')}</div>
       <ol class="e-steps">${APP_STEPS.map((x, i) => `<li><span class="no">${i + 1}</span><div><b>${x.t}</b><p>${x.d}</p></div></li>`).join('')}</ol>
       <button class="e-gpill" data-guide>${IC.replay}<span>가이드 다시 보기</span></button>`;

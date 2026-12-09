@@ -4,13 +4,13 @@
 `data/constella/`(백오피스 Lesson Plan 스냅숏)는 로그인 데이터라 저장소에 올리지 않는다(.gitignore) — `js/plan.js`가 그 생성물.
 
 듀오링고식 **가정학습 앱**(3D 점토 정원 길). FPR K Unit 1 · Lesson 1(Mm) = **Constella Lesson Plan의 수업 순서**(2026-12-08 사용자 요청
-"본학습과 찬트와 파닉스 게임까지 같이 들어간 가정용학습 앱")를 18칸으로: 노래 · Meaning First(단어 A/B/C) · POLY CHANT · 본학습(Learn and Say ·
+"본학습과 챈트와 파닉스 게임까지 같이 들어간 가정용학습 앱")를 18칸으로: 노래 · Meaning First(단어 A/B/C) · POLY CHANT · 본학습(Learn and Say ·
 Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-Learning 게임 · Picture Game · 복습 · G-Learning 선반.
 칸 안은 Constella 콘텐츠 자체(iframe, 공개 주소)와 이 앱의 단순 확인 퀴즈가 차례로 나온다. Lesson 2~5(a s t p)는 잠긴 구역.
 빌드 없음(ES 모듈 + `vendor/three`, Phonics Run과 같은 r180). `python3 -m http.server 5311 --bind 127.0.0.1` → http://127.0.0.1:5311/ (`file://` 은 안 됨)
 
 - **시안 v4 (2026-12-08 오후) — `flows.html`** (Phonics Friends 흐름 페이지 방식: 시안마다 한 줄 = 스플래시 → 로그인 → 학습자 → 홈 → 레슨 길 →
-  칸 시작 → 활동 → 정답 → 찬트 → 완료 → 프로필 → 추가 화면, 누르면 크게, "이 화면 열기"로 그 화면). 캡처 `tools/flows.py [a b c d e f]` → `assets/flows/`.
+  칸 시작 → 활동 → 정답 → 챈트 → 완료 → 프로필 → 추가 화면, 누르면 크게, "이 화면 열기"로 그 화면). 캡처 `tools/flows.py [a b c d e f]` → `assets/flows/`.
   사용자: "내가 래퍼런스 준건 왜 다 반영을 안해?" + "학습과 학습 연결하는 화면도 내가 3d로 픽스 한게 아니잖아" → 레퍼런스(`~/.cache/agent-scratch/
   phonics-path/refs/user/` ①–⑤)를 시안별로 그대로, 3D 정원은 시안에서 뺌(`index.html`에 이전 안으로만).
   - **A Today** = ① Hello Arjun + ② Hi Emma (흰+청록) · **B Kidzoo** = ③ (크림+주황, 전환 모션) · **C Studio** = ④ Trace/Builder/Match/Streak + ⑤ 가로형 (흰+라벤더, 2D 길)
@@ -29,7 +29,7 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
 - **12/9 공통 학습 화면 개편** (시안 `mock/task.html`, 사용자 선택 A + "왼쪽에 튜터가 있는건 b로"):
   - 공통 과제 영역 `.guide.task#task` = 타타 · 학습 과정 칩(`#tkKind` Song/Chant/Learn/Story/Check/Game) · 칸 이름 · 몇 번째 · 제목 · 지시문(아래 도움말 합침) · 다시 듣기.
     A·B·E = 위 정보 한 블록 두 줄(`.ltbg`, learn.css "ONE compact top block"), C·D·F = `body.tk-card` 왼쪽 과제 카드. 폰 세로는 둘 다 위 카드.
-  - 찬트·노래 영상과 게임은 풀화면(`#lesson[data-mode="frame"]`, fitStages가 무대를 창 크기로) + 얇은 위 띠(닫기 · 칩 · 이름 · 버전 · 학부모 · Next).
+  - 챈트·노래 영상과 게임은 풀화면(`#lesson[data-mode="frame"]`, fitStages가 무대를 창 크기로) + 얇은 위 띠(닫기 · 칩 · 이름 · 버전 · 학부모 · Next).
   - 정답/오답 표시는 활동 가운데 잠깐(약 1.6초) 떴다 사라짐, 칭찬 말·목소리는 칸마다 첫 정답 한 번, Blend It은 맞히면 보기 줄 접힘.
   - 전구(힌트)는 정답에 노란 테두리(`#lesson #area .hint`), 맞히면 전구·다시 버튼 숨김. 별 없는 칸은 별 자리 없음.
 - **워크시트** `worksheets.html?from=X&lesson=N` (`js/worksheets.js`, `js/ws-data.js`, `css/worksheets.css`): 선생님이 보낸 아이별 워크시트(가짜 배정)를
@@ -60,7 +60,7 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
 - **학습 화면** (`css/learn.css`, main.js `STEPS`): 흰 바탕, 1280×800 무대를 창에 맞춰 확대(`fitStages`, 넓으면 가로·높으면 세로로 늘림).
   위 = 닫기 · 칸 이름 + "3 of 12" + 얇은 바 · 별 3개 / 왼쪽 = 타타 카드 + Listen again / 오른쪽 = 제목 · 회색 안내 · 활동 · 도움말 ·
   둥근 버튼(다시·지우기) + 초록 주 버튼 + 힌트(전구). **고르기 → Check → 배너(Awesome!/Not quite!) → Next**. 튜터는 말풍선 없이 목소리만(공통 규칙).
-- **본학습은 레슨팩 내용으로 직접 만든 활동**(사용자: "내용만 가져오고 … 디자인 스타일로 다시"; 찬트·노래·게임만 Constella 콘텐츠):
+- **본학습은 레슨팩 내용으로 직접 만든 활동**(사용자: "내용만 가져오고 … 디자인 스타일로 다시"; 챈트·노래·게임만 Constella 콘텐츠):
   meet · sounds(m s a) · blend(am, Sam) · words(목표 단어) · match(단어-그림 선 잇기) · read(POLY in context 6쪽, I Can See 4쪽 — 단어가
   차례로 켜지고 누르면 소리) · lines(Fluency 문장) · build(Sam, am, see — 글자 칸 채우고 Check my word) · trace(+ "s is for sun" 카드) ·
   first(첫 글자 _un) · baskets(s/m 바구니 분류). 확인 퀴즈(listen · letter · sort · findall · say)는 틀리면 별 -1, 본학습은 안 깎음.
@@ -99,7 +99,7 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
 - 화면: `uv run --with playwright python tools/shots3d.py [--size 1024x768] [--only home|listen|…|result]` → `~/.cache/agent-scratch/phonics-path/v2`
 - 모션 순간: `uv run --with playwright python tools/moments.py` (정답·오답·칸 이동 장면)
 - 흐름: `uv run --with playwright python tools/flow.py` (지도에서 칸 누르기 → 콘텐츠 NEXT · 게임 선반 · 퀴즈 → 결과 → 다음 칸 이동까지 18칸 전부)
-- 칸 화면: `uv run --with playwright python tools/stops.py [--size 1024x768]` (노래·찬트·단어·퀴즈·게임 선반)
+- 칸 화면: `uv run --with playwright python tools/stops.py [--size 1024x768]` (노래·챈트·단어·퀴즈·게임 선반)
 - 셸 시안: `tools/shellshots.py a|c` (탭별 16:9·4:3) · `tools/shellflow.py a|c` (스텝 → 학습 → 나가기, 노래 → 복귀) · `tools/shellmotion.py c` (전환 모션 프레임)
 - 레슨 3 흐름: `tools/flow.py 0 3 [--only id,id] [--shots]` (새 화면: 모든 활동 자동 풀이, 일부는 일부러 틀림)
 - 첫 화면 확인: `tools/learnshots.py <stop…>` · 시작 흐름: `tools/startshots.py [--size 1024x768]`

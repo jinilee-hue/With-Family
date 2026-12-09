@@ -212,7 +212,7 @@ const VIEW = {
         </div>
       </div>
       <article class="p-card p-guide" data-i>
-        <h4>사용 가이드 <small>한 칸 안에서 본학습 → 찬트 → 확인 → 게임이 이어져요</small><button class="p-replay" data-guide>${REPLAY}<span>가이드 다시 보기</span></button></h4>
+        <h4>사용 가이드 <small>한 칸 안에서 본학습 → 챈트 → 확인 → 게임이 이어져요</small><button class="p-replay" data-guide>${REPLAY}<span>가이드 다시 보기</span></button></h4>
         <div class="g-flow">${DAY_FLOW.map((f, i) => `${i ? '<span class="g-dots"></span>' : ''}<div class="gf n-${f.k}"><span class="nd">${LINE[f.icon]}</span><b>${f.t}</b><small>${f.d}</small></div>`).join('')}</div>
         <div class="g-cols">
           <ol class="g-steps">${APP_STEPS.map((x, i) => `<li><span class="no">${i + 1}</span><div><b>${x.t}</b><p>${x.d}</p></div></li>`).join('')}</ol>
