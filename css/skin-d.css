@@ -58,7 +58,6 @@ body.skin-d .lesson, body.skin-d .result, body.skin-d .flow {
   background: #fff; color: var(--c); box-shadow: 0 1.4cqw 3cqw rgba(0, 0, 0, .18); opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
 .d-face .d-done svg { width: 8cqw; height: 8cqw; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .d-face.isdone .d-done { opacity: 1; transform: none; }
-.d-face.islock { filter: saturate(.6) brightness(1.03); }
 /* locked cards stay opaque (user 2026-12-09: "캐릭터들이 투명하게 들어가니까 뒤에 박스라인이 보여") — the face's saturate filter is enough */
 .d-face .d-shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; overflow: hidden; }
 .d-face .d-shine::before { content: ''; position: absolute; top: -30%; left: -60%; width: 40%; height: 160%; transform: rotate(18deg);

@@ -44,8 +44,8 @@
 .d-row { position: absolute; left: 0; right: 0; top: 112px; bottom: 112px; z-index: 2; touch-action: pan-y; cursor: grab; transition: opacity .35s; }
 .d-row.drag { cursor: grabbing; }
 .d-card { position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); transform-origin: 50% 100%; will-change: transform, opacity; }
-.d-card .d-face { filter: saturate(calc(.78 + .22 * var(--f, 1))) brightness(calc(.98 + .02 * var(--f, 1))); transition: transform .25s var(--d-ease); }
-.d-card .d-face.islock { filter: saturate(calc(.5 + .1 * var(--f, 1))) brightness(1.03); }
+/* every card equally vivid; only the focused one is bigger (user 2026-12-09: "똑같이 쨍하게 하고 선택된거만 크기 지금처럼 크면") */
+.d-card .d-face { transition: transform .25s var(--d-ease); }
 .d-card.focus .d-hero, .d-card.focus .d-peek, .d-card.focus .d-photo { animation: dfloat 3.4s ease-in-out infinite; }
 .d-card.focus .d-shine::before { animation: dsweep 5s ease-in-out 1.2s infinite; }
 .d-card:not(.focus):hover .d-face { transform: translateY(-6px); }
@@ -81,7 +81,7 @@
 .d-tface.cur { box-shadow: 0 0 0 3px var(--c), 0 6px 16px color-mix(in srgb, var(--c) 50%, transparent); }
 .d-tface.cur::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid var(--c); animation: dpulse 1.6s ease-out infinite; }
 @keyframes dpulse { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
-.d-tface.lock img { filter: grayscale(.7) brightness(1.12) contrast(.8); }
+.d-tface.lock img { filter: none; }
 .d-tface .ok { position: absolute; right: -5px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; border: 2.5px solid #fff; }
 .d-tface .ok svg { width: 14px; height: 14px; stroke-width: 3.4; }
 .d-nav { display: flex; justify-content: flex-end; gap: 10px; }
