@@ -4,7 +4,7 @@
 :root { --lp-ink: #1c2032; --lp-ink2: #5b6178; --lp-soft: #9ba1b5; --lp-line: #e8ebf2; --lp-chip: #f2f4f8; --lp-paper: #fff;
   --lp-acc: #7a5cf0; --lp-acc-l: #efebff; --lp-acc-ink: #fff; --lp-go: #2db37a; --lp-gold: #ffc531; --lp-gold-l: #fff6d8;
   --lp-btn-bg: #fff; --lp-btn-ink: var(--lp-ink); --lp-btn-sub: var(--lp-ink2); --lp-btn-edge: 0 0 0 1.5px var(--lp-line), 0 8px 20px -14px rgba(20, 24, 40, .35);
-  --lp-gl-bg: var(--lp-acc); --lp-gl-ink: var(--lp-acc-ink); --lp-today-bg: var(--lp-gold-l); --lp-today-ink: var(--lp-ink);
+  --lp-gl-bg: var(--lp-acc); --lp-gl-ink: var(--lp-acc-ink); --lp-today-bg: var(--rp-tint, var(--lp-acc-l)); --lp-today-ink: var(--rp-tint-ink, var(--lp-ink));
   --lp-font: 'Outfit', 'Nunito', 'Pretendard', system-ui, sans-serif; --lp-ko: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; }
 .lp-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
@@ -39,7 +39,7 @@
 .lp-lvl button { height: 38px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; font: 800 15px var(--lp-font); color: var(--lp-ink2); cursor: pointer; }
 .lp-lvl button.on { background: var(--lp-ink); color: #fff; }
 .lp-x { margin-left: auto; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--lp-chip); color: var(--lp-ink); display: grid; place-items: center; cursor: pointer; }
-.lp-class { margin-top: 14px; flex: none; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 10px 8px 16px; border-radius: 16px; background: var(--lp-gold-l); font-size: 15.5px; font-weight: 600; }
+.lp-class { margin-top: 14px; flex: none; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 10px 8px 16px; border-radius: 16px; background: var(--rp-tint, var(--lp-acc-l)); font-size: 15.5px; font-weight: 600; }
 .lp-class b { font: 900 17px var(--lp-font); }
 .lp-go { margin-left: auto; height: 42px; padding: 0 16px; border: 0; border-radius: 21px; background: var(--lp-ink); color: #fff; display: inline-flex; align-items: center; gap: 6px;
   font: 800 14.5px var(--lp-ko); cursor: pointer; white-space: nowrap; }
@@ -47,7 +47,7 @@
 .lp-body.empty { display: grid; place-items: center; grid-template-columns: 1fr; min-height: 300px; }
 .lp-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--lp-soft); } .lp-empty .lp-ic { width: 40px; height: 40px; }
 .lp-empty b { font: 900 24px var(--lp-font); color: var(--lp-ink2); } .lp-empty span { font-weight: 700; }
-.lp-units { display: flex; flex-direction: column; gap: 8px; overflow: auto; scrollbar-width: none; }
+.lp-units { display: flex; flex-direction: column; gap: 8px; overflow: auto; scrollbar-width: none; padding: 4px; margin: -4px; }   /* room for rings inside the scroller (user 2026-12-09: 라인들이 짤리는거) */
 .lp-u { flex: none; height: 62px; border: 0; border-radius: 16px; padding: 0 12px 0 14px; display: flex; align-items: center; gap: 10px; background: var(--lp-chip); color: var(--lp-ink); text-align: left; cursor: pointer; }
 .lp-u > span { min-width: 0; display: flex; flex-direction: column; }
 .lp-u b { font: 800 17px var(--lp-font); } .lp-u small { font: 600 12px var(--lp-font); color: var(--lp-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -56,7 +56,7 @@
 .lp-ring { margin-left: auto; flex: none; width: 32px; height: 32px; border-radius: 50%; background: conic-gradient(var(--lp-go) calc(var(--p) * 1%), #dfe3ec 0); display: grid; place-items: center; }
 .lp-ring::after { content: ''; width: 22px; height: 22px; border-radius: 50%; background: var(--lp-chip); }
 .lp-u.on .lp-ring::after { background: var(--lp-ink); }
-.lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start; overflow: auto; scrollbar-width: none; }
+.lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start; overflow: auto; scrollbar-width: none; padding: 4px; margin: -4px; }
 .lp-card { position: relative; min-height: 150px; border: 0; border-radius: 22px; background: var(--lp-paper); box-shadow: 0 0 0 1.5px var(--lp-line); padding: 14px 16px;
   display: flex; flex-direction: column; text-align: left; color: var(--lp-ink); font-family: var(--lp-ko); }
 button.lp-card { cursor: pointer; } button.lp-card:hover { box-shadow: 0 0 0 2px var(--lp-acc); }
@@ -74,7 +74,6 @@ button.lp-card { cursor: pointer; } button.lp-card:hover { box-shadow: 0 0 0 2px
 .lp-card.done { background: #fbfcff; }
 .lp-card.lock, .lp-card.soon { background: #f7f8fb; box-shadow: none; } .lp-card.lock .lp-cgl, .lp-card.soon .lp-cgl { color: #c3c8d6; } .lp-card.lock .lp-lb, .lp-card.soon .lp-lb { color: var(--lp-soft); }
 .lp-card.sel:not(.cur) { box-shadow: 0 0 0 3px var(--lp-ink); }
-.lp-card.sel::after { content: ''; position: absolute; left: 14px; bottom: -1px; width: 32px; height: 4px; border-radius: 2px; background: var(--lp-ink); }
 /* landscape phones: a lower sheet, smaller cards, everything scrolls inside */
 @media (max-height: 500px) {
   .lp-sheet { max-height: 94vh; padding: 12px 16px; border-radius: 22px; } .lp-top h3 { font-size: 22px; } .lp-x { width: 40px; height: 40px; }
@@ -89,7 +88,7 @@ button.lp-card { cursor: pointer; } button.lp-card:hover { box-shadow: 0 0 0 2px
   .lp-top h3 { font-size: 23px; } .lp-lvl button { height: 32px; min-width: 36px; font-size: 13px; } .lp-x { width: 40px; height: 40px; }
   .lp-class { flex-wrap: wrap; gap: 6px 8px; padding: 10px 12px; font-size: 13.5px; } .lp-class b { font-size: 15px; } .lp-go { margin-left: 0; height: 36px; font-size: 13px; }
   .lp-body { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-  .lp-units { flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 6px; flex: none; padding-bottom: 2px; }
+  .lp-units { flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 6px; flex: none; padding: 4px; }
   .lp-u { height: 40px; padding: 0 14px; border-radius: 20px; } .lp-u small, .lp-u .lp-ring { display: none; } .lp-u b { font-size: 14.5px; }
   .lp-grid { grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; }
   .lp-card { min-height: 112px; padding: 12px 13px; border-radius: 18px; } .lp-cgl { font-size: 34px; } .lp-lb { font-size: 12.5px; }
