@@ -140,7 +140,7 @@ ui.innerHTML = `
     <div class="area" id="area"></div>
     <div class="fz" id="fz"><div class="fz-box" id="fzBox"><div class="fz-in"><div class="fz-load"><i></i><i></i><i></i></div><iframe id="fzFrame" title="Lesson content" allow="autoplay; microphone; fullscreen; clipboard-write" allowfullscreen></iframe></div></div><div class="vers" id="fzMore"></div></div>
     <div class="shelf" id="shelf"><div class="shelf-grid" id="shelfGrid"></div></div>
-    <div class="fbar" id="fbar"><span class="bi" id="fbIc"></span><div class="bt"><b id="fbT"></b><span id="fbS"></span></div><img class="fb-char" src="assets/img/chars/tata-jump.webp" alt=""></div>
+    <div class="fbar" id="fbar"><span class="bi" id="fbIc"></span><div class="bt"><b id="fbT"></b><span id="fbS"></span></div><span class="fb-cheer" aria-hidden="true"><i class="fb-st s1"></i><i class="fb-st s2"></i><i class="fb-st s3"></i><i class="fb-st s4"></i><i class="fb-st s5"></i><img class="fb-friend" id="fbFriend" src="assets/img/chars/nunu-jump.webp" alt=""></span></div>
     <p class="help" id="lhelp"></p>
     <footer class="bot">
       <button class="rb" id="btnLeft" aria-label="Start over">${I.again}</button>
@@ -375,12 +375,20 @@ function praiseNow(ok) {
   L.praiseAny = true; return true;
 }
 const GOOD = ['Awesome!', 'Great job!', 'You got it!', 'Nice work!', 'Super!'];
+const FRIENDS = ['nunu', 'bobo'];
 function feedback(kind, sub = '', praise = true) {
   fbar.className = 'fbar on ' + kind; lessonEl.classList.add('fb');
   $('#fbIc').innerHTML = kind === 'good' ? I.check : kind === 'bad' ? I.again : I.jump;
   const fact = kind === 'good' && !praise && sub;   // no praise word: the fact becomes the banner title
   $('#fbT').textContent = fact ? sub : kind === 'good' ? pick(GOOD) : kind === 'bad' ? 'Not quite!' : 'Good try!';
   $('#fbS').textContent = fact ? '' : sub || (kind === 'bad' ? 'Try again.' : kind === 'skip' ? "Let's keep going." : '');
+  // a right answer: a Phonics Friend springs up behind the banner and cheers (user 2026-12-09: "문제 맞추고 나서 나오는 거 좀더
+  // 캐릭터와 함께 모션이 들어간 버전") — Nunu and Bobo by turns (Tata is already the tutor on screen); the check draws itself
+  if (kind === 'good') {
+    $('#fbFriend').src = `assets/img/chars/${FRIENDS[feedback.n = ((feedback.n | 0) + 1) % FRIENDS.length]}-jump.webp`;
+    $('#fbIc').querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
+    fbar.classList.remove('cheer'); void fbar.offsetWidth; fbar.classList.add('cheer');
+  }
   // a short pop in the middle of the activity, then gone (user 2026-12-09: "콘텐츠 학습 화면 가운데 잠깐 나왔다 없어져야")
   clearTimeout(feedback.t);
   feedback.t = setTimeout(hideFb, kind === 'good' ? 1700 : 1500);
@@ -1346,7 +1354,7 @@ if (qs.get('node')) {
 }
 // test hook: tap a stop on the map through the real pointer path
 function tapAt(x, y) { const el = document.getElementById('gl'); const o = { clientX: x, clientY: y, bubbles: true, pointerId: 1 }; el.dispatchEvent(new PointerEvent('pointerdown', o)); dispatchEvent(new PointerEvent('pointerup', o)); }
-window.PP = { S, L, get H() { return H; }, startLesson, openHome, items, tickers, renderer, tapAt, API };
+window.PP = { S, L, get H() { return H; }, startLesson, openHome, items, tickers, renderer, tapAt, API, feedback };
 // study minutes for the parent report (this device): time on the learning screens, per learner per day, in quarter minutes
 setInterval(() => {
   if (document.visibilityState !== 'visible' || document.body.dataset.screen !== 'lesson') return;

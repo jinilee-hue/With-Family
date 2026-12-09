@@ -19,6 +19,7 @@ body.skin-d .lesson, body.skin-d .result, body.skin-d .flow {
   --ink: #1c2032; --soft: #8b91a7; --line: #e8ebf2; --line-2: #e1e5ee;
   --go: #2db37a; --go-d: #1f8a5c; --go-l: #e3f6ec; --sel: #7a5cf0; --sel-d: #5a3fd6; --sel-l: #efebff; --s: #ff5f9c;
   --bad: #ff7a5c; --bad-d: #e0583a; --bad-l: #fff0eb;
+  --hint: #7a5cf0; --hint-l: #efebff;   /* selection / hint lines in D's purple, not the near-black navy (user 2026-12-09) */
 }
 .skin-d svg.fill, .skin-d .fill svg { fill: currentColor; stroke: none; }
 

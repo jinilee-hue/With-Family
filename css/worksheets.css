@@ -36,7 +36,7 @@ svg.st { fill: #d9dce6; stroke: none; }
 .lchip b { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--chip); font: 900 20px/1 var(--kid); }
 .lchip span { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.2; }
 .lchip small { display: block; font-size: 12.5px; font-weight: 600; color: var(--soft); }
-.lchip.on { box-shadow: 0 0 0 2.5px var(--acc); } .lchip.on b { background: var(--acc); color: var(--acc-ink); }
+.lchip.on { box-shadow: 0 0 0 2.5px var(--acc-d); } .lchip.on b { background: var(--acc); color: var(--acc-ink); }
 .lchip i { position: absolute; right: -8px; top: -9px; min-width: 24px; height: 24px; padding: 0 8px; white-space: nowrap; border-radius: 12px; background: #ff5f7e; color: #fff; font: 800 13px/24px var(--ko); font-style: normal; text-align: center; box-shadow: 0 0 0 3px var(--page); }
 .cls { background: #fff; border-radius: 26px; padding: 22px; box-shadow: 0 1px 0 var(--line), 0 14px 34px rgba(30, 34, 60, .06); }
 .cls-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
