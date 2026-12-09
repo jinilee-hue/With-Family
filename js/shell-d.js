@@ -190,7 +190,7 @@ function fit() {
   const st = document.getElementById('dStage'); if (!st) return;
   const w = innerWidth, h = innerHeight, ar = w / h, pp = w <= 600 && h > w, pl = h <= 500 && w > h;
   let W = 1280, H = 800;
-  if (pp) { W = 430; H = 430 / ar; } else if (pl) { H = 600; W = Math.min(1500, 600 * ar); }
+  if (pp) { W = 430; H = 430 / ar; } else if (pl) { W = Math.min(1500, Math.max(1280, 600 * ar)); H = Math.max(600, W / ar); }   // ≥ 1280 wide (16:9 phones)
   else if (ar >= 1.6) W = Math.min(1500, 800 * ar); else H = Math.min(1060, 1280 / ar);
   const k = Math.min(w / W, h / H);
   Object.assign(st.style, { width: W + 'px', height: H + 'px', transform: `translate(-50%, -50%) scale(${k})` });

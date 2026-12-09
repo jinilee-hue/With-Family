@@ -268,6 +268,8 @@ body.ws-flow .vbot, body.ws-scroll .vbot { position: sticky; bottom: 0; z-index:
   .vtip { display: none; }
   .vtop { padding: 6px 16px 2px; } .vt b { font-size: 18px; }
   .vbot { padding: 8px 16px 10px; }
+  body.ws-scroll .vbot { padding-top: 10px; }
+  .vbot .primary, .vbot .send, .rb { height: 50px; } .vbot .primary, .vbot .send { font-size: 18px; }
 }
 
 /* ================================================================== print: A4 landscape, one sheet per page, nothing else */

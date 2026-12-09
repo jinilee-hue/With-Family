@@ -119,7 +119,7 @@ function fit() {
   document.body.classList.toggle('phone-portrait', pp); document.body.classList.toggle('phone-land', pl);
   let W = 1280, H = 800;
   if (pp) { W = 430; H = 430 / ar; }
-  else if (pl) { H = 600; W = Math.min(1500, 600 * ar); }
+  else if (pl) { W = Math.min(1500, Math.max(1320, 600 * ar)); H = Math.max(600, W / ar); }   // ≥ 1320 wide: 16:9 phones cut E off at 1067 (its phone-land buttons need a little over 1280)
   else if (ar >= 1.6) W = Math.min(1500, 800 * ar); else H = Math.min(1060, 1280 / ar);
   const k = Math.min(w / W, h / H);
   Object.assign(st.style, { width: W + 'px', height: H + 'px', transform: `translate(-50%, -50%) scale(${k})` });

@@ -423,6 +423,8 @@ body.skin-e.phone-portrait .bot .primary { font-size: 18px; }
 body.skin-e.phone-portrait .plan { flex-direction: column; align-items: stretch; width: 100%; padding: 46px 4px 0; }
 body.skin-e.phone-portrait .prow { width: auto; flex-direction: row; align-items: center; gap: 16px; padding: 0 0 22px; text-align: left; }
 body.skin-e.phone-portrait .prow:last-child { padding-bottom: 0; }
+body.skin-e.phone-portrait .prow { max-width: 100%; } body.skin-e.phone-portrait .prow .pt { flex: 1 1 auto; min-width: 0; padding-right: 34px; }   /* long names wrap before the right-edge Skip tab */
+body.skin-e.phone-portrait .prow .pt b { white-space: normal; }
 body.skin-e.phone-portrait .prow:not(:first-child)::before { top: -22px; left: 41px; right: auto; width: 6px; height: 30px; translate: 0 0;
   background: repeating-linear-gradient(180deg, #dcd9ec 0 7px, transparent 7px 14px); }
 body.skin-e.phone-portrait .prow.done:not(:first-child)::before, body.skin-e.phone-portrait .prow.now:not(:first-child)::before { background: var(--neon); }

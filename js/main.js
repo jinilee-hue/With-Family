@@ -334,7 +334,7 @@ function fitStages() {
   document.body.classList.toggle('phone-portrait', pp); document.body.classList.toggle('phone-land', pl);
   let W = 1280, H = 800;
   if (pp) { W = 430; H = 430 / ar; }
-  else if (pl) { H = 600; W = Math.min(1500, 600 * ar); }
+  else if (pl) { W = Math.min(1500, Math.max(document.body.classList.contains('skin-e') ? 1280 : 0, 600 * ar)); H = Math.max(600, W / ar); }   // E's task bar needs 1280 (16:9 phones)
   else if (ar >= 1.6) W = Math.min(1500, 800 * ar); else H = Math.min(1060, 1280 / ar);
   const k = Math.min(w / W, h / H);
   // songs / chants / videos / games fill the whole window (user 2026-12-09: "chant 영상이나 게임은 풀화면으로"): the lesson stage grows to it

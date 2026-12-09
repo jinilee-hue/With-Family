@@ -624,6 +624,7 @@ body.phone-portrait .b-home .b-wst { display: flex; position: relative; }
 body.phone-portrait .b-home .b-tiles:has(.b-wst) .b-tile[data-tile="me"] { grid-column: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 body.phone-portrait .b-home .b-tiles:has(.b-wst) .b-tile[data-tile="me"] > .b-tart { height: auto; flex: 1 1 0; max-height: 124px; width: auto; margin-bottom: 4px; }
 body.phone-portrait .b-home .b-tiles:has(.b-wst) .b-tile[data-tile="me"] > b { font-size: 20px; }
+body.phone-portrait .b-home .b-tiles:has(.b-wst) .b-tile[data-tile="me"] .b-tart .b-av { width: auto; height: 100%; }   /* short phones: the face fits its box instead of covering "My Stars" */
 .b-wsart { height: 100%; aspect-ratio: 1; max-height: 104px; border-radius: 24px; background: #fff3e6; display: grid; place-items: center; color: var(--b-or); }
 .b-wsart svg { width: 54%; height: 54%; stroke-width: 1.8; }
 .b-wst .b-wsn { right: 10px; top: 10px; }

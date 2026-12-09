@@ -83,14 +83,15 @@ button.lp-card { cursor: pointer; } button.lp-card:hover { box-shadow: 0 0 0 2px
 }
 /* portrait phones: a bottom sheet with unit tabs and two columns */
 @media (max-width: 600px) and (orientation: portrait) {
-  .lp-scrim { place-items: end stretch; }
+  .lp-scrim { place-items: end stretch; grid-template-columns: minmax(0, 1fr); }   /* the sheet stays phone-wide (375 px phones overflowed) */
+  .lp-sheet { min-width: 0; }
   .lp-sheet { width: 100%; max-height: 88vh; border-radius: 28px 28px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); transform: translateY(40px); }
   .lp-top h3 { font-size: 23px; } .lp-lvl button { height: 32px; min-width: 36px; font-size: 13px; } .lp-x { width: 40px; height: 40px; }
   .lp-class { flex-wrap: wrap; gap: 6px 8px; padding: 10px 12px; font-size: 13.5px; } .lp-class b { font-size: 15px; } .lp-go { margin-left: 0; height: 36px; font-size: 13px; }
   .lp-body { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
   .lp-units { flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 6px; flex: none; padding: 4px; }
   .lp-u { height: 40px; padding: 0 14px; border-radius: 20px; } .lp-u small, .lp-u .lp-ring { display: none; } .lp-u b { font-size: 14.5px; }
-  .lp-grid { grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; }
+  .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; }
   .lp-card { min-height: 112px; padding: 12px 13px; border-radius: 18px; } .lp-cgl { font-size: 34px; } .lp-lb { font-size: 12.5px; }
   .lp-badge { height: 24px; font-size: 11px; right: 10px; top: 10px; }
 }

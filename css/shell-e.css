@@ -531,6 +531,7 @@ body.phone-portrait .e-under { display: none; }
 body.phone-portrait .e-modal { position: absolute; inset: 0; border-radius: 26px 26px 0 0; display: flex; flex-direction: column; }
 body.phone-portrait .e-side { flex: none; padding: 16px 16px 10px; gap: 10px; border-right: 0; border-bottom: 1px solid var(--line); }
 body.phone-portrait .e-sh b { font-size: 22px; } body.phone-portrait .e-kid { display: none; }
+body.phone-portrait .e-parents .e-sh .e-tag { display: none; }
 body.phone-portrait .e-menu { flex-direction: row; overflow-x: auto; overflow-y: hidden; margin: 0 -16px; padding: 0 16px; }
 body.phone-portrait .e-menu button { height: 46px; padding: 0 14px; gap: 7px; font-size: 16px; white-space: nowrap; border: 1px solid var(--line) !important; }
 body.phone-portrait .e-menu button.on { border-color: transparent !important; }

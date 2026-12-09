@@ -565,7 +565,7 @@ body.phone-portrait .cmain[data-page="home"] { padding: 0 18px; }
 body.phone-portrait .c-mappage .c-map { left: -18px; right: -18px; top: 0; bottom: 0; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; cursor: default; }
 body.phone-portrait .c-mappage .c-track { min-height: 0; }
 body.phone-portrait .c-mappage .c-head { left: -18px; right: -18px; padding: 16px 18px 40px; pointer-events: none;
-  background: linear-gradient(180deg, #2a2270 0%, rgba(42, 34, 112, .96) 62%, rgba(42, 34, 112, 0) 100%); }
+  background: linear-gradient(180deg, #2a2270 0%, rgba(42, 34, 112, .97) calc(100% - 40px), rgba(42, 34, 112, 0) 100%); }
 body.phone-portrait .c-mappage .c-head > div:first-child { flex: 1 1 100%; }
 body.phone-portrait .c-mappage .c-sw button { height: 46px; padding: 0 20px; font-size: 20px !important; }
 body.phone-portrait .c-mapbar { display: none; }

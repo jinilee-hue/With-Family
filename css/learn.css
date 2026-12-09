@@ -874,6 +874,9 @@ body.phone-portrait .bask { width: 100%; max-width: 180px; }
 body.phone-portrait #lesson[data-mode="frame"] .lstage { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-rows: 56px auto minmax(0, 1fr); column-gap: 10px; }
 body.phone-portrait #lesson[data-mode="frame"] #btnExit { margin-left: 12px; width: 44px; height: 44px; }
 body.phone-portrait #lesson[data-mode="frame"] .tk-eb { font-size: 14px; flex-wrap: nowrap; overflow: hidden; }
+body.phone-portrait #lesson[data-mode="frame"] .tk-eb { white-space: nowrap; row-gap: 0; }
+body.phone-portrait #lesson[data-mode="frame"] .tk-eb b { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.phone-portrait #lesson[data-mode="frame"] .tk-eb :is(.tk-dot, #lcount) { display: none; }
 body.phone-portrait #lesson[data-mode="frame"] .vers { grid-area: 2 / 1 / 3 / 5; justify-self: start; padding: 0 12px 10px; }
 body.phone-portrait #lesson[data-mode="frame"] #btnParent { grid-area: 1 / 3; width: 44px; height: 44px; padding: 0; justify-content: center; }
 body.phone-portrait #lesson[data-mode="frame"] #btnMain { grid-area: 1 / 4; margin-right: 12px; min-width: 0; height: 46px; padding: 0 16px; font-size: 16px; }
@@ -886,4 +889,7 @@ body.phone-portrait #lesson[data-mode="frame"] .fz-box { grid-area: 3 / 1 / 4 / 
 .jumpdemo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .jumpdemo:active { background: rgba(28, 32, 50, .92); }
 body[data-screen="result"] .jumpdemo { display: none; }
+/* phones: a slimmer tab so it hides less of the activity under it */
+body:is(.phone-portrait, .phone-land) .jumpdemo { width: 42px; padding: 10px 0 8px; font-size: 11px; border-radius: 14px 0 0 14px; }
+body:is(.phone-portrait, .phone-land) .jumpdemo svg { width: 19px; height: 19px; }
 
