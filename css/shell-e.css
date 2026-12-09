@@ -561,3 +561,10 @@ body.phone-portrait .e-week.big { gap: 0; justify-content: space-between; }
   background: linear-gradient(90deg, transparent, #2ee6ff 22%, #8b5cff 50%, #ff4fa3 78%, transparent); box-shadow: 0 0 20px #8b5cff, 0 0 50px rgba(255, 79, 163, .5); }
 #result > .e-floor { height: 30%; } #result > .e-horizon { bottom: 30%; opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .e-floor .plane { animation: none; } }
+
+/* ---------------------------------------------------------------- Worksheets (2026-12-09): a 5th tab → worksheets.html (portrait bottom bar: "Sheets") */
+.e-ws { position: relative; }
+.e-ws svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.e-ws .ws-n { position: absolute; right: -4px; top: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--pinkpill, linear-gradient(90deg, #ff5f8f, #ff7aa8)); color: #fff; font-style: normal; font-weight: 900; font-size: 12.5px; line-height: 22px; letter-spacing: 0; text-align: center; box-shadow: 0 0 10px rgba(255, 79, 163, .6); }
+body.phone-portrait .e-bnav { grid-template-columns: repeat(6, 1fr); }
+body.phone-portrait .e-bt.e-ws .ws-n { right: 6px; top: 2px; }

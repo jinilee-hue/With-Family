@@ -117,21 +117,22 @@ ui.innerHTML = `
   <div class="bs-row" id="bsRow"></div>
 </section>
 <section class="lesson on-lesson" id="lesson"><div class="lstage" id="lstage">
+  <div class="ltbg" aria-hidden="true"></div>
   <header class="ltop">
     <button class="rb" id="btnExit" aria-label="Exit">${I.close}</button>
-    <div class="prog"><div class="pl"><b id="lname"></b><span id="lcount"></span></div><div class="pbar"><i id="barFill"></i></div></div>
+    <div class="prog"><div class="pbar"><i id="barFill"></i></div></div>
     <div class="ldots" id="ldots"></div>
     <button class="pbtn" id="btnParent" aria-label="For parents">${I.parent}<span>For parents</span></button>
     <div class="lives" id="lives"></div>
   </header>
   <aside class="psheet" id="psheet" aria-label="For parents"><header class="ps-head"><span class="ps-ic">${I.parent}</span><b>For parents</b><button class="rb" id="psClose" aria-label="Close">${I.close}</button></header><div class="ps-body" id="psBody"></div></aside>
-  <aside class="guide">
+  <aside class="guide task" id="task">
     <div class="gcard"><span class="gtag" id="gtag"></span><i class="spark s1"></i><i class="spark s2"></i><div class="tata" id="tata">${TATA}</div></div>
+    <div class="tk"><div class="tk-eb"><span class="tk-kind" id="tkKind"></span><b id="lname"></b><i class="tk-dot"></i><span id="lcount"></span></div>
+      <h1 class="ltitle" id="ltitle"></h1><p class="lsub" id="lsub"></p></div>
     <button class="listen" id="bubble">${I.speaker}<span id="bubbleT">Listen again</span></button>
   </aside>
   <main class="act">
-    <h1 class="ltitle" id="ltitle"></h1>
-    <p class="lsub" id="lsub"></p>
     <div class="area" id="area"></div>
     <div class="fz" id="fz"><div class="fz-box" id="fzBox"><div class="fz-in"><div class="fz-load"><i></i><i></i><i></i></div><iframe id="fzFrame" title="Lesson content" allow="autoplay; microphone; fullscreen; clipboard-write" allowfullscreen></iframe></div></div><div class="vers" id="fzMore"></div></div>
     <div class="shelf" id="shelf"><div class="shelf-grid" id="shelfGrid"></div></div>
@@ -320,7 +321,7 @@ const alive = tok => tok === L.tok && document.body.dataset.screen === 'lesson';
 const fakes = (qs.get('fake') || '').split(',').filter(Boolean);
 const lessonEl = $('#lesson'), area = $('#area'), tataEl = $('#tata'), fbar = $('#fbar'), gcard = $('#lesson .gcard');
 const btnMain = $('#btnMain'), btnLeft = $('#btnLeft'), btnHint = $('#btnHint');
-const setMode = m => { lessonEl.dataset.mode = m; };
+const setMode = m => { const was = lessonEl.dataset.mode; lessonEl.dataset.mode = m; if ((was === 'frame') !== (m === 'frame')) fitStages(); };
 /** the stages are designed at 1280 × 800 px and scaled to the window; a wide window gets a wider stage, a tall one a taller one */
 function fitStages() {
   // phones (user 2026-12-08: parents mostly come on a phone): portrait = parent screens reflow to a 430-wide column, child screens ask to turn
@@ -332,7 +333,10 @@ function fitStages() {
   else if (pl) { H = 600; W = Math.min(1500, 600 * ar); }
   else if (ar >= 1.6) W = Math.min(1500, 800 * ar); else H = Math.min(1060, 1280 / ar);
   const k = Math.min(w / W, h / H);
-  $$('.lstage, .rstage, .fstage').forEach(el => { el.style.width = W + 'px'; el.style.height = H + 'px'; el.style.transform = `translate(-50%, -50%) scale(${k})`; });
+  // songs / chants / videos / games fill the whole window (user 2026-12-09: "chant 영상이나 게임은 풀화면으로"): the lesson stage grows to it
+  const full = lessonEl.dataset.mode === 'frame';
+  $$('.lstage, .rstage, .fstage').forEach(el => { const f = full && el.id === 'lstage';
+    el.style.width = (f ? w / k : W) + 'px'; el.style.height = (f ? h / k : H) + 'px'; el.style.transform = `translate(-50%, -50%) scale(${k})`; });
 }
 addEventListener('resize', fitStages); fitStages();
 /** Tata's pose/motion: stand | teach (book) | cheer (jump, hops, sparkles) | oops (wobble) */
@@ -350,7 +354,7 @@ function drawBar(grow) {
   const t = Math.max(1, L.allTotal || 1), d = Math.min(t, L.allDone || 0), f = $('#barFill');
   f.style.width = Math.max(3, 100 * d / t) + '%';
   if (grow) { f.classList.remove('grow'); void f.offsetWidth; f.classList.add('grow'); }
-  $('#lcount').textContent = t > 1 ? `${Math.min(d + 1, t)} of ${t}` : '';
+  $('#lcount').textContent = t > 1 ? `${Math.min(d + 1, t)} / ${t}` : '';
   // numbered step dots / segments (hidden by default; a concept skin may show them instead of the bar)
   $('#ldots').innerHTML = t > 1 ? Array.from({ length: t }, (_, i) => `<i class="${i < d ? 'done' : i === d ? 'now' : ''}">${i + 1}</i>`).join('') : '';
 }
@@ -360,21 +364,22 @@ function loseLife() {
   if (L.learn || L.hearts <= 0) return;
   L.hearts--; L.lost++; A.sfx.heart(); drawLives(true);
 }
+/** praise (a praise word on the banner + Tata's voice) only once per stop, on its first right answer (user 2026-12-09:
+    "너무 칭찬을 자주하는 것도 빼는게 좋겠어"); later right answers show what was right ("s says /s/.") with the check */
 function praiseNow(ok) {
-  if (!ok) { L.praiseRun = 0; return false; }
-  L.praiseRun++;
-  if (!L.praiseAny) { L.praiseAny = true; return true; }
-  if (L.praiseRun >= 3) { L.praiseRun = 0; return true; }
-  return false;
+  if (!ok || L.praiseAny) return false;
+  L.praiseAny = true; return true;
 }
 const GOOD = ['Awesome!', 'Great job!', 'You got it!', 'Nice work!', 'Super!'];
-function feedback(kind, sub = '') {
+function feedback(kind, sub = '', praise = true) {
   fbar.className = 'fbar on ' + kind; lessonEl.classList.add('fb');
   $('#fbIc').innerHTML = kind === 'good' ? I.check : kind === 'bad' ? I.again : I.jump;
-  $('#fbT').textContent = kind === 'good' ? pick(GOOD) : kind === 'bad' ? 'Not quite!' : 'Good try!';
-  $('#fbS').textContent = sub || (kind === 'bad' ? 'Try again.' : kind === 'skip' ? "Let's keep going." : '');
+  const fact = kind === 'good' && !praise && sub;   // no praise word: the fact becomes the banner title
+  $('#fbT').textContent = fact ? sub : kind === 'good' ? pick(GOOD) : kind === 'bad' ? 'Not quite!' : 'Good try!';
+  $('#fbS').textContent = fact ? '' : sub || (kind === 'bad' ? 'Try again.' : kind === 'skip' ? "Let's keep going." : '');
+  // a short pop in the middle of the activity, then gone (user 2026-12-09: "콘텐츠 학습 화면 가운데 잠깐 나왔다 없어져야")
   clearTimeout(feedback.t);
-  if (kind === 'bad') feedback.t = setTimeout(hideFb, 1600);
+  feedback.t = setTimeout(hideFb, kind === 'good' ? 1700 : 1500);
 }
 function hideFb() { clearTimeout(feedback.t); fbar.classList.remove('on'); lessonEl.classList.remove('fb'); }
 /** the green main button: Check (judge the pick) · Next / Next page / Done (move on) · Back (leave a game) */
@@ -409,9 +414,11 @@ function confetti(el, n = 22) {
 async function good(el, word, sub) {
   A.sfx.good();
   if (el) { el.classList.remove('shake', 'sel', 'hint'); el.classList.add('right'); confetti(el); }
-  tata('cheer'); feedback('good', sub);
+  const praise = praiseNow(true);
+  sideBtns(null, null);   // answered: no hint / start-over left on screen (user 2026-12-09: the bulb stayed after the right answer)
+  tata('cheer'); feedback('good', sub, praise);
   if (word) { await wait(120); await A.say('w:' + word); }
-  if (praiseNow(true)) await A.say('t:' + pick(['good1', 'good2', 'good3']));
+  if (praise) await A.say('t:' + pick(['good1', 'good2']));
   await wait(300);
   tata(restPose);
 }
@@ -481,7 +488,8 @@ async function readAlong(key, words) {
 }
 function setStep(title, html, cls, o = {}) {
   hideFb();
-  $('#ltitle').textContent = title; $('#lsub').textContent = o.sub || ''; $('#lhelp').textContent = o.help || '';
+  $('#ltitle').textContent = title; $('#lsub').textContent = [o.sub, o.help].filter(Boolean).join(' '); $('#lhelp').textContent = '';
+  syncTask();
   $('#bubbleT').textContent = o.listen || 'Listen again'; $('#bubble').classList.toggle('gone', !!o.noListen);
   area.className = 'area ' + (cls || '');
   area.innerHTML = html;
@@ -492,6 +500,19 @@ function setStep(title, html, cls, o = {}) {
   sideBtns(o.left || null, o.hint || null, o.leftIcon);
   area.querySelectorAll('[data-say]').forEach(b => b.onclick = e => { e.stopPropagation(); A.stopVoice(); A.sfx.tap(); A.say('w:' + b.dataset.say); });
 }
+/** the learning-process chip of the common task area: Song · Chant · Learn · Story · Check · Game (colour + line icon) */
+const KINDS = { song: ['Song', I.note], chant: ['Chant', I.mic], learn: ['Learn', I.book], story: ['Story', I.book], check: ['Check', I.star], game: ['Game', I.game] };
+const STOP_KIND = { song: 'song', chant: 'chant', learn: 'learn', mf: 'learn', story: 'story', review: 'check', game: 'game', chest: 'game' };
+function setKind(k) { const [t, ic] = KINDS[k] || KINDS.learn; const el = $('#tkKind'); el.dataset.k = KINDS[k] ? k : 'learn'; el.innerHTML = `${ic}<span>${t}</span>`; }
+function kindOf(p) {
+  if (!p) return STOP_KIND[L.node?.kind] || 'learn';
+  if (p.type === 'quiz') return 'check';
+  if (p.type === 'shelf') return 'game';
+  if (p.type === 'frame') return STOP_KIND[p.kind] || STOP_KIND[L.node?.kind] || 'learn';
+  return L.node?.kind === 'story' ? 'story' : 'learn';
+}
+/** the stop name is left out of the chip line when the title already says it */
+function syncTask() { $('#task').classList.toggle('same', $('#lname').textContent.trim() === $('#ltitle').textContent.trim()); }
 const dots = n => `<div class="dots">${Array.from({ length: n }, () => '<i></i>').join('')}</div>`;
 const markDot = i => area.querySelectorAll('.dots i')[i]?.classList.add('on');
 
@@ -694,7 +715,7 @@ const STEPS = {
         sideBtns(null, hintEl(`.wcard[data-o="${st.show}"]`));
         A.say('t:read');
         choose([...ops.querySelectorAll('.wcard')], async b => {
-          if (b.dataset.o === st.show) { P.stop(); dimOthers(b); await good(b, st.word, `${st.letters.join(' · ')} → ${st.show}`); res({ ok: !miss, miss: !!miss }); return; }
+          if (b.dataset.o === st.show) { P.stop(); ops.classList.add('solved'); await good($('#btiles .bword'), st.word, `${st.letters.join(' · ')} → ${st.show}`); res({ ok: !miss, miss: !!miss }); return; }
           miss++; loseLife(); bad(b); A.seq([0.2, 'w:' + st.word]);
         });
       });
@@ -982,14 +1003,14 @@ async function startLesson(it) {
   const tok = ++L.tok;
   const parts = it.n.parts || [{ type: 'quiz', node: it.n.id }];
   Object.assign(L, { it, lesson: it.L, node: it.n, parts, partI: 0, hearts: 3, lost: 0, done: 0, total: 1, firstOk: 0, asked: 0, missed: [], seen: new Set(),
-    sayFirst: true, jumpTold: false, praiseRun: 0, praiseAny: false, review: false, stepN: 0, free: false, learn: false, allDone: 0,
+    sayFirst: true, jumpTold: false, praiseAny: false, review: false, stepN: 0, free: false, learn: false, allDone: 0,
     fromI: H ? H.stopObjs.find(o => o.userData.item === it)?.userData.i : null });
   L.allTotal = parts.reduce((n, p) => n + partSize(p), 0);
   await fadeTo(async () => {
     if (H) H.active = false;
     setActive(null); document.getElementById('gl').style.visibility = 'hidden';
     scr('lesson'); lessonEl.classList.remove('free'); psheet.classList.remove('on'); area.innerHTML = ''; hideFb(); restPose = 'stand'; tata('stand');
-    $('#lname').textContent = it.n.name; $('#gtag').textContent = `Lesson ${it.L.n} · ${it.L.up}${it.L.letter}`;
+    $('#lname').textContent = it.n.name; $('#gtag').textContent = `Lesson ${it.L.n} · ${it.L.up}${it.L.letter}`; setKind(kindOf(null));
     $('#ltitle').textContent = $('#lsub').textContent = $('#lhelp').textContent = '';
     lessonEl.classList.toggle('no-lives', !parts.some(p => p.type === 'quiz'));
     setMode(parts[0].type === 'learn' ? 'quiz' : parts[0].type); drawLives(); drawBar(); mainBtn('Next', I.next, false); sideBtns(null, null);
@@ -1002,6 +1023,7 @@ async function startLesson(it) {
     if (i > 0) { await showPlan(tok, i); if (!alive(tok)) return; }
     L.partI = i;
     const p = parts[i];
+    setKind(kindOf(p));
     if (p.type === 'frame') { await runFrame(p, tok, i === parts.length - 1); if (alive(tok)) stepDone(); }
     else if (p.type === 'shelf') { await runShelf(p, tok); if (alive(tok)) stepDone(); }
     else await runQuiz(p, tok);
@@ -1047,7 +1069,7 @@ function partInfo(p) {
 function showPlan(tok, i) {
   return new Promise(res => {
     const intro = i < 0, now = Math.max(0, i);
-    setMode('quiz'); L.cur = null;
+    setMode('quiz'); L.cur = null; setKind(kindOf(null));
     const rows = L.parts.map((p, k) => {
       const f = partInfo(p), st = k < now ? 'done' : k === now ? 'now' : 'later';
       return `<div class="prow ${st} t-${f.tone}" style="--i:${k}"><span class="pi">${f.icon}</span><span class="pt"><b>${f.name}</b><small>${f.sub}</small></span><span class="ps">${st === 'done' ? I.check : st === 'now' ? I.play : k + 1}</span></div>`;
@@ -1119,6 +1141,8 @@ function runFrame(p, tok, last, nextLabel) {
     const lab0 = nextLabel || (last ? 'Done' : 'Next'), line = how.replace(/tap (Next|Back)\./, `tap ${lab0}.`);
     $('#lsub').textContent = own && L.node.kind === 'chant' && p.label ? `${short(p.label)} · ${line}` : line; $('#lhelp').textContent = '';
     $('#bubble').classList.add('gone');
+    const stopName = $('#lname').textContent; $('#lname').textContent = $('#ltitle').textContent; syncTask();
+    if (kind === 'game') setKind('game');
     openFrame(p.url);
     const more = (L.node?.more && L.partI === 0 && !nextLabel) ? [p, ...L.node.more] : null;
     const mEl = $('#fzMore');
@@ -1131,7 +1155,7 @@ function runFrame(p, tok, last, nextLabel) {
     mainBtn(lab, lab === 'Back' ? I.back : lab === 'Done' ? I.check : I.next, false);
     clearTimeout(runFrame.t);
     runFrame.t = setTimeout(() => { if (alive(tok)) mainReady(true); }, 2500);
-    onMain(() => { btnMain.onclick = null; mainReady(false); closeFrame(); res(); });
+    onMain(() => { btnMain.onclick = null; mainReady(false); closeFrame(); $('#lname').textContent = stopName; res(); });
   });
 }
 /** pick games: each opens in the frame; back on the shelf it gets a check; Done once one has been played */
@@ -1140,7 +1164,7 @@ function runShelf(p, tok) {
     const played = new Set();
     const draw = (justI) => {
       setMode('shelf'); hideFb(); sideBtns(null, null); $('#bubble').classList.add('gone');
-      $('#ltitle').textContent = 'Pick a game!'; $('#lsub').textContent = played.size ? 'Play another one, or tap Done.' : 'Play one game. Then tap Done.';
+      setKind('game'); $('#ltitle').textContent = 'Pick a game!'; $('#lsub').textContent = played.size ? 'Play another one, or tap Done.' : 'Play one game. Then tap Done.'; syncTask();
       $('#lhelp').textContent = '';
       $('#shelfGrid').innerHTML = p.items.map((g, i) => `<button class="gcard2${played.has(i) ? ' played' : ''}${justI === i ? ' just' : ''}" data-i="${i}" style="--i:${i}"><span class="gimg"><img src="${g.thumb}" alt="" draggable="false"></span><b>${g.label}</b></button>`).join('');
       $('#shelfGrid').querySelectorAll('.gcard2').forEach(c => c.onclick = async () => {
@@ -1170,6 +1194,7 @@ async function playItem(item, kind = 'song') {
     if (H) H.active = false; setActive(null); document.getElementById('gl').style.visibility = 'hidden';
     scr('lesson'); lessonEl.classList.add('free'); hideFb(); tata('cheer');
     $('#lname').textContent = L.node.name; $('#gtag').textContent = kind === 'game' ? 'Game time' : 'Song time';
+    $('#lcount').textContent = ''; setKind(kind === 'game' ? 'game' : 'song');
     setMode('frame'); fitStages();
   });
   await runFrame(item, tok, false, 'Back');

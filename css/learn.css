@@ -15,7 +15,8 @@
 .lesson svg, .result svg, .flow svg { display: block; }
 .ic24 { width: 24px; height: 24px; }
 .lstage, .rstage, .fstage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px; transform: translate(-50%, -50%); transform-origin: 50% 50%; }
-.lstage { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: 76px minmax(0, 1fr); column-gap: 28px; padding: 0 32px 26px; }
+.lstage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 64px auto minmax(0, 1fr); row-gap: 10px; column-gap: 28px; padding: 0 32px 22px; }
+/* the top stays compact (user 2026-12-09: "상단 영역을 과도하게 잡아먹는것도 수정해 … 콘텐츠가 주가 되어야"): header 64 + task band ≤ 84 at 1280×800 */
 
 /* ---------------------------------------------------------------- buttons */
 .rb { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--line-2); color: #6b7086; flex: none; transition: transform .15s, opacity .2s; }
@@ -34,8 +35,8 @@
 .ghostbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------------------------------------------------------------- top bar */
-.ltop { grid-column: 1 / 3; display: flex; align-items: center; gap: 20px; }
-.prog { flex: 1; display: flex; flex-direction: column; gap: 7px; max-width: 520px; }
+.ltop { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; }
+.prog { flex: 1; display: flex; flex-direction: column; gap: 7px; }
 .pl { display: flex; align-items: baseline; gap: 10px; font-size: 15px; white-space: nowrap; }
 .pl b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
 .pl span { color: var(--soft); font-weight: 700; }
@@ -48,22 +49,80 @@
 .lives i.off { background-image: var(--ic-star-dim); }
 .lives i.lost::after { content: ''; position: absolute; inset: 0; background: var(--ic-star) center / contain no-repeat; filter: none; animation: starfly .9s cubic-bezier(.3, .6, .5, 1) forwards; }
 @keyframes starfly { 25% { transform: translateY(-14px) scale(1.3) rotate(-20deg); } 100% { transform: translate(-20px, 90px) rotate(160deg) scale(.6); opacity: 0; } }
-#lesson.no-lives .lives, #lesson.free .lives, #lesson.free .prog { visibility: hidden; }
+/* no stars on this stop: the pill leaves no gap, For parents sits on the right edge (user 2026-12-09: "for parents 버튼 옆에 우측에 여백이 너무 많은거 아냐?") */
+#lesson.no-lives .lives, #lesson.free .lives { display: none; }
+#lesson.free .prog { visibility: hidden; }
 
-/* ---------------------------------------------------------------- guide: Tata */
-.guide { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; min-height: 0; }
-.gcard { position: relative; flex: 1; min-height: 0; border-radius: 28px; background: linear-gradient(180deg, #f3fbf7 0%, #fbfefc 100%); border: 1.5px solid #e4f3eb; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.gcard::before { content: ''; position: absolute; left: 50%; top: 50%; width: 262px; height: 262px; translate: -50% -46%; border-radius: 50%; background: #dff3e9; }
-.gcard::after { content: ''; position: absolute; left: 50%; top: calc(50% + 196px); width: 170px; height: 20px; translate: -50% 0; border-radius: 50%; background: rgba(40, 90, 60, .13); filter: blur(2px); }
+/* ---------------------------------------------------------------- the COMMON TASK AREA (user 2026-12-09: "콘텐츠에 타이틀과 지시문과 이게 어떤 학습과정인지 …
+   하나로 보이는게 좋겠는데 … 공통으로 쓰게 영역") — mock/task.html. One block: Tata · process chip (Song / Chant / Learn / Story / Check / Game) ·
+   stop name · count · title · one instruction line · Listen again. Default = option A: a band under the header (concepts A, B, E);
+   body.tk-card = option B: the left card (concepts with the tutor on the left: C, D, F). Portrait phones: a card on top in both. */
+.guide { grid-row: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 16px; min-height: 0; min-width: 0;
+  padding: 9px 16px 9px 12px; border-radius: 22px; background: #f6f7fb; }
+.tk { min-width: 0; }
+.tk-eb { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 800; font-size: 13.5px; color: var(--soft); white-space: nowrap; }
+.tk-eb b { color: var(--ink); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tk-eb span:last-child:empty, .task.same .tk-eb b, .task.same .tk-dot, .tk-eb span:empty + .tk-dot { display: none; }
+#lcount:empty, .tk-eb b:empty + .tk-dot, .tk-dot:has(+ #lcount:empty) { display: none; }
+.tk-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .6; }
+.tk-kind { --c: var(--k-learn); flex: none; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px 0 7px; border-radius: 11px;
+  background: color-mix(in srgb, var(--c) 13%, #fff); color: var(--c); font-weight: 900; font-size: 12px; letter-spacing: .02em; }
+.tk-kind svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tk-kind:empty { display: none; }
+.tk-kind[data-k="song"] { --c: var(--k-song); } .tk-kind[data-k="chant"] { --c: var(--k-chant); } .tk-kind[data-k="story"] { --c: var(--k-story); }
+.tk-kind[data-k="check"] { --c: var(--k-check); } .tk-kind[data-k="game"] { --c: var(--k-game); }
+.lesson { --k-song: #3f74f5; --k-chant: #ff4f8b; --k-learn: #7a5cf0; --k-story: #1fa192; --k-check: #f08300; --k-game: #2f9e4f; }
+.gcard { position: relative; width: 64px; height: 64px; flex: none; border-radius: 18px; background: linear-gradient(180deg, #dff3e9 0%, #f3fbf7 100%); border: 1.5px solid #e4f3eb; overflow: visible; }
+.gcard::before, .gcard::after { content: none; }
+.guide:not(.x) .gcard .tata { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 88px; margin: 0; }
 .gtag { position: absolute; z-index: 3; left: 18px; top: 18px; padding: 6px 12px; border-radius: 99px; background: #fff; font-weight: 800; font-size: 13px; color: var(--go-d); box-shadow: var(--shadow); }
 .spark { position: absolute; z-index: 3; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffc83d' d='M12 2.5c.7 0 1 .5 1.2 1.3l.9 3.9c.3 1.2 1 1.9 2.2 2.2l3.9.9c.8.2 1.3.5 1.3 1.2s-.5 1-1.3 1.2l-3.9.9c-1.2.3-1.9 1-2.2 2.2l-.9 3.9c-.2.8-.5 1.3-1.2 1.3s-1-.5-1.2-1.3l-.9-3.9c-.3-1.2-1-1.9-2.2-2.2l-3.9-.9C3 13 2.5 12.7 2.5 12s.5-1 1.3-1.2l3.9-.9c1.2-.3 1.9-1 2.2-2.2l.9-3.9c.2-.8.5-1.3 1.2-1.3z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.8, .5, 1); }
 .spark.s1 { left: 44px; top: 96px; } .spark.s2 { right: 48px; top: 70px; width: 36px; height: 36px; }
 .gcard.cheer .spark { opacity: 1; transform: none; }
-.listen { height: 60px; border-radius: 20px; background: #fff; border: 1.5px solid var(--line-2); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 17px; color: var(--ink); flex: none; }
+.listen { height: 48px; padding: 0 18px 0 14px; border-radius: 24px; background: var(--sel-l); border: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 16px; color: var(--sel); flex: none; white-space: nowrap; }
+.listen.gone { display: none; }
 .listen svg { width: 24px; height: 24px; fill: none; stroke: var(--sel); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .listen.talk svg path:nth-child(2), .listen.talk svg path:nth-child(3) { animation: wave .7s ease-in-out infinite; }
 .listen.talk svg path:nth-child(3) { animation-delay: .15s; }
 @keyframes wave { 50% { opacity: .25; } }
+
+/* option B (body.tk-card): everything about "what to do" in the left card — Tata on top, chip line, title, instruction, Listen again at the bottom */
+body.tk-card .lstage { grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: 64px minmax(0, 1fr); row-gap: 0; }
+body.tk-card .guide { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 0 22px 22px; border-radius: 30px;
+  background: linear-gradient(180deg, #e9f7f0 0%, #f6fbf8 100%); }
+body.tk-card .gcard { flex: 1 1 auto; width: auto; height: auto; min-height: 140px; background: none; border: 0; border-radius: 0; }
+body.tk-card .guide:not(.x) .gcard .tata { height: min(260px, 96%); }
+body.tk-card .tk { flex: none; }
+body.tk-card .tk-eb { flex-wrap: wrap; row-gap: 6px; white-space: normal; }
+body.tk-card .ltitle { font-size: 28px; } body.tk-card .lsub { font-size: 16px; }
+body.tk-card .listen { margin-top: 18px; width: 100%; }
+body.tk-card .act { grid-row: 2; grid-column: 2; }
+
+/* ONE compact top block for layout A (user 2026-12-09: "상단축소는 여백을 많이 줄이란게 아니라 타이틀 지시문 학습레벨, 학습진행바 상단버튼 등 너무
+   많은 영역을 차지 하지 않게 조절하라는거였어"): header and task band merge into a single block of TWO lines —
+     line 1: close · Tata · [chip] stop · count · progress bar ………… Listen again · For parents · stars
+     line 2:         title  instruction (same line, wraps if long)
+   .ltop / .guide / .tk become display:contents and their children are placed on the stage grid; .ltbg draws the block's background.
+   Placement only (ids so it holds); colours and shapes stay with each skin. Card layout, portrait phones and full screen are untouched. */
+.ltbg { display: none; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .lstage {
+  grid-template-columns: auto auto auto minmax(0, 1fr) auto auto auto; grid-template-rows: auto auto minmax(0, 1fr); column-gap: 14px; row-gap: 0; padding: 16px 30px 22px; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) :is(.ltop, .guide, .tk) { display: contents; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .ltbg { display: block; grid-area: 1 / 1 / 3 / -1; margin: -8px -12px; border-radius: 24px; background: #f6f7fb; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) #btnExit { grid-area: 1 / 1 / 3 / 2; align-self: center; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .gcard { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 56px; height: 56px; border-radius: 16px; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .guide:not(.x) .gcard .tata { height: 76px; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .tk-eb { grid-area: 1 / 3 / 2 / 4; align-self: center; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) :is(.prog, .ldots) { grid-area: 1 / 4 / 2 / 5; align-self: center; min-width: 80px; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .listen { grid-area: 1 / 5 / 3 / 6; align-self: center; margin: 0; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .pbtn { grid-area: 1 / 6 / 3 / 7; align-self: center; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .lives { grid-area: 1 / 7 / 3 / 8; align-self: center; margin: 0; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .ltitle { grid-area: 2 / 3 / 3 / 4; align-self: center; margin: 2px 0 0; font-size: 25px; white-space: nowrap; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .lsub { grid-area: 2 / 4 / 3 / 5; align-self: center; margin: 3px 0 0; font-size: 16px; position: relative; }
+body:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .act { grid-area: 3 / 1 / 4 / -1; margin-top: 18px; }
+body.phone-land:not(.tk-card) #lesson:not([data-mode="frame"]) .lstage { padding: 12px 24px 14px; }
+body.phone-land:not(.tk-card) #lesson:not([data-mode="frame"]) .ltitle { font-size: 22px; }
+body.phone-land:not(.tk-card) #lesson:not([data-mode="frame"]) .act { margin-top: 12px; }
 
 /* Tata: three poses, motion on .tata-in */
 .tata { position: relative; z-index: 2; height: 400px; aspect-ratio: .62; margin-top: 10px; }
@@ -80,15 +139,17 @@ html.talking .tata:not(.m-cheer):not(.m-oops) .tata-in { animation: talk .36s ea
 @keyframes oops { 15% { transform: rotate(-8deg) scale(1.03, .96); } 35% { transform: rotate(7deg); } 55% { transform: rotate(-4deg); } 75% { transform: rotate(2deg); } }
 
 /* ---------------------------------------------------------------- activity column */
-.act { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 6px; min-height: 0; min-width: 0; }
-.ltitle { margin: 0; font-weight: 900; font-size: 34px; letter-spacing: -.01em; line-height: 1.15; text-align: center; min-height: 39px; }
-.lsub { margin: 6px 0 0; color: var(--soft); font-weight: 600; font-size: 17px; min-height: 23px; text-align: center; }
+.act { grid-row: 3; position: relative; display: flex; flex-direction: column; align-items: center; min-height: 0; min-width: 0; }
+.ltitle { margin: 3px 0 0; font-weight: 900; font-size: 27px; letter-spacing: -.01em; line-height: 1.1; }
+.lsub { margin: 2px 0 0; color: var(--soft); font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+.lsub:empty { display: none; }
 .area, .fz, .shelf { flex: 1; width: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
 .fz, .shelf { display: none; }
 #lesson[data-mode="frame"] .area, #lesson[data-mode="shelf"] .area { display: none; }
 #lesson[data-mode="frame"] .fz, #lesson[data-mode="shelf"] .shelf { display: flex; }
-.help { margin: 0 0 12px; min-height: 20px; color: var(--soft); font-weight: 700; font-size: 15px; text-align: center; }
-.bot { display: flex; align-items: center; justify-content: center; gap: 18px; flex: none; }
+.help { display: none; }   /* the help line joined the instruction in the task area */
+.bot { width: min(100%, 720px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; flex: none; margin-top: 12px; }
+.bot .primary { min-width: 0; }
 .area.in .opt, .area.in .card, .area.in .anim { animation: optin .45s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 @keyframes optin { 0% { opacity: 0; transform: translateY(16px) scale(.95); } }
 .area.out > * { animation: optout .26s ease-in forwards; }
@@ -96,18 +157,19 @@ html.talking .tata:not(.m-cheer):not(.m-oops) .tata-in { animation: talk .36s ea
 .row { display: flex; align-items: center; justify-content: center; gap: 20px; }
 
 /* feedback banner */
-.fbar { position: absolute; left: 50%; bottom: 104px; width: min(100%, 760px); height: 86px; translate: -50% 0; border-radius: 24px; background: var(--go); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 26px; z-index: 5;
-  opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .2s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.fbar { position: absolute; left: 50%; top: 46%; bottom: auto; width: auto; min-width: 340px; max-width: min(92%, 600px); height: auto; min-height: 90px; translate: -50% -50%;
+  border-radius: 28px; background: var(--go); color: #fff; display: flex; align-items: center; gap: 16px; padding: 16px 32px 16px 18px; z-index: 8;
+  box-shadow: 0 22px 50px -14px rgba(20, 30, 60, .38); opacity: 0; transform: scale(.82); pointer-events: none; transition: opacity .18s, transform .38s cubic-bezier(.3, 1.6, .5, 1); }
+/* the feedback is a short pop over the middle of the activity (feedback() hides it after ~1.6 s) — not a bar that stays */
 .fbar.on { opacity: 1; transform: none; }
 .fbar .bi { width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, .22); display: grid; place-items: center; flex: none; }
 .fbar .bi svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .fbar b { display: block; font-weight: 900; font-size: 26px; line-height: 1.1; }
 .fbar span { font-weight: 700; font-size: 16px; opacity: .92; }
-.fbar .fb-char { position: absolute; right: 16px; bottom: 0; height: 118px; width: auto; animation: fbpop .5s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
+.fbar .fb-char { position: absolute; right: -14px; bottom: calc(100% - 30px); height: 96px; width: auto; animation: fbpop .5s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes fbpop { 0% { transform: translateY(40px) scale(.6); opacity: 0; } }
 .fbar.bad { background: var(--bad); } .fbar.bad .fb-char { display: none; }
 .fbar.skip { background: #7d8db5; } .fbar.skip .fb-char { display: none; }
-.lesson.fb .area { padding-bottom: 96px; }
 
 /* ---------------------------------------------------------------- shared activity pieces */
 .card { background: #fff; border: 1.5px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); }
@@ -122,6 +184,9 @@ html.talking .tata:not(.m-cheer):not(.m-oops) .tata-in { animation: talk .36s ea
 .opt.wrong:not(.shake) { opacity: .4; border-color: var(--line); background: #fff; }
 .opt.shake { animation: shake .45s; }
 .opt.hint { border-color: var(--hint); box-shadow: 0 0 0 5px #fff3c4; animation: hint 1s ease-in-out infinite; }
+/* the bulb's hint must always show (user 2026-12-09: "전구 눌렀을때 아무것도 안나오던데" — the entry animation `.area.in .opt` and the skins'
+   own borders were winning): an id-level rule — a thick yellow ring + a soft glow + the bob */
+#lesson #area .hint { outline: 5px solid var(--hint); outline-offset: 5px; box-shadow: 0 0 0 14px rgba(255, 200, 40, .22); animation: hint 1s ease-in-out infinite; z-index: 3; }
 .opt.dim { opacity: .45; }
 @keyframes rightpop { 35% { transform: scale(1.08) rotate(-2deg); } 70% { transform: scale(.98); } }
 @keyframes badge { 0% { transform: scale(0) rotate(-60deg); } }
@@ -221,6 +286,14 @@ em.s { font-style: normal; color: var(--s); }
 .bopts { display: flex; gap: 18px; min-height: 110px; }
 .wcard { min-width: 200px; height: 104px; padding: 0 34px; border-radius: 26px; font-weight: 900; font-size: 56px; line-height: 1; background: #fff; border: 1.5px solid var(--line); box-shadow: var(--shadow); }
 .wcard.right { color: var(--go-d); }
+/* answered: the choice row folds away and the big word itself gets the check (it showed the same word twice — user 2026-12-09) */
+.bopts.solved { display: none; }
+.bword { position: relative; }
+.bword.right { background: var(--go-l); border-color: var(--go); color: var(--go-d); }
+.bword.right em { color: inherit; }
+.bword.right::after { content: ''; position: absolute; right: -12px; top: -12px; width: 46px; height: 46px; border-radius: 50%; border: 4px solid #fff; z-index: 2;
+  background: var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 60% no-repeat;
+  animation: badge .45s .08s cubic-bezier(.3, 1.8, .5, 1) both; }
 
 /* ---------------------------------------------------------------- Lesson Plan activities, rebuilt (lesson pack content) */
 /* letter sounds */
@@ -606,36 +679,36 @@ body.phone-portrait .psheet, body.phone-land .psheet { width: 100%; border-radiu
 
 /* the learning screens, landscape phone: the activity a little smaller so it fits the 600-high stage; buttons keep their size */
 body.phone-land .area { zoom: .8; }
-body.phone-land .ltitle { font-size: 30px; }
-body.phone-land .lsub { font-size: 15px; }
-body.phone-land .tata { height: 300px; }
-body.phone-land .lstage { grid-template-columns: 230px minmax(0, 1fr); }
+body.phone-land .guide { padding-block: 6px; } body.phone-land .lstage { grid-template-rows: 58px auto minmax(0, 1fr); row-gap: 8px; padding-bottom: 16px; }
+body.phone-land .ltitle { font-size: 24px; } body.phone-land .lsub { font-size: 14.5px; }
+body.phone-land.tk-card .lstage { grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: 58px minmax(0, 1fr); }
 .rotate { --go: #43b97f; --go-d: #339a68; --sel: #8c7bff; --sel-d: #4b37c9; --sel-l: #f0edff; }
 
 /* ================================================================ learning screens on a PORTRAIT phone (stage 430 wide, ~930 high)
    one column: top bar · a slim Tata strip with Listen again · title · the activity · help · buttons */
-body.phone-portrait .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 58px auto minmax(0, 1fr); padding: 0 16px 16px; column-gap: 0; }
+body.phone-portrait .lstage, body.phone-portrait.tk-card .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 54px auto minmax(0, 1fr); padding: 0 14px 14px; column-gap: 0; row-gap: 8px; }
 body.phone-portrait .ltop { grid-column: 1; gap: 10px; }
 body.phone-portrait .ltop .rb { width: 46px; height: 46px; }
 body.phone-portrait .prog { max-width: none; } body.phone-portrait .pl { font-size: 13px; }
 body.phone-portrait .pbtn { height: 40px; padding: 0 10px; } body.phone-portrait .pbtn span { display: none; }
 body.phone-portrait .lives { height: 36px; padding: 0 8px; } body.phone-portrait .lives i { width: 20px; height: 20px; }
-body.phone-portrait .guide { flex-direction: row; align-items: center; gap: 10px; padding-top: 4px; height: 84px; }
-body.phone-portrait .gcard { flex: 0 0 84px; height: 84px; border-radius: 22px; }
-body.phone-portrait .gcard::before { width: 76px; height: 76px; } body.phone-portrait .gcard::after, body.phone-portrait .gtag, body.phone-portrait .spark { display: none; }
-body.phone-portrait .gcard .tata { height: 150px; margin-top: 66px; }
-body.phone-portrait .listen { flex: 1; height: 56px; font-size: 15px; }
-body.phone-portrait .act { padding-top: 10px; }
-body.phone-portrait .ltitle { font-size: 26px; min-height: 0; } body.phone-portrait .lsub { font-size: 14px; margin-top: 4px; }
+body.phone-portrait .guide, body.phone-portrait.tk-card .guide { grid-row: 2; grid-column: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
+  column-gap: 10px; min-height: 0; height: auto; padding: 9px 10px 10px; border-radius: 18px; }
+body.phone-portrait .gcard, body.phone-portrait.tk-card .gcard { width: 48px; height: 48px; min-height: 0; flex: none; border-radius: 14px; }
+body.phone-portrait .gtag, body.phone-portrait .spark { display: none; }
+body.phone-portrait .guide:not(.x) .gcard .tata { height: 66px; }
+body.phone-portrait .tk-eb { font-size: 12px; gap: 5px; flex-wrap: wrap; row-gap: 3px; white-space: normal; } body.phone-portrait .tk-kind { height: 20px; font-size: 11px; padding: 0 7px 0 5px; }
+body.phone-portrait .listen, body.phone-portrait.tk-card .listen { width: 44px; height: 44px; padding: 0; margin: 0; border-radius: 50%; } body.phone-portrait .listen span { display: none; }
+body.phone-portrait .act, body.phone-portrait.tk-card .act { grid-row: 3; grid-column: 1; padding-top: 0; }
+body.phone-portrait .ltitle, body.phone-portrait.tk-card .ltitle { font-size: 21px; min-height: 0; margin-top: 2px; } body.phone-portrait .lsub, body.phone-portrait.tk-card .lsub { font-size: 13.5px; margin-top: 2px; }
 body.phone-portrait .area, body.phone-portrait .fz, body.phone-portrait .shelf { gap: 16px; }
 body.phone-portrait .help { font-size: 13px; margin-bottom: 8px; }
 body.phone-portrait .bot { gap: 10px; width: 100%; }
 body.phone-portrait .bot .primary { flex: 1; min-width: 0; height: 58px; padding: 0 16px; font-size: 18px; }
 body.phone-portrait .bot .rb { width: 50px; height: 50px; }
-body.phone-portrait .fbar { width: 100%; height: 70px; bottom: 78px; padding: 0 16px; gap: 12px; border-radius: 20px; }
+body.phone-portrait .fbar { min-width: 0; width: max-content; max-width: 92%; min-height: 72px; padding: 12px 22px 12px 12px; gap: 12px; border-radius: 22px; }
 body.phone-portrait .fbar .bi { width: 40px; height: 40px; } body.phone-portrait .fbar b { font-size: 21px; } body.phone-portrait .fbar span { font-size: 13px; }
-body.phone-portrait .fbar .fb-char { height: 92px; right: 8px; }
-body.phone-portrait .lesson.fb .area { padding-bottom: 80px; }
+body.phone-portrait .fbar .fb-char { height: 76px; right: -10px; }
 /* activities */
 body.phone-portrait .row { flex-wrap: wrap; gap: 12px; }
 body.phone-portrait .pc, body.phone-portrait .row.four .pc { width: 168px; height: 160px; } body.phone-portrait .pc img { width: 112px; height: 112px; }
@@ -735,6 +808,37 @@ body.phone-portrait .gd-vis { height: 250px; } body.phone-portrait .gv-flow .nd 
 body.phone-portrait .sortrow { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 14px; width: 100%; }
 body.phone-portrait .sortpic { grid-column: 1 / -1; order: 0; }
 body.phone-portrait .bask { width: 100%; max-width: 180px; }
-/* portrait phone: steps without "Listen again" (plan, video, game shelf) drop the Tata strip so the content gets the room */
-body.phone-portrait .guide:has(.listen.gone) { display: none; }
-body.phone-portrait .lstage:has(.listen.gone) { grid-template-rows: 58px minmax(0, 1fr); }
+
+
+/* ================================================================ FULL SCREEN contents (user 2026-12-09: "chant 영상이나 게임은 풀화면으로 하는게 나은거 아냐?")
+   songs, chants, videos and games fill the window (fitStages grows the stage to it); one slim bar on top: close · chip · name · count ·
+   versions · For parents · Next/Done/Back. IDs so no concept skin's layout rule wins here. */
+#lesson[data-mode="frame"] { background: #12142a; }
+#lesson[data-mode="frame"] .lstage { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; grid-template-rows: 60px minmax(0, 1fr); column-gap: 12px; row-gap: 0; padding: 0; }
+#lesson[data-mode="frame"] .ltop, #lesson[data-mode="frame"] .guide, #lesson[data-mode="frame"] .tk, #lesson[data-mode="frame"] .act,
+#lesson[data-mode="frame"] .fz, #lesson[data-mode="frame"] .bot { display: contents; }
+#lesson[data-mode="frame"] .prog, #lesson[data-mode="frame"] .ldots, #lesson[data-mode="frame"] .lives, #lesson[data-mode="frame"] .gcard,
+#lesson[data-mode="frame"] .ltitle, #lesson[data-mode="frame"] .lsub, #lesson[data-mode="frame"] .listen, #lesson[data-mode="frame"] .area,
+#lesson[data-mode="frame"] .shelf, #lesson[data-mode="frame"] .fbar, #lesson[data-mode="frame"] .help,
+#lesson[data-mode="frame"] #btnLeft, #lesson[data-mode="frame"] #btnHint { display: none; }
+#lesson[data-mode="frame"] #btnExit { grid-area: 1 / 1; margin-left: 16px; align-self: center; width: 44px; height: 44px; background: rgba(255, 255, 255, .14); border: 0; color: #fff; }
+#lesson[data-mode="frame"] .tk-eb { grid-area: 1 / 2; align-self: center; color: rgba(255, 255, 255, .72); font-size: 16px; }
+#lesson[data-mode="frame"] .tk-eb b { color: #fff; max-width: 420px; }
+#lesson[data-mode="frame"] .tk-kind { background: #fff; }
+#lesson[data-mode="frame"] .task.same .tk-eb b { display: block; }
+#lesson[data-mode="frame"] .vers { grid-area: 1 / 3; justify-self: end; align-self: center; padding: 0; max-width: 100%; }
+#lesson[data-mode="frame"] .ver { background: rgba(255, 255, 255, .12); border-color: transparent; color: #fff; }
+#lesson[data-mode="frame"] .ver.on { background: #fff; color: var(--ink); }
+#lesson[data-mode="frame"] #btnParent { grid-area: 1 / 4; align-self: center; background: rgba(255, 255, 255, .14); border-color: transparent; color: #fff; }
+#lesson[data-mode="frame"] #btnParent svg { stroke: #fff; }
+#lesson[data-mode="frame"] #btnMain { grid-area: 1 / 5; margin-right: 16px; align-self: center; height: 44px; min-width: 130px; padding: 0 22px; font-size: 17px; box-shadow: none; }
+#lesson[data-mode="frame"] #btnMain.off { background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .45); }
+#lesson[data-mode="frame"] .fz-box { grid-area: 2 / 1 / 3 / 6; container-type: normal; display: block; }
+#lesson[data-mode="frame"] .fz-in { width: 100%; height: 100%; border-radius: 0; border: 0; box-shadow: none; background: #000; }
+body.phone-portrait #lesson[data-mode="frame"] .lstage { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-rows: 56px auto minmax(0, 1fr); column-gap: 10px; }
+body.phone-portrait #lesson[data-mode="frame"] #btnExit { margin-left: 12px; width: 44px; height: 44px; }
+body.phone-portrait #lesson[data-mode="frame"] .tk-eb { font-size: 14px; flex-wrap: nowrap; overflow: hidden; }
+body.phone-portrait #lesson[data-mode="frame"] .vers { grid-area: 2 / 1 / 3 / 5; justify-self: start; padding: 0 12px 10px; }
+body.phone-portrait #lesson[data-mode="frame"] #btnParent { grid-area: 1 / 3; width: 44px; height: 44px; padding: 0; justify-content: center; }
+body.phone-portrait #lesson[data-mode="frame"] #btnMain { grid-area: 1 / 4; margin-right: 12px; min-width: 0; height: 46px; padding: 0 16px; font-size: 16px; }
+body.phone-portrait #lesson[data-mode="frame"] .fz-box { grid-area: 3 / 1 / 4 / 5; }

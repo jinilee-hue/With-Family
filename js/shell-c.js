@@ -6,6 +6,11 @@
 import { lessons, stats, badges, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS } from './goals.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
+import { newCount, wsHref } from './ws-data.js';
+// Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
+const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('c'); }, true);
+const wsBadge = () => { const n = newCount(); return n ? `<i class="ws-n">${n}</i>` : ''; };
 
 const root = document.getElementById('shell');
 const qs = new URLSearchParams(location.search);
@@ -100,6 +105,7 @@ window.SHELL = {
         <button class="c-mark" data-go="home" aria-label="With Family"><img src="assets/img/chars/tata.webp" alt=""></button>
         ${[['home', 'Map', pathIcon()], ['streak', 'Streak', LINE.flame], ['songs', 'Songs', LINE.note], ['games', 'Games', LINE.game], ['parents', 'Parents', PARENT], ['me', 'Me', LINE.user]]
           .map(([id, lab, ic]) => `<button class="c-nav" data-go="${id}">${ic}<span>${lab}</span></button>`).join('')}
+        <button class="c-nav c-ws" data-ws aria-label="Worksheets">${WS_IC}<span data-s="Sheets">Worksheets</span><b id="cWsN"></b></button>
         <button class="c-ava" id="cAva" data-go="me" aria-label="Me"></button>
       </nav>
       <main class="cmain" id="cmain"></main>
@@ -135,6 +141,7 @@ const pct = l => Math.round(100 * l.done / Math.max(1, l.total));
 function render() {
   const main = root.querySelector('#cmain'); if (!main) return;
   root.querySelectorAll('.c-nav').forEach(b => b.classList.toggle('on', b.dataset.go === page));
+  const wsn = root.querySelector('#cWsN'); if (wsn) wsn.innerHTML = wsBadge();
   const m = me(), b = BUDDY[m.buddy] || BUDDY.tata;
   const ava = root.querySelector('#cAva'); ava.style.setProperty('--bg', b.bg); ava.innerHTML = `<img src="${b.img}" alt="">`;
   main.dataset.page = page;

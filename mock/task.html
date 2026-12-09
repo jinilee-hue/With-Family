@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 화면 공통 영역 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* Mock (2026-12-09, user: "콘텐츠에 타이틀과 지시문과 이게 어떤 학습과정인지 … 하나로 보이는게 좋겠는데 … 공통으로 쓰게 영역을 잘 생각해봐").
+   Every frame = one 1280 × 800 learning screen in concept D's look, scaled down. The common task area is the same block in every
+   content type; the other concepts would draw it in their own colours. */
+:root {
+  --page: #f1f2f6; --card: #fff; --ink: #1c2032; --ink2: #5b6178; --soft: #9ba1b5; --line: #e8ebf2; --chip: #f2f4f8;
+  --go: #2db37a; --go-d: #1f8a5c; --go-l: #e3f6ec; --sel: #7a5cf0; --sel-l: #efebff; --s: #ff5f9c;
+  --hint: #c98a00; --hint-l: #fff4d6; --yel: #fff1c7; --yel-i: #c88a00;
+  --k-song: #3f74f5; --k-chant: #ff5f9c; --k-learn: #8b5cf0; --k-check: #ff9330; --k-game: #45b062; --k-story: #2db7a4;
+  --mark: #ff3d7f;
+  --f: 'Outfit', 'Pretendard', system-ui, sans-serif; --ko: 'Pretendard', 'Outfit', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--ko); }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 40px 28px 80px; }
+h1 { margin: 0; font-size: 32px; letter-spacing: -.02em; }
+.lead { margin: 10px 0 0; color: var(--ink2); font-size: 15.5px; line-height: 1.7; max-width: 900px; }
+h2 { margin: 54px 0 6px; font-size: 22px; display: flex; align-items: baseline; gap: 12px; }
+h2 small { font-size: 13.5px; color: var(--soft); font-weight: 600; }
+.desc { margin: 0 0 18px; color: var(--ink2); font-size: 14.5px; line-height: 1.7; }
+svg.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- "now" with numbered pins */
+.now { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.shot { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 14px 34px rgba(30, 34, 60, .1); background: #fff; }
+.shot img { display: block; width: 100%; }
+.pin { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--mark); color: #fff; font: 800 14px/28px var(--f); text-align: center;
+  box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0, 0, 0, .2); }
+.list { background: #fff; border-radius: 16px; padding: 20px 22px; box-shadow: 0 1px 0 var(--line); }
+.list ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.list li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.55; }
+.list li i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--mark); color: #fff; font: 800 12.5px/24px var(--f); text-align: center; }
+.list li b { font-weight: 800; }
+.list li.miss i { background: #c3c7d4; }
+.list .sum { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.7; color: var(--ink2); }
+.list .sum b { color: var(--ink); }
+
+/* ---------- options */
+.opts { display: flex; flex-direction: column; gap: 28px; }
+.opt { display: grid; grid-template-columns: 768px minmax(0, 1fr); gap: 28px; align-items: start; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 1px 0 var(--line); }
+.opt.rec { box-shadow: 0 0 0 2.5px var(--ink), 0 14px 34px rgba(30, 34, 60, .1); }
+.opt .txt h3 { margin: 4px 0 8px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+.opt .txt h3 em { font-style: normal; font: 800 13px/1 var(--f); background: var(--chip); color: var(--ink2); padding: 6px 10px; border-radius: 8px; letter-spacing: .04em; }
+.opt.rec .txt h3 em { background: var(--ink); color: #fff; }
+.opt .txt p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.7; color: var(--ink2); }
+.opt .txt ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.75; color: var(--ink2); }
+.opt .txt ul b { color: var(--ink); }
+.opt .txt .tag { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--go-d); background: var(--go-l); padding: 6px 11px; border-radius: 8px; }
+
+/* frame = one scaled 1280×800 screen */
+.frame { position: relative; width: calc(1280px * var(--k)); height: calc(800px * var(--k)); border-radius: calc(26px * var(--k) + 6px); overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 26px rgba(30, 34, 60, .1); background: #fff; flex: none; }
+.frame > .sc { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform: scale(var(--k)); transform-origin: 0 0; font-family: var(--f); }
+.frame.ph { width: calc(390px * var(--k)); height: calc(844px * var(--k)); border-radius: calc(46px * var(--k)); box-shadow: 0 0 0 calc(10px * var(--k)) #1c2032, 0 14px 30px rgba(30, 34, 60, .2); }
+.frame.ph > .sc { width: 390px; height: 844px; }
+.k60 { --k: .6; } .k42 { --k: .4125; } .k50 { --k: .5; } .k55 { --k: .62; }
+
+/* ===== screen pieces (inside .sc, real px) ===== */
+.sc { color: var(--ink); }
+.hd { position: absolute; left: 32px; right: 32px; top: 18px; height: 52px; display: flex; align-items: center; gap: 18px; }
+.rbtn { width: 52px; height: 52px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; color: var(--ink); flex: none; }
+.segs { flex: 1; display: flex; gap: 6px; }
+.segs i { flex: 1; height: 7px; border-radius: 4px; background: var(--line); }
+.segs i.d { background: var(--ink); } .segs i.n { background: var(--k-learn); }
+.pbtn { height: 48px; padding: 0 18px 0 14px; border-radius: 24px; background: var(--chip); display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; flex: none; }
+.pbtn svg { width: 20px; height: 20px; }
+.stars { height: 48px; padding: 0 14px; border-radius: 24px; background: #fff8e1; display: flex; align-items: center; gap: 4px; flex: none; }
+.stars svg { width: 26px; height: 26px; fill: #ffc531; stroke: #f2a900; stroke-width: 1.2; }
+
+/* the COMMON TASK AREA */
+.task { position: absolute; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 20px; }
+.task .who { position: relative; width: 96px; height: 96px; border-radius: 28px; background: linear-gradient(160deg, #a687ff, var(--k-learn) 55%, #6a3fd0); overflow: visible; flex: none; }
+.task .who img { position: absolute; left: 50%; bottom: -2px; height: 128px; translate: -50% 0; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .18)); }
+.task .txt2 { min-width: 0; }
+.eb { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--ink2); white-space: nowrap; }
+.kind { --c: var(--k-learn); display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 8px; border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); font-weight: 800; font-size: 13.5px; letter-spacing: .02em; }
+.kind svg { width: 16px; height: 16px; stroke-width: 2.6; }
+.kind.song { --c: var(--k-song); } .kind.chant { --c: var(--k-chant); } .kind.check { --c: var(--k-check); } .kind.game { --c: var(--k-game); } .kind.story { --c: var(--k-story); }
+.eb .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--soft); }
+.eb .cnt { color: var(--soft); font-weight: 600; }
+.task h2 { all: unset; display: block; font-weight: 800; font-size: 36px; letter-spacing: -.025em; line-height: 1.1; margin-top: 8px; }
+.task p { margin: 6px 0 0; font-weight: 500; font-size: 18px; color: var(--ink2); line-height: 1.35; }
+.say { height: 54px; padding: 0 20px 0 16px; border-radius: 27px; background: var(--sel-l); color: var(--sel); display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; flex: none; }
+.say svg { width: 24px; height: 24px; }
+.mark { position: absolute; border: 3px dashed var(--mark); border-radius: 26px; pointer-events: none; }
+.mark b { position: absolute; left: 14px; top: -16px; background: var(--mark); color: #fff; font: 800 15px/1 var(--ko); padding: 7px 11px; border-radius: 8px; white-space: nowrap; }
+
+/* option A: a band across the screen under the header */
+.oA .task { left: 32px; right: 32px; top: 90px; height: 124px; padding: 0 22px 0 18px; background: #f7f7fb; border-radius: 28px; }
+.oA .act { position: absolute; left: 32px; right: 32px; top: 226px; bottom: 26px; }
+/* option B: everything about "what to do" in the left card */
+.oB .task { left: 32px; top: 90px; bottom: 26px; width: 320px; grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; align-items: start; padding: 0 22px 22px;
+  border-radius: 30px; background: linear-gradient(165deg, #a687ff 0%, var(--k-learn) 46%, #6a3fd0 100%); color: #fff; }
+.oB .task .who { width: auto; height: 250px; background: none; border-radius: 0; }
+.oB .task .who img { height: 250px; bottom: 0; }
+.oB .eb { color: rgba(255, 255, 255, .8); flex-wrap: wrap; row-gap: 6px; }
+.oB .kind { background: #fff; }
+.oB .eb .dot { background: rgba(255, 255, 255, .6); } .oB .eb .cnt { color: rgba(255, 255, 255, .75); }
+.oB .task h2 { font-size: 34px; color: #fff; }
+.oB .task p { color: rgba(255, 255, 255, .86); font-size: 18px; }
+.oB .say { align-self: end; justify-content: center; background: #fff; color: var(--k-learn); }
+.oB .act { position: absolute; left: 380px; right: 32px; top: 90px; bottom: 26px; }
+/* option C: Tata card stays left, the task head sits on top of the content column */
+.oC .tcard { position: absolute; left: 32px; top: 90px; bottom: 26px; width: 300px; border-radius: 30px; background: linear-gradient(165deg, #a687ff 0%, var(--k-learn) 46%, #6a3fd0 100%); }
+.oC .tcard img { position: absolute; left: 50%; bottom: 22%; height: 66%; translate: -50% 0; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .2)); }
+.oC .task { left: 362px; right: 32px; top: 90px; height: 124px; padding: 0 22px; background: #f7f7fb; border-radius: 28px; grid-template-columns: minmax(0, 1fr) auto; }
+.oC .act { position: absolute; left: 362px; right: 32px; top: 226px; bottom: 26px; }
+
+/* the activity column: content centred · banner slot · button bar, banner and bar share one width */
+.act { display: flex; flex-direction: column; align-items: center; }
+.body { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+.bar { width: min(100%, 720px); display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 16px; align-items: center; position: relative; }
+.bar .rb { width: 64px; height: 64px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; color: var(--ink); position: relative; }
+.bar .rb.off { visibility: hidden; }
+.bar .rb.hint { background: var(--hint-l); color: var(--hint); }
+.main { height: 68px; border-radius: 34px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 22px; }
+.main.off { background: var(--chip); color: #b3b8c6; }
+.fb { width: min(100%, 720px); height: 84px; border-radius: 26px; margin-bottom: 14px; display: flex; align-items: center; gap: 16px; padding: 0 24px; color: #fff;
+  background: linear-gradient(160deg, #3cc48a, var(--go) 50%, #1f9566); box-shadow: 0 16px 28px -14px rgba(45, 179, 122, .8); }
+.fb .bi { width: 50px; height: 50px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--go); }
+.fb .bi svg { stroke-width: 3; width: 28px; height: 28px; }
+.fb b { display: block; font-weight: 800; font-size: 25px; } .fb span { font-weight: 600; font-size: 16px; opacity: .92; }
+
+/* activity pieces */
+.tile { width: 150px; height: 150px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 12px 24px -14px rgba(20, 24, 40, .25); display: grid; place-items: center; font-weight: 800; font-size: 92px; line-height: 1; }
+.tile.lit { background: var(--yel); box-shadow: 0 0 0 1.5px #ffe08a; color: var(--yel-i); }
+.row { display: flex; gap: 16px; align-items: center; }
+.word { min-width: 200px; height: 104px; padding: 0 34px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 10px 22px -14px rgba(20, 24, 40, .22); display: grid; place-items: center; font-weight: 800; font-size: 56px; }
+.word.sel { box-shadow: 0 0 0 3px var(--sel), 0 0 0 9px var(--sel-l); background: var(--sel-l); }
+.s { color: var(--s); }
+.pic { width: 190px; height: 190px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 12px 24px -14px rgba(20, 24, 40, .25); display: grid; place-items: center; overflow: hidden; }
+.pic img { width: 82%; height: 82%; object-fit: contain; }
+.slot { width: 104px; height: 112px; border-radius: 22px; border: 3px dashed #d9dcf0; background: #f8f7ff; display: grid; place-items: center; font-weight: 800; font-size: 64px; }
+.slot.f { border: 0; background: var(--sel-l); color: var(--sel); box-shadow: 0 0 0 2px #d8cffd; }
+.lt { width: 90px; height: 96px; border-radius: 22px; display: grid; place-items: center; font-weight: 800; font-size: 56px; color: #fff; }
+.video { width: 760px; aspect-ratio: 16 / 9; max-height: 100%; border-radius: 26px; overflow: hidden; position: relative; background: #000; box-shadow: 0 18px 36px -18px rgba(20, 24, 40, .5); }
+.video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video .play { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; color: var(--ink); }
+.video .play svg { width: 40px; height: 40px; fill: currentColor; stroke: none; margin-left: 6px; }
+.vers { display: flex; gap: 8px; }
+.vers span { height: 40px; padding: 0 16px; border-radius: 20px; background: var(--chip); display: flex; align-items: center; font-weight: 600; font-size: 15px; color: var(--ink2); }
+.vers span.on { background: var(--ink); color: #fff; }
+.page { width: 600px; border-radius: 24px; overflow: hidden; box-shadow: 0 16px 30px -16px rgba(20, 24, 40, .45); }
+.page img { width: 100%; display: block; }
+.rw { display: flex; gap: 12px; }
+.rw > span { height: 66px; padding: 0 20px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); display: grid; place-items: center; font-weight: 800; font-size: 40px; }
+.rw > span.on { background: var(--yel); box-shadow: 0 0 0 1.5px #ffe08a; }
+.ox { width: 120px; height: 120px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 10px 22px -14px rgba(20, 24, 40, .22); display: grid; place-items: center; }
+.ox svg { width: 62px; height: 62px; stroke-width: 3.2; }
+.tpad { width: 330px; height: 340px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); position: relative; }
+.tpad svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.forc { width: 230px; height: 340px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.forc small { font-weight: 700; color: var(--soft); font-size: 16px; } .forc b { font-weight: 800; font-size: 52px; } .forc img { width: 120px; }
+.shelf { display: grid; grid-template-columns: repeat(3, 230px); gap: 18px; }
+.gc { border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 12px 24px -16px rgba(20, 24, 40, .3); }
+.gc img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.gc b { display: block; padding: 10px 14px 12px; font-weight: 700; font-size: 16px; }
+
+/* full screen: video / game */
+.fs { position: absolute; inset: 0; background: #000; }
+.fs > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fs .top { position: absolute; left: 0; right: 0; top: 0; height: 132px; padding: 22px 28px 0; display: flex; align-items: flex-start; gap: 14px;
+  background: linear-gradient(180deg, rgba(10, 12, 24, .62), rgba(10, 12, 24, 0)); color: #fff; }
+.fs .rbtn { background: rgba(255, 255, 255, .92); }
+.fs .eb { color: #fff; height: 52px; font-size: 17px; } .fs .eb .cnt { color: rgba(255, 255, 255, .75); } .fs .eb .dot { background: rgba(255, 255, 255, .6); }
+.fs .kind { background: #fff; }
+.fs .vers { margin-left: auto; height: 52px; align-items: center; } .fs .vers span { background: rgba(255, 255, 255, .2); color: #fff; backdrop-filter: blur(6px); } .fs .vers span.on { background: #fff; color: var(--ink); }
+.fs .go { position: absolute; right: 28px; bottom: 26px; height: 68px; padding: 0 30px; border-radius: 34px; background: #fff; color: var(--ink); display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 22px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+.fs .go.done { background: var(--go); color: #fff; }
+.fs .ctl { position: absolute; left: 28px; right: 260px; bottom: 44px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .3); }
+.fs .ctl i { display: block; width: 62%; height: 100%; border-radius: 3px; background: #fff; }
+.fs .play { position: absolute; inset: 0; margin: auto; width: 104px; height: 104px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; color: var(--ink); }
+.fs .play svg { width: 44px; height: 44px; fill: currentColor; stroke: none; margin-left: 6px; }
+.fs .gbar { position: absolute; left: 22px; top: 20px; display: flex; gap: 10px; }
+.fs .gbar .pill { height: 52px; padding: 0 18px 0 14px; border-radius: 26px; background: rgba(255, 255, 255, .94); display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; color: var(--ink); box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+
+/* phone (portrait) A */
+.ph .hd { left: 16px; right: 16px; top: 14px; height: 46px; gap: 10px; }
+.ph .rbtn { width: 46px; height: 46px; }
+.ph .pbtn { width: 46px; height: 46px; padding: 0; justify-content: center; } .ph .pbtn span { display: none; }
+.ph .stars { height: 46px; padding: 0 10px; } .ph .stars svg { width: 20px; height: 20px; }
+.ph .task { left: 16px; right: 16px; top: 72px; height: auto; padding: 14px 14px 14px 12px; background: #f7f7fb; border-radius: 24px; column-gap: 12px; align-items: start; }
+.ph .task .who { width: 64px; height: 64px; border-radius: 20px; } .ph .task .who img { height: 86px; }
+.ph .eb { font-size: 13px; gap: 6px; } .ph .kind { height: 24px; font-size: 12px; padding: 0 9px 0 6px; } .ph .kind svg { width: 14px; height: 14px; }
+.ph .task h2 { font-size: 25px; margin-top: 6px; } .ph .task p { font-size: 15px; }
+.ph .say { width: 46px; height: 46px; padding: 0; justify-content: center; } .ph .say span { display: none; }
+.ph .act { position: absolute; left: 16px; right: 16px; top: 232px; bottom: 22px; }
+.ph .tile { width: 116px; height: 116px; font-size: 72px; border-radius: 24px; }
+.ph .word { min-width: 140px; height: 84px; font-size: 44px; padding: 0 22px; }
+.ph .bar { grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 10px; }
+.ph .bar .rb { width: 52px; height: 52px; } .ph .main { height: 58px; font-size: 19px; }
+.ph .fb { height: 74px; } .ph .fb b { font-size: 22px; }
+
+.grid6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; }
+.cell { display: flex; flex-direction: column; gap: 8px; }
+.cell b { font-size: 14px; } .cell b em { font-style: normal; color: var(--soft); font-weight: 600; margin-left: 6px; }
+.phones { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+.ann { font-size: 14px; color: var(--ink2); line-height: 1.75; max-width: 520px; }
+.ann b { color: var(--ink); }
+.ann ul { margin: 6px 0 0; padding-left: 18px; }
+.next { margin-top: 40px; background: var(--ink); color: #fff; border-radius: 18px; padding: 22px 26px; font-size: 15px; line-height: 1.8; }
+.next b { color: #ffd34d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>학습 화면 · 공통 과제 영역 시안</h1>
+  <p class="lead">“이게 어떤 학습 과정인지 · 제목 · 지시문”을 한 덩어리로 묶는 <b>공통 과제 영역</b>을 정해, 모든 콘텐츠(본학습 활동 · 찬트 · 노래 · 확인 · 게임)가 같은 자리에서 쓰게 합니다.
+    그림은 지금 보고 계신 D(Cards) 스타일이고, 다른 시안은 같은 구조에 각자 색만 바뀝니다.</p>
+
+  <h2>지금 <small>D · Blend It 첫 문제 (1920×1050)</small></h2>
+  <div class="now">
+    <div class="shot"><img src="img/now-blend.webp" alt="">
+      <span class="pin" style="left:9.7%;top:9.6%">1</span><span class="pin" style="left:15%;top:9.6%">2</span>
+      <span class="pin" style="left:73%;top:13.9%">3</span><span class="pin" style="left:74.6%;top:18.5%">4</span>
+      <span class="pin" style="left:25%;top:92.8%">5</span><span class="pin" style="left:12.6%;top:77%">6</span></div>
+    <div class="list"><ol>
+      <li><i>1</i><span><b>칸 이름</b>(Blend It) — 맨 위 머리줄 왼쪽</span></li>
+      <li><i>2</i><span><b>몇 번째</b>(1 of 7) — 머리줄, 진행 칸과 따로</span></li>
+      <li><i>3</i><span><b>제목</b>(Blend the sounds) — 오른쪽 가운데</span></li>
+      <li><i>4</i><span><b>지시문</b> — 제목 밑 회색. 활동에 따라 맨 아래 도움말(Tap a letter to place it…)이 또 있음</span></li>
+      <li><i>5</i><span><b>다시 듣기</b> — 지시문과 가장 먼 왼쪽 아래</span></li>
+      <li><i>6</i><span><b>레슨</b>(Lesson 3 · Ss) — 캐릭터 카드 안</span></li>
+      <li class="miss"><i>–</i><span><b>학습 과정</b>(노래 · 찬트 · 본학습 · 확인 · 게임) — 어디에도 안 보임</span></li>
+    </ol>
+    <p class="sum">한 가지 정보가 <b>다섯 군데</b>에 흩어져 있어서, 아이도 부모도 “지금 무엇을, 어떻게” 하는지 한눈에 안 들어옵니다.</p></div>
+  </div>
+
+  <h2>공통 과제 영역 — 3가지 자리 <small>같은 Blend It 화면으로 비교 · 분홍 점선 = 공통 과제 영역</small></h2>
+  <p class="desc">영역 안 구성은 셋 다 같습니다: <b>① 학습 과정 칩</b>(본학습 · 찬트 · 노래 · 확인 · 게임, 색 + 아이콘) · 칸 이름 · 몇 번째 → <b>② 제목</b> → <b>③ 지시문 한 줄</b>(아래 도움말도 여기로 합침) → <b>④ 다시 듣기</b>(이 지시문을 다시 읽어 줌).
+    머리줄에는 닫기 · 진행 칸 · For parents · 별만 남깁니다. 정답 띠와 버튼 줄은 같은 폭으로 맨 아래 고정 자리.</p>
+  <div class="opts" id="opts"></div>
+
+  <h2>추천안 A를 모든 콘텐츠에 <small>같은 자리 · 같은 구성 — 활동만 바뀜</small></h2>
+  <div class="grid6" id="grid6"></div>
+
+  <h2>찬트 · 노래 영상과 게임은 풀화면 <small>과제 영역 없이 콘텐츠가 화면 전체 — 조작은 위·아래에 떠 있는 작은 버튼만</small></h2>
+  <p class="desc">Constella 찬트·노래 영상과 게임은 원래 화면 전체를 쓰도록 만든 콘텐츠라, 학습 화면 안 작은 창에 넣으면 글자·버튼이 작아지고 테두리가 이중으로 생깁니다.
+    <b>영상·게임은 기기 화면 전체</b>(태블릿·PC는 1280×800 틀 밖까지, 폰은 가로 전체)로 열고, 위에 얇은 띠(닫기 · 학습 과정 칩 · 칸 이름 · 버전 칩) + 끝나면 오른쪽 아래에 Next가 뜹니다.
+    화면을 누르면 띠가 잠깐 보였다 사라집니다. 게임 고르기(Pick a game)는 일반 학습 화면이고, 고른 게임만 풀화면으로 열립니다.</p>
+  <div class="grid6" id="full"></div>
+
+  <h2>폰 세로 <small>A는 폰에서도 구조가 그대로 (태블릿 띠 → 폰 위 카드)</small></h2>
+  <div class="phones" id="phones"></div>
+
+  <div class="next">과제 영역 자리(A · B · C)를 고르시면 실제 앱에 반영합니다. 영상·게임 풀화면도 함께 넣습니다.<br>공통 학습 코드라 <b>여섯 시안 모두</b> 같은 구조로 바뀌고, 각 시안은 색·모양만 자기 스타일로 입힙니다.</div>
+</div>
+<script>
+const IC = {
+  x: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  par: '<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.4-.3 4.2 1.3 4.6 4.3"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 3.2c.4 0 .8.2 1 .6l2.2 4.5 4.9.7c.9.1 1.3 1.2.6 1.9l-3.6 3.5.9 4.9c.2.9-.8 1.6-1.6 1.2L12 18.2l-4.4 2.3c-.8.4-1.8-.3-1.6-1.2l.9-4.9-3.6-3.5c-.7-.7-.3-1.8.6-1.9l4.9-.7L11 3.8c.2-.4.6-.6 1-.6z"/></svg>',
+  spk: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  again: '<svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>',
+  bulb: '<svg class="ic" viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3.5z"/></svg>',
+  check: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  next: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  learn: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
+  chant: '<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+  song: '<svg class="ic" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>',
+  checkk: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3.2c.4 0 .8.2 1 .6l2.2 4.5 4.9.7c.9.1 1.3 1.2.6 1.9l-3.6 3.5.9 4.9c.2.9-.8 1.6-1.6 1.2L12 18.2l-4.4 2.3c-.8.4-1.8-.3-1.6-1.2l.9-4.9-3.6-3.5c-.7-.7-.3-1.8.6-1.9l4.9-.7L11 3.8c.2-.4.6-.6 1-.6z"/></svg>',
+  game: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="17.5" cy="13.8" r="1"/></svg>',
+  story: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/></svg>',
+  o: '<svg class="ic" viewBox="0 0 24 24" style="color:#2db37a"><circle cx="12" cy="12" r="7"/></svg>',
+  xx: '<svg class="ic" viewBox="0 0 24 24" style="color:#ff7a5c"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+};
+const KIND = { learn: ['Learn', IC.learn], chant: ['Chant', IC.chant], song: ['Song', IC.song], check: ['Check', IC.checkk], game: ['Game', IC.game], story: ['Story', IC.story] };
+const hd = (seg = [2, 7]) => `<div class="hd"><span class="rbtn">${IC.x}</span><span class="segs">${Array.from({ length: seg[1] }, (_, i) => `<i class="${i < seg[0] - 1 ? 'd' : i === seg[0] - 1 ? 'n' : ''}"></i>`).join('')}</span>
+  <span class="pbtn">${IC.par}<span>For parents</span></span><span class="stars">${IC.star.repeat(3)}</span></div>`;
+const task = (o, who = true) => `<div class="task">${who ? `<span class="who"><img src="../assets/img/chars/${o.pose || 'tata-stand'}.webp" alt=""></span>` : ''}
+  <div class="txt2"><div class="eb"><span class="kind ${o.kind}">${KIND[o.kind][1]}${KIND[o.kind][0]}</span><span>${o.stop}</span><i class="dot"></i><span class="cnt">${o.n}</span></div>
+  <h2>${o.title}</h2><p>${o.instr}</p></div><span class="say">${IC.spk}<span>${o.sayLabel || 'Listen again'}</span></span></div>`;
+const bar = (o) => `${o.fb ? `<div class="fb"><span class="bi">${IC.check}</span><div><b>${o.fb[0]}</b><span>${o.fb[1]}</span></div></div>` : ''}
+  <div class="bar"><span class="rb ${o.left ? '' : 'off'}">${IC.again}</span><span class="main ${o.ready ? '' : 'off'}">${o.main}${o.main === 'Check' ? IC.check : IC.next}</span><span class="rb hint ${o.hint ? '' : 'off'}">${IC.bulb}</span></div>`;
+const S = {
+  blend: { kind: 'learn', stop: 'Blend It', n: '1 / 7', title: 'Blend the sounds', instr: 'Tap each sound in order. Then pick the word.', seg: [1, 7], main: 'Check', ready: true, hint: true,
+    body: `<div class="row"><span class="tile lit">a</span><span class="tile lit">m</span></div><div class="row"><span class="word sel">am</span><span class="word"><span><span class="s">S</span>am</span></span></div>` },
+  blendOk: { kind: 'learn', stop: 'Blend It', n: '1 / 7', title: 'Blend the sounds', instr: 'Tap each sound in order. Then pick the word.', seg: [1, 7], main: 'Next', ready: true, fb: ['Awesome!', 'a · m → am'], pose: 'tata-jump',
+    body: `<div class="row" style="position:relative"><span class="word" style="font-size:104px;height:150px;padding:0 50px;background:var(--go-l);box-shadow:0 0 0 2px var(--go);color:var(--go-d)">am</span></div>` },
+  build: { kind: 'learn', stop: 'Word Building', n: '1 / 3', title: 'Build the word', instr: 'Listen, then tap the letters in order. Tap a letter again to take it back.', seg: [1, 3], main: 'Check my word', ready: false, left: true, hint: true,
+    body: `<span class="pic" style="width:170px;height:170px"><img src="../assets/context/sam-boy.webp" alt=""></span><div class="row"><span class="slot f">S</span><span class="slot f">a</span><span class="slot"></span></div>
+      <div class="row"><span class="lt" style="background:#ff7aa8">m</span><span class="lt" style="background:#ffb547">e</span><span class="lt" style="background:#5fc9a4">t</span></div>` },
+  chant: { kind: 'chant', stop: 'Letter Sound Chant', n: '1 / 2', title: 'Sing the s chant', instr: 'Say the sounds with the video. Then tap Next.', seg: [1, 2], main: 'Next', ready: true, sayLabel: 'Listen again',
+    body: `<div class="video" style="width:640px"><img src="../assets/thumbs/6b3d7c3b6a8a.webp" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></div><div class="vers"><span class="on">s · sun</span><span>s · sun, sock, spoon</span></div>` },
+  read: { kind: 'story', stop: 'In Context', n: '1 / 6', title: "Let's read!", instr: 'Read along. Tap a word to hear it.', seg: [1, 6], main: 'Next', ready: true, sayLabel: 'Read it to me',
+    body: `<div class="page" style="width:520px"><img src="../assets/context/p1.webp" alt=""></div><div class="rw"><span>I</span><span class="on">am</span><span><span><span class="s">S</span>am</span></span><span>.</span></div>` },
+  sort: { kind: 'check', stop: 'Check', n: '2 / 3', title: 'Does it start with /s/?', instr: 'Tap the picture to hear it again. Then pick O or X.', seg: [2, 3], main: 'Check', ready: false, hint: true,
+    body: `<div class="row" style="gap:30px"><span class="pic"><img src="../assets/words/soap.webp" alt=""></span><div style="display:flex;flex-direction:column;gap:16px"><span class="ox">${IC.o}</span><span class="ox">${IC.xx}</span></div></div>` },
+  trace: { kind: 'learn', stop: 'Trace and Write', n: '1 / 3', title: 'Trace the letter S', instr: 'Start at the green dot and follow the dots with your finger.', seg: [1, 3], main: 'Next', ready: false, left: true, hint: true,
+    body: `<div class="row" style="gap:20px"><span class="tpad"><svg viewBox="0 0 100 100"><text x="50" y="80" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="92" fill="none" stroke="#c9cde0" stroke-width="2.2" stroke-dasharray="3 3">S</text><circle cx="70" cy="22" r="5" fill="#2db37a"/></svg></span>
+      <span class="forc"><small>s is for</small><b><span class="s">s</span>un</b><img src="../assets/words/sun.webp" alt=""></span></div>` },
+};
+function screen(opt, key, k = 'k60', ann = true) {
+  const o = S[key];
+  const markA = ann ? `<span class="mark" style="left:24px;right:24px;top:82px;height:140px"><b>공통 과제 영역</b></span>` : '';
+  const markB = ann ? `<span class="mark" style="left:24px;top:82px;bottom:18px;width:336px"><b>공통 과제 영역</b></span>` : '';
+  const markC = ann ? `<span class="mark" style="left:354px;right:24px;top:82px;height:140px"><b>공통 과제 영역</b></span>` : '';
+  const act = `<div class="act"><div class="body">${o.body}</div>${bar(o)}</div>`;
+  let inner = '';
+  if (opt === 'A') inner = `${hd(o.seg)}${task(o)}${act}${markA}`;
+  if (opt === 'B') inner = `${hd(o.seg)}${task(o)}${act}${markB}`;
+  if (opt === 'C') inner = `${hd(o.seg)}<div class="tcard"><img src="../assets/img/chars/tata-stand.webp" alt=""></div>${task(o, false)}${act}${markC}`;
+  return `<div class="frame ${k}"><div class="sc o${opt}">${inner}</div></div>`;
+}
+const OPTS = [
+  ['A', '머리줄 아래 과제 띠', true, '머리줄 바로 밑에 화면 폭 띠 하나: <b>작은 타타</b> + 학습 과정 칩 · 칸 이름 · 몇 번째 + 제목 + 지시문 + 다시 듣기.',
+    ['큰 캐릭터 카드가 빠져 <b>활동이 화면 폭 전체</b>를 씀 — 영상·책 페이지가 커짐', '태블릿 · 폰 가로 · 폰 세로에서 <b>같은 구조</b>(폰은 위 카드)', '여섯 시안 공통으로 넣기 가장 쉬움', '타타는 띠 안에서 정답 때 점프 — 목소리만, 말풍선 없음은 그대로']],
+  ['B', '왼쪽 과제 카드', false, '왼쪽 캐릭터 카드를 <b>“무엇을 할지” 카드</b>로: 타타 + 학습 과정 칩 + 제목 + 지시문 + 다시 듣기가 모두 카드 안.',
+    ['오른쪽은 <b>활동만</b> — “무엇을 할지(왼쪽) / 하기(오른쪽)”가 확실히 나뉨', '카드가 좁아 긴 제목은 두 줄', '폰 세로에서는 결국 위 카드로 바뀌어 A와 같아짐']],
+  ['C', '활동 위 과제 머리', false, '타타 카드는 왼쪽에 두고(글자는 뺌), 활동 칸 맨 위에 <b>과제 머리 블록</b>.',
+    ['지금 배치와 가장 비슷 — 바뀌는 양이 적음', '타타 카드가 계속 자리를 차지해 활동 폭은 지금과 같음', '타타 카드는 모양만 남아 역할이 약함']],
+];
+document.getElementById('opts').innerHTML = OPTS.map(([k, t, rec, p, li]) => `<div class="opt${rec ? ' rec' : ''}">${screen(k, 'blend')}
+  <div class="txt"><h3><em>${k}${rec ? ' · 추천' : ''}</em>${t}</h3><p>${p}</p><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>${rec ? '<span class="tag">추천 — 모든 콘텐츠 · 모든 크기에서 같은 자리</span>' : ''}</div></div>`).join('');
+const CELLS = [['blendOk', 'Blend It · 정답 뒤', '보기 줄 접힘, 정답 띠 = 버튼 줄 폭'], ['build', 'Word Building', '아래 도움말 → 지시문으로 합침'],
+  ['read', 'In Context · 읽기', '다시 듣기 = “Read it to me”'], ['sort', 'Check · O / X', '학습 과정 칩이 주황 Check'], ['trace', 'Trace and Write', '시작 위치를 지시문에']];
+document.getElementById('grid6').innerHTML = CELLS.map(([key, t, n]) => `<div class="cell">${screen('A', key, 'k50', false)}<b>${t}<em>${n}</em></b></div>`).join('');
+const back = '<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+const FULL = [
+  [`<div class="fs"><img src="../assets/thumbs/6b3d7c3b6a8a.webp" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+    <div class="top"><span class="rbtn">${IC.x}</span><div class="eb"><span class="kind chant">${KIND.chant[1]}Chant</span><span>Letter Sound Chant</span><i class="dot"></i><span class="cnt">1 / 2</span></div>
+    <div class="vers"><span class="on">s · sun</span><span>s · sun, sock, spoon</span></div></div><span class="ctl"><i></i></span><span class="go">Next${IC.next}</span></div>`, 'Chant 영상 · 풀화면', '띠는 누르면 잠깐 보였다 사라짐, 끝나면 Next'],
+  [`<div class="fs"><img src="../assets/thumbs/996aded9a9d1.webp" alt="">
+    <div class="gbar"><span class="pill">${back}Games</span></div><span class="go done">Done${IC.check}</span></div>`, '게임 · 풀화면', '게임 화면 그대로 + 왼쪽 위 Games(목록으로), 한 판 하면 Done'],
+];
+document.getElementById('full').innerHTML = FULL.map(([h, t, n]) => `<div class="cell"><div class="frame k50"><div class="sc">${h}</div></div><b>${t}<em>${n}</em></b></div>`).join('');
+const phone = (key) => { const o = S[key];
+  return `<div class="frame ph k55"><div class="sc oA">${hd(o.seg)}${task(o)}<div class="act"><div class="body">${key === 'blend' ? `<div class="row"><span class="tile lit">a</span><span class="tile lit">m</span></div><div class="row"><span class="word sel">am</span><span class="word"><span><span class="s">S</span>am</span></span></div>` : o.body}</div>${bar(o)}</div></div></div>`; };
+document.getElementById('phones').innerHTML = phone('blend') + phone('blendOk') + `<div class="ann"><b>폰 세로</b><ul><li>머리줄: 닫기 · 진행 칸 · 학부모(아이콘) · 별</li><li>과제 카드: 작은 타타 + 학습 과정 칩 · 칸 이름 · 몇 번째 + 제목 + 지시문, 다시 듣기는 아이콘 버튼</li><li>활동 → 정답 띠 → 버튼 줄(같은 폭)</li></ul></div>`;
+</script>
+</body>
+</html>

@@ -560,3 +560,8 @@ body.phone-portrait .f-lchips { gap: 6px; } body.phone-portrait .f-lchip { width
 body.phone-portrait .f-ppct { height: 50px; padding: 0 14px; } body.phone-portrait .f-ppct .f-xp { display: none; } body.phone-portrait .f-ppct b { font-size: 19px; }
 body.phone-portrait .f-trow .f-tc:not(.next) .f-gh { right: 66px; width: 44%; }
 body.phone-portrait .f-mc .f-crowd:not(.tiles) { bottom: 86px; }
+
+/* ---------------------------------------------------------------- Worksheets (2026-12-09): a pill before the stars → worksheets.html */
+.f-wsp { position: relative; }
+.f-wsp svg { color: var(--band1); }
+.f-wsp .ws-n { position: absolute; right: -6px; top: -8px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: var(--hot); color: var(--white); font-style: normal; font-weight: 700; font-size: 14px; line-height: 26px; text-align: center; box-shadow: 0 0 0 3px var(--ground); }

@@ -13,51 +13,64 @@ body.skin-e .lesson, body.skin-e .result, body.skin-e .flow {
   --pf-ink: #f5f6ff; --pf-acc: transparent; --pf-acc-bg: linear-gradient(125deg, #2ee6ff 0%, #8b5cff 48%, #ff4fa3 100%); --pf-acc-sh: none; --pf-sh: none;
 }
 
-/* ================================================================ learning: one wide column, the HUD on top */
-body.skin-e .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 84px auto auto auto minmax(0, 1fr) auto auto; column-gap: 0; padding: 0 40px 24px; }
-body.skin-e .guide, body.skin-e .act { display: contents; }
-body.skin-e .ltop { grid-column: 1; grid-row: 1; gap: 14px; }
-body.skin-e .ltitle { grid-row: 2; justify-self: center; max-width: 1000px; margin-top: 2px; font-family: var(--ui); font-weight: 800; font-size: 38px; letter-spacing: -.01em; color: var(--ink); }
-body.skin-e .lsub { grid-row: 3; justify-self: center; margin-top: 4px; font-family: var(--ui); font-weight: 500; font-size: 18px; color: var(--soft); }
-body.skin-e .listen { grid-row: 4; justify-self: center; }
-body.skin-e .area, body.skin-e .fz, body.skin-e .shelf { grid-row: 5; justify-self: stretch; }
-body.skin-e .help { grid-row: 6; justify-self: center; font-family: var(--ui); font-weight: 600; color: var(--soft); }
-body.skin-e .bot { grid-row: 7; justify-self: center; }
+/* ================================================================ learning (round 7, 2026-12-09 — mock/task.html option A): header HUD · TASK BAND · activity
+   The shared grid gives the rows (header | task band | activity). E draws the band as its HUD panel: Tata in a spinning neon ring,
+   the process chip, STOP NAME · STEP n / t in arcade caps, the title, one instruction line, "Listen again" as the gradient-key pill.
+   COMPACT (user 2026-12-09: "상단 영역을 과도하게 잡아먹는것도 수정해 … 콘텐츠가 주가 되어야"): header 64 + band ≈ 84 ≤ 160 px at 1280 × 800. */
+body.skin-e .lstage { padding: 0 40px 22px; }
+body.skin-e .ltop { gap: 14px; }
+body.skin-e .ltop .rb { width: 48px; height: 48px; }
 
-/* HUD row: [× key] [ringed Tata] [STOP NAME · STEP 3 of 8 / neon bar] ………… [For parents] [stars] */
+/* header: [× key] [neon bar ……………] [For parents] [stars] */
 body.skin-e .rb { background: var(--navy); border: 0; color: #fff; box-shadow: 0 6px 14px rgba(16, 19, 47, .22), inset 0 1px 0 rgba(255, 255, 255, .12); }
 body.skin-e .rb.hint { background: var(--navy); color: #ffd166; border: 0; }
-body.skin-e #btnExit { margin-right: 82px; }
-body.skin-e .gcard { grid-row: 1; grid-column: 1; justify-self: start; align-self: center; z-index: 3; margin-left: 66px; width: 66px; height: 66px; flex: none; border: 0; border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #a47dff, #2a1679); box-shadow: 0 8px 18px rgba(91, 47, 214, .35); overflow: hidden; display: block; }
-body.skin-e .gcard::before { content: none; }
-body.skin-e .gcard::after { content: ''; display: block; position: absolute; inset: 0; z-index: 4; border-radius: 50%; left: auto; top: auto; width: auto; height: auto; translate: none; filter: none;
-  background: conic-gradient(from 0deg, #2ee6ff, #8b5cff, #ff4fa3, #2ee6ff); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
-  animation: espin 6s linear infinite; }
-@keyframes espin { to { transform: rotate(360deg); } }
-body.skin-e .gcard .tata { position: absolute; left: 50%; top: 7px; height: 150px; margin: 0; translate: -50% 0; }
-body.skin-e .gtag, body.skin-e .spark { display: none; }
-body.skin-e .gcard.cheer { box-shadow: 0 0 0 4px rgba(255, 79, 163, .25), 0 0 26px rgba(255, 79, 163, .55); }
-body.skin-e .prog { max-width: 600px; gap: 8px; }
+body.skin-e .prog { gap: 8px; }
 body.skin-e #btnParent { margin-left: auto; } body.skin-e .lives { margin-left: 0; }
-body.skin-e .pl { align-items: baseline; gap: 12px; font-family: var(--ui); }
-body.skin-e #lname { font-weight: 800; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
-body.skin-e #lcount { font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #d0338a; }
-body.skin-e #lcount:not(:empty)::before { content: 'Step '; }
 body.skin-e .pbar { height: 12px; background: #eeecf8; }
 body.skin-e .pbar i { background: var(--neon); box-shadow: 0 0 10px rgba(139, 92, 255, .55); }
-body.skin-e .pbtn { height: 46px; padding: 0 18px 0 14px; border: 0; background: var(--navy); color: #fff; font-family: var(--ui); font-weight: 700; font-size: 15px; letter-spacing: .02em; box-shadow: 0 6px 14px rgba(16, 19, 47, .2); }
+body.skin-e .pbtn { height: 44px; padding: 0 18px 0 14px; border: 0; background: var(--navy); color: #fff; font-family: var(--ui); font-weight: 700; font-size: 15px; letter-spacing: .02em; box-shadow: 0 6px 14px rgba(16, 19, 47, .2); }
 body.skin-e .pbtn svg { stroke: #b9a2ff; }
-body.skin-e .lives { height: 46px; padding: 0 14px; gap: 5px; background: var(--navy); box-shadow: 0 6px 14px rgba(16, 19, 47, .2); }
+body.skin-e .lives { height: 44px; padding: 0 14px; gap: 5px; background: var(--navy); box-shadow: 0 6px 14px rgba(16, 19, 47, .2); }
 body.skin-e .lives i { filter: drop-shadow(0 0 4px rgba(255, 209, 102, .65)); }
 body.skin-e .lives i.off { filter: brightness(.55); }
 
-/* "Listen again": a pill under the instruction (the voice prompt belongs to the task) */
-body.skin-e .listen { height: 48px; margin-top: 12px; padding: 0 20px 0 6px; gap: 10px; border-radius: 99px; background: #fff; border: 1.5px solid #e2d8ff; color: var(--sel-d);
+/* the top block (shared "ONE compact top block": header + task in two lines, drawn by .ltbg) = a light HUD panel with a thin neon edge on the left.
+   Portrait phones keep the separate task card (same look). */
+/* (no position on .ltbg: positioned, it would paint over the non-positioned pieces such as Listen again — the neon edge is a background layer) */
+body.skin-e:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .ltbg { box-shadow: inset 0 0 0 1.5px #ebe3ff;
+  background: linear-gradient(180deg, #2ee6ff, #8b5cff 50%, #ff4fa3) 0 50% / 4px calc(100% - 28px) no-repeat, linear-gradient(100deg, #f6f2ff 0%, #f3f6ff 58%, #fff2f9 100%); }
+body.skin-e.phone-portrait .guide::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 5px 5px 0;
+  background: var(--neon); box-shadow: 0 0 12px rgba(139, 92, 255, .55); }
+body.skin-e.phone-portrait .guide { position: relative; overflow: hidden; background: linear-gradient(100deg, #f6f2ff 0%, #f3f6ff 58%, #fff2f9 100%); box-shadow: inset 0 0 0 1.5px #ebe3ff; }
+body.skin-e .gcard { width: 64px; height: 64px; border: 0; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #a47dff, #2a1679); box-shadow: 0 8px 18px rgba(91, 47, 214, .35); }
+body.skin-e .gcard::after { content: ''; display: block; position: absolute; inset: 0; z-index: 4; border-radius: 50%;
+  background: conic-gradient(from 0deg, #2ee6ff, #8b5cff, #ff4fa3, #2ee6ff); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  animation: espin 6s linear infinite; }
+@keyframes espin { to { transform: rotate(360deg); } }
+body.skin-e .guide:not(.x) .gcard .tata { left: 50%; top: 1px; bottom: auto; height: 140px; margin: 0; translate: -50% 0; }
+/* in the shared two-line block: the ringed avatar stays round (56 px), Tata's face in it */
+body.skin-e:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .gcard { border-radius: 50%; }
+body.skin-e:not(.tk-card):not(.phone-portrait) #lesson:not([data-mode="frame"]) .guide:not(.x) .gcard .tata { top: 1px; bottom: auto; height: 122px; }
+body.skin-e .gtag, body.skin-e .spark { display: none; }
+body.skin-e .gcard.cheer { box-shadow: 0 0 0 4px rgba(255, 79, 163, .25), 0 0 26px rgba(255, 79, 163, .55); }
+/* chip line: process chip · STOP NAME · STEP n / t */
+body.skin-e .tk-eb { gap: 8px; font-family: var(--ui); }
+body.skin-e .tk-kind { height: 20px; font-family: var(--ui); font-weight: 800; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: #fff;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 35%, transparent); }
+body.skin-e #lname { font-weight: 800; font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+body.skin-e #lcount { font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #d0338a; }
+body.skin-e #lcount:not(:empty)::before { content: 'Step '; }
+body.skin-e .tk-dot { color: #b9a2ff; opacity: 1; }
+body.skin-e .tk-dot:has(+ #lcount:empty) { display: none; }   /* no dangling dot when a step has no count (game shelf) */
+body.skin-e .ltitle { margin-top: 2px; font-family: var(--ui); font-weight: 800; font-size: 26px; line-height: 1.08; letter-spacing: -.01em; color: var(--ink); }
+body.skin-e .lsub { margin-top: 1px; font-family: var(--ui); font-weight: 500; font-size: 15px; line-height: 1.25; color: var(--soft); }
+
+/* "Listen again": the gradient key + label, on the band's right */
+body.skin-e .listen { height: 46px; padding: 0 18px 0 6px; gap: 9px; border-radius: 99px; background: #fff; border: 1.5px solid #e2d8ff; color: var(--sel-d);
   font-family: var(--ui); font-weight: 700; font-size: 16px; box-shadow: 0 6px 16px rgba(91, 47, 214, .12); }
-body.skin-e .listen svg { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--pillg); stroke: #fff; }
+body.skin-e .listen svg { width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--pillg); stroke: #fff; }
 body.skin-e .listen.talk { border-color: #c9b5ff; box-shadow: 0 0 0 4px #f0eaff, 0 0 20px rgba(139, 92, 255, .35); }
-body.skin-e .listen.gone { display: none; }
 
 /* main key: the arcade gradient pill; side keys: round navy */
 body.skin-e .primary { background: var(--pillg); color: #fff; font-family: var(--ui); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
@@ -95,6 +108,7 @@ body.skin-e .fbar b { font-weight: 900; letter-spacing: .02em; }
 body.skin-e .fbar.bad { background: var(--navy); box-shadow: 0 12px 30px rgba(16, 19, 47, .3); }
 body.skin-e .fbar.bad .bi { background: #ff6f61; }
 body.skin-e .fbar.skip { background: #3d4270; }
+body.skin-e .fbar .fb-char { display: none; }   /* Tata already cheers in the band's ring — one Tata on screen */
 
 /* ---------------------------------------------------------------- the plan: a MISSION row of neon hexes */
 body.skin-e .plan { position: relative; width: auto; max-width: 100%; flex-direction: row; justify-content: center; align-items: flex-start; gap: 0; padding: 54px 10px 4px; background: none; border: 0; box-shadow: none; }
@@ -124,11 +138,15 @@ body.skin-e #lesson[data-mode="quiz"] .area:has(> .plan) { justify-content: cent
 body.skin-e .plan-goal { margin-top: 22px; padding: 12px 18px; border-radius: 18px; background: #f7f4ff; box-shadow: inset 0 0 0 1.5px #e9e1ff; color: #4a4670; }
 body.skin-e .plan-goal span { color: var(--sel-d); font-family: var(--ui); font-weight: 800; }
 
-/* frame (chants, songs): the video in a neon frame, version chips as arcade pills */
-body.skin-e .fz { padding-top: 14px; }
-body.skin-e .fz-in { border: 0; border-radius: 26px; box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(139, 92, 255, .35), 0 18px 40px rgba(40, 30, 110, .18); background: #10132f; }
-body.skin-e .ver { font-family: var(--ui); font-weight: 700; border-color: var(--line-2); }
-body.skin-e .ver.on { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 0 0 3px #e6dcff; }
+/* full-screen contents (chants, songs, games — shared rules in learn.css): E's bar = the arcade night with a neon line under it */
+body.skin-e #lesson[data-mode="frame"] { background: #05071a; }
+body.skin-e #lesson[data-mode="frame"] .lstage { background: #0b0e2c; }
+body.skin-e #lesson[data-mode="frame"] .lstage::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: 59px; height: 2px; background: var(--neon); box-shadow: 0 0 12px rgba(139, 92, 255, .6); pointer-events: none; }
+body.skin-e #lesson[data-mode="frame"] #lcount { color: #ff8cc8; }
+body.skin-e #lesson[data-mode="frame"] .guide::before { display: none; }   /* the band's neon edge (the band is display: contents here) */
+body.skin-e #lesson[data-mode="frame"] .tk-kind { box-shadow: none; }
+body.skin-e .ver { font-family: var(--ui); font-weight: 700; }
+body.skin-e #lesson[data-mode="frame"] .ver.on { box-shadow: 0 0 0 3px rgba(139, 92, 255, .55), 0 0 14px rgba(139, 92, 255, .5); }
 /* game shelf */
 body.skin-e .gcard2 { border-radius: 22px; font-family: var(--ui); }
 body.skin-e .gcard2:hover { border-color: #cbb8ff; box-shadow: 0 0 0 3px #efe9ff, 0 12px 26px rgba(91, 47, 214, .15); }
@@ -321,25 +339,22 @@ body.skin-e .flow .gv-more img:not(.t) { border: 3px solid rgba(255, 255, 255, .
 body.skin-e .flow #gdSkip { color: #a3a8d6; }
 
 /* ================================================================ landscape phone (600-high stage): the HUD and keys bigger, the activity fits */
-body.skin-e.phone-land .lstage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 88px auto auto auto minmax(0, 1fr) auto auto; padding: 0 30px 14px; }
+body.skin-e.phone-land .lstage { padding: 0 30px 14px; }
 body.skin-e.phone-land .rb { width: 68px; height: 68px; } body.skin-e.phone-land .rb svg { width: 30px; height: 30px; }
-body.skin-e.phone-land #btnExit { margin-right: 92px; }
-body.skin-e.phone-land .gcard { margin-left: 80px; width: 76px; height: 76px; }
-body.skin-e.phone-land .gcard .tata { height: 172px; top: 8px; }
-body.skin-e.phone-land #lname { font-size: 23px; } body.skin-e.phone-land #lcount { font-size: 18px; }
-body.skin-e.phone-land .pbtn { height: 68px; padding: 0 24px 0 18px; font-size: 21px; gap: 10px; } body.skin-e.phone-land .pbtn svg { width: 30px; height: 30px; }
-body.skin-e.phone-land .lives { height: 60px; padding: 0 16px; } body.skin-e.phone-land .lives i { width: 32px; height: 32px; }
-body.skin-e.phone-land .ltitle { font-size: 34px; } body.skin-e.phone-land .lsub { font-size: 20px; margin-top: 0; }
-body.skin-e.phone-land .listen { height: 62px; margin-top: 6px; font-size: 21px; padding-right: 24px; } body.skin-e.phone-land .listen svg { width: 48px; height: 48px; padding: 11px; }
+body.skin-e.phone-land .ltop .rb { width: 58px; height: 58px; }
+body.skin-e.phone-land #lname { font-size: 17px; } body.skin-e.phone-land #lcount { font-size: 15px; } body.skin-e.phone-land .tk-kind { height: 24px; font-size: 13px; }
+body.skin-e.phone-land .pbtn { height: 56px; padding: 0 22px 0 16px; font-size: 20px; gap: 10px; } body.skin-e.phone-land .pbtn svg { width: 28px; height: 28px; }
+body.skin-e.phone-land .lives { height: 54px; padding: 0 14px; } body.skin-e.phone-land .lives i { width: 30px; height: 30px; }
+body.skin-e.phone-land .ltitle { font-size: 28px; } body.skin-e.phone-land .lsub { font-size: 18px; margin-top: 0; }
+body.skin-e.phone-land .listen { height: 58px; font-size: 20px; padding-right: 22px; } body.skin-e.phone-land .listen svg { width: 44px; height: 44px; padding: 10px; }
 body.skin-e.phone-land .area { zoom: .74; }
 body.skin-e.phone-land .area:has(.slots) { zoom: .8; }
 body.skin-e.phone-land .area:has(> .plan) { zoom: .84; }
 body.skin-e.phone-land .area:has(.tpad) { zoom: .64; }
 body.skin-e.phone-land #lesson[data-mode="quiz"] .area:has(> .plan) { padding-bottom: 0; }
-body.skin-e.phone-land .help { font-size: 19px; margin-bottom: 6px; }
 body.skin-e.phone-land .bot .rb { width: 74px; height: 74px; }
 body.skin-e.phone-land .primary { height: 74px; min-width: 300px; font-size: 25px; } body.skin-e.phone-land .primary svg { width: 28px; height: 28px; }
-body.skin-e.phone-land .fbar { height: 92px; bottom: 104px; } body.skin-e.phone-land .fbar b { font-size: 30px; } body.skin-e.phone-land .fbar span { font-size: 19px; }
+body.skin-e.phone-land .fbar b { font-size: 30px; } body.skin-e.phone-land .fbar span { font-size: 19px; }
 body.skin-e.phone-land .vers .ver { height: 60px; font-size: 18px; } body.skin-e.phone-land .vers .ver img { width: 70px; height: 44px; }
 body.skin-e.phone-land .plan { padding-top: 48px; } body.skin-e.phone-land .plan::before { font-size: 16px; height: 34px; }
 body.skin-e.phone-land .prow .pt b { font-size: 24px; } body.skin-e.phone-land .prow .pt small { font-size: 17px; }
@@ -390,19 +405,18 @@ body.skin-e.phone-land .flow .wcard2 { padding: 20px 16px 18px; } body.skin-e.ph
 body.skin-e.phone-land .flow .fs.pguide { padding: 22px 40px 20px; gap: 12px; }
 
 /* ================================================================ portrait phone (430-wide stage): HUD · title · Listen · activity · keys */
-body.skin-e.phone-portrait .lstage, body.skin-e.phone-portrait .lstage:has(.listen.gone) { grid-template-columns: minmax(0, 1fr); grid-template-rows: 66px auto auto auto minmax(0, 1fr) auto auto; padding: 0 16px 16px; }
-body.skin-e.phone-portrait .guide, body.skin-e.phone-portrait .guide:has(.listen.gone) { display: contents; }
+body.skin-e.phone-portrait .lstage { padding: 0 14px 14px; }
+body.skin-e.phone-portrait .guide { padding: 8px 10px 9px 12px; column-gap: 10px; border-radius: 18px; } body.skin-e.phone-portrait .guide::before { top: 10px; bottom: 10px; }
 body.skin-e.phone-portrait .ltop { gap: 8px; }
-body.skin-e.phone-portrait #btnExit { width: 44px; height: 44px; margin-right: 58px; }
-body.skin-e.phone-portrait .gcard { margin-left: 52px; width: 52px; height: 52px; flex: none; border-radius: 50%; }
-body.skin-e.phone-portrait .gcard::after { display: block; }
-body.skin-e.phone-portrait .gcard .tata { height: 118px; top: 6px; margin: 0; }
-body.skin-e.phone-portrait #lname { font-size: 15px; letter-spacing: .04em; } body.skin-e.phone-portrait #lcount { font-size: 11.5px; }
-body.skin-e.phone-portrait .pl { flex-direction: column; gap: 2px; }
+body.skin-e.phone-portrait .ltop .rb { width: 44px; height: 44px; }
+body.skin-e.phone-portrait .gcard { width: 48px; height: 48px; border-radius: 50%; }
+body.skin-e.phone-portrait .guide:not(.x) .gcard .tata { height: 112px; top: 4px; }
+body.skin-e.phone-portrait #lname { font-size: 12px; letter-spacing: .05em; } body.skin-e.phone-portrait #lcount { font-size: 11px; }
+body.skin-e.phone-portrait .tk-eb { gap: 6px; } body.skin-e.phone-portrait .tk-kind { height: 20px; font-size: 10.5px; }
 body.skin-e.phone-portrait .pbtn { width: 44px; height: 44px; padding: 0; justify-content: center; }
 body.skin-e.phone-portrait .lives { height: 40px; padding: 0 9px; gap: 2px; } body.skin-e.phone-portrait .lives i { width: 19px; height: 19px; }
-body.skin-e.phone-portrait .ltitle { font-size: 27px; margin-top: 6px; } body.skin-e.phone-portrait .lsub { font-size: 15px; }
-body.skin-e.phone-portrait .listen { height: 46px; margin-top: 8px; font-size: 15px; }
+body.skin-e.phone-portrait .ltitle { font-size: 21px; margin-top: 2px; } body.skin-e.phone-portrait .lsub { font-size: 13.5px; }
+body.skin-e.phone-portrait .listen { width: 44px; height: 44px; padding: 0; gap: 0; margin: 0; justify-content: center; } body.skin-e.phone-portrait .listen svg { width: 32px; height: 32px; padding: 7px; }
 body.skin-e.phone-portrait .bot { width: 100%; gap: 10px; }
 body.skin-e.phone-portrait .bot .rb { width: 54px; height: 54px; }
 body.skin-e.phone-portrait .bot .primary { font-size: 18px; }
@@ -417,7 +431,6 @@ body.skin-e.phone-portrait .prow .pi svg { width: 34px; height: 34px; }
 body.skin-e.phone-portrait .prow .ps { top: -6px; left: 62px; width: 34px; height: 34px; font-size: 14px; }
 body.skin-e.phone-portrait .prow .pt b { font-size: 20px; } body.skin-e.phone-portrait .prow .pt small { font-size: 14px; }
 body.skin-e.phone-portrait .plan-goal { margin-top: 14px; font-size: 15px; }
-body.skin-e.phone-portrait .fbar { bottom: 84px; }
 body.skin-e.phone-portrait .ps-head b { font-size: 24px; } body.skin-e.phone-portrait .ps-body p { font-size: 17px; } body.skin-e.phone-portrait .ps-body h4 { font-size: 15px; }
 body.skin-e.phone-portrait .ps-words button { height: 46px; padding: 0 16px; font-size: 19px; } body.skin-e.phone-portrait .ps-parts { font-size: 16px; }
 body.skin-e.phone-portrait .res-title::before { font-size: 38px; }

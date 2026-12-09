@@ -5,6 +5,11 @@
 import { lessons, stats, featured, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS } from './goals.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
+import { newCount, wsHref } from './ws-data.js';
+
+// Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
+const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('a'); }, true);
 
 const root = document.getElementById('shell');
 const qs = new URLSearchParams(location.search);
@@ -163,7 +168,9 @@ const VIEWS = {
       ['songs', 'Songs', 'Sing along', 'lav', `<img class="th" src="${api.PLAN.catalog.songs[0].thumb}" alt="">`],
       ['games', 'Games', 'Play & practise', 'yel', `<img class="th" src="${api.PLAN.catalog.games[0].thumb}" alt="">`],
       ['stories', 'Stories', 'Read with Sam', 'pink', `<img class="th" src="assets/context/p3.webp" alt="">`],
+      ['ws', 'Worksheets', 'From Ms. Kim', 'sky', `<img class="tw" src="assets/img/chars/tata-book.webp" alt=""><span class="tws">${WS_IC}</span>`],
     ];
+    const wsN = newCount();
     return `<section class="a-home">
       <header class="a-hello" data-i>${avatar()}<div><h1>Hello, ${esc(who())}!</h1><p>Ready to learn something new?</p></div>
         <div class="a-stats" data-i>
@@ -186,7 +193,7 @@ const VIEWS = {
         </article>
         <section class="a-explore" data-i>
           <h3>Let's Explore</h3>
-          <div class="a-tiles">${tiles.map(([id, a, b2, tone, art]) => `<button class="a-tile t-${tone}" data-go="${id}"><span class="tart">${art}</span><b>${a}</b><small>${b2}</small><i class="go">${ICX.chev}</i></button>`).join('')}</div>
+          <div class="a-tiles">${tiles.map(([id, a, b2, tone, art]) => `<button class="a-tile t-${tone}" ${id === 'ws' ? 'data-ws' : `data-go="${id}"`}><span class="tart">${art}</span>${id === 'ws' && wsN ? `<i class="a-wsn">${wsN} new</i>` : ''}<b>${a}</b><small>${b2}</small><i class="go">${ICX.chev}</i></button>`).join('')}</div>
         </section>
         <article class="a-quiz" data-i data-stop="review">
           <div><span class="qi">${ICX.star}</span><b>Quiz Time</b><p>Play the review and win stars!</p><span class="a-mini-cta">Let's go ${ICX.next}</span></div>

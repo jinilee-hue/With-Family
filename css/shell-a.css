@@ -189,7 +189,7 @@ body.shell-a { background: #fff; }
 .a-story .sb { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
 .a-story b { font-weight: 900; font-size: 22px; }
 .a-story small { color: var(--soft); font-weight: 600; font-size: 15px; line-height: 1.4; min-height: 42px; }
-.a-story.is-lock .sa img { filter: grayscale(.8); opacity: .55; }
+.a-story.is-lock .sa img { filter: grayscale(.9) brightness(1.15) contrast(.72); }
 .a-story.is-lock .a-mini-cta { color: #a3a8b8; }
 
 /* ---------------------------------------------------------------- rewards */
@@ -686,3 +686,18 @@ body.phone-portrait .pg-steps b { font-size: 17.5px; margin-top: 6px; } body.pho
 body.phone-portrait .pg-q summary { min-height: 60px; font-size: 17px; padding: 10px 12px 10px 16px; }
 body.phone-portrait .pg-q summary i { width: 36px; height: 36px; }
 body.phone-portrait .pg-q p { font-size: 16.5px; }
+
+/* ---------------------------------------------------------------- Worksheets tile (2026-12-09): a 5th Let's Explore tile → worksheets.html */
+.a-tiles:has(.a-tile[data-ws]) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.a-tile.t-sky { background: #e3efff; }
+.tart .tw { position: absolute; right: 4px; top: -6px; height: 112px; width: auto; object-fit: contain; animation: bob 3.6s .3s ease-in-out infinite; }
+.tart .tws { position: absolute; left: 4px; top: 6px; width: 54px; height: 64px; border-radius: 12px; background: #fff; display: grid; place-items: center; color: #3c76db; box-shadow: 0 4px 12px rgba(0, 0, 0, .08); rotate: -6deg; }
+.tart .tws svg { width: 30px; height: 30px; }
+.a-wsn { position: absolute; left: 12px; top: 12px; z-index: 3; height: 26px; padding: 0 10px; border-radius: 13px; background: #ff5f7e; color: #fff; font-style: normal; font-weight: 900; font-size: 13px; line-height: 26px; box-shadow: 0 0 0 3px #fff; }
+.a-tile[data-ws] .tart .tws { left: 4px; top: 30px; }
+@media (max-aspect-ratio: 3/2) { .tart .tw { height: 140px; } }
+body.phone-portrait .a-tiles:has(.a-tile[data-ws]) { grid-template-columns: 1fr 1fr; }
+body.phone-portrait .a-tile[data-ws] { grid-column: 1 / -1; height: 130px; }
+body.phone-portrait .a-tile[data-ws] .tart { left: auto; right: 54px; width: 160px; height: 110px; }
+body.phone-portrait .a-tile[data-ws] .tart .tw { height: 118px; top: -4px; }
+body.phone-portrait .a-tile[data-ws] .tart .tws { top: 26px; left: 0; }

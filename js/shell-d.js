@@ -7,6 +7,11 @@
 import { lessons, stats, badges, featured, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS } from './goals.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
+import { newCount, wsHref } from './ws-data.js';
+// Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
+const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('d'); }, true);
+const wsBadge = () => { const n = newCount(); return n ? `<i class="ws-n">${n}</i>` : ''; };
 
 const root = document.getElementById('shell');
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -210,7 +215,7 @@ const backBtn = '<button class="d-back" data-go="home" aria-label="Back">' + IC.
 function TOP(v) {
   if (v === 'home') return `<div class="d-brand"><wf-brand kind="lock" size="40" word="23"></wf-brand></div>
     <nav class="d-chips" aria-label="Filter">${FILTERS.map(([k, t, ic]) => `<button class="d-chip${k === filter ? ' on' : ''}" data-filter="${k}">${ic}<span>${t}</span></button>`).join('')}</nav>
-    <div class="d-tr"><button class="d-pill" data-go="songs">${IC.note}<span>Songs</span></button>${kidChip()}${parBtn}</div>`;
+    <div class="d-tr"><button class="d-pill d-wst" data-ws aria-label="Worksheets">${WS_IC}<span>Worksheets</span>${wsBadge()}</button><button class="d-pill" data-go="songs">${IC.note}<span>Songs</span></button>${kidChip()}${parBtn}</div>`;
   if (v === 'songs') { const tabs = ['Alphabet Song', 'Dance with ABC', 'Chants', 'Letter Chants'];
     return `${backBtn}<h1 class="d-ttl">Songs</h1><nav class="d-chips" aria-label="Songs">${tabs.map(t => `<button class="d-chip${t === songTab ? ' on' : ''}" data-tab="${t}">${t === 'Chants' || t === 'Letter Chants' ? IC.mic : IC.note}<span>${t}</span></button>`).join('')}</nav>
     <div class="d-tr">${kidChip()}${parBtn}</div>`; }
@@ -242,7 +247,7 @@ const PAGES = {
         <div class="d-count">${ls.length > 1 ? `<div class="d-seg">${ls.map(x => `<button class="${x.n === l.n ? 'on' : ''}" data-lesson="${x.n}" aria-label="Lesson ${x.n}">${x.up}${x.letter}</button>`).join('')}</div>` : ''}
           <b id="dNow">01</b><span id="dAll">/ ${pad(list.length)}</span><i class="d-track"><i id="dThumb"></i></i></div>
         <div class="d-today"><small>TODAY</small>${today}</div>
-        <div class="d-nav"><button class="d-nbtn sq" data-go="path" aria-label="All steps" title="All steps">${IC.grid}</button>
+        <div class="d-nav"><button class="d-nbtn sq d-wsb" data-ws aria-label="Worksheets" title="Worksheets">${WS_IC}${wsBadge()}</button><button class="d-nbtn sq" data-go="path" aria-label="All steps" title="All steps">${IC.grid}</button>
           <button class="d-nbtn" id="dPrev" aria-label="Previous">${IC.left}<span>Prev</span></button><button class="d-nbtn" id="dNext" aria-label="Next"><span>Next</span>${IC.right}</button></div>
       </footer>
       <section class="d-detail" id="dDetail" hidden><div class="d-big" id="dBig"></div><div class="d-dright" id="dRight"></div></section>
@@ -373,11 +378,13 @@ let openAfter = -1;
 function rel(el) { const a = el.getBoundingClientRect(), c = root.querySelector('#dCanvas').getBoundingClientRect(), k = stageK();
   return { left: (a.left - c.left) / k, top: (a.top - c.top) / k, width: a.width / k, height: a.height / k }; }
 const setRect = (el, r) => { for (const p of ['left', 'top', 'width', 'height']) el.style[p] = r[p] + 'px'; };
+const DCOL = 600;
 function bigRect() {
   const cv = root.querySelector('#dCanvas'), W = cv.clientWidth, H = cv.clientHeight, pp = W < 520;
   if (pp) { const w = Math.min(W - 150, 250); return { left: (W - w) / 2, top: 150, width: w, height: w * 38 / 36 }; }
   const h = Math.min(H - 250, 470), w = h * 36 / 38;
-  return { left: 64, top: (H - h) / 2 + 40, width: w, height: h };
+  // the big card + the 600-wide info column sit centred as one group (user 2026-12-09: "콘텐츠가 왼쪽으로 쏠려 보이는데?")
+  return { left: Math.max(64, (W - (w + 56 + DCOL)) / 2), top: (H - h) / 2 + 40, width: w, height: h };
 }
 function openDetail(main, k) {
   if (openI >= 0 || busy) return;
@@ -406,10 +413,12 @@ function detailRight(o, c, l) {
   const tag = today >= 0 ? `<span class="d-dtag">${st === 'done' ? IC.check : ''}TODAY ${today + 1} / 3</span>` : `<span class="d-dtag">STEP ${pad(o.i + 1)} / ${pad(l.total)}</span>`;
   const btn = st === 'lock' ? `<span class="d-locked">${IC.lock}<b>Finish the steps before it</b></span>`
     : `<button class="d-play" data-start><i>${IC.play}</i>${st === 'done' ? 'PLAY AGAIN' : 'START'}</button>`;
-  return `<div class="d-dhead">${tag}<span class="d-dsec">${esc(n.sec || '')}</span></div>
-    <h2 class="d-dname">${esc(n.name)}</h2>
+  // every fact about the stop in ONE row on top (user 2026-12-09: "start버튼 옆에 정보들이 위에 정보영역이랑 합칠수는 없는거야? 너무 산재해"); START alone under the parts
+  const np = (n.parts || []).length;
+  return `<div class="d-dhead">${tag}<span class="d-dchip">Lesson ${l.n} · ${l.up}${l.letter}</span><span class="d-dchip">${IC.layers}${np} ${np === 1 ? 'part' : 'parts'}</span>${st === 'done' ? `<span class="d-dchip">${starRow(o.x.stars, 'sm')}</span>` : ''}</div>
+    <h2 class="d-dname">${esc(n.name)}</h2>${n.sec ? `<p class="d-dsec">${esc(n.sec)}</p>` : ''}
     <ol class="d-parts">${parts}</ol>
-    <div class="d-drow">${btn}<div class="d-dchips"><span>${IC.layers}${(n.parts || []).length} ${(n.parts || []).length === 1 ? 'part' : 'parts'}</span>${st === 'done' ? `<span>${starRow(o.x.stars, 'sm')}</span>` : ''}<span>Lesson ${l.n} · ${l.up}${l.letter}</span></div></div>`;
+    <div class="d-drow">${btn}</div>`;
 }
 function closeDetail() {
   if (openI < 0 || busy) return;

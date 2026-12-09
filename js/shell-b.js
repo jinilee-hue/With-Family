@@ -7,6 +7,11 @@
 import { lessons, stats, badges, featured, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS } from './goals.js';
 import { GUIDE_SLIDES, DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
+import { newCount, wsHref } from './ws-data.js';
+
+// Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
+const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('b'); }, true);
 
 const root = document.getElementById('shell');
 const COLS = ['#ff5c8a', '#3fbf7f', '#4a8cf0', '#f39a2b', '#f2bd00', '#a66cf0', '#22b0a0', '#ff6b5c'];
@@ -194,11 +199,12 @@ const PAGES = {
       <header class="b-hello" data-i>
         <span class="b-av lg" style="--bg:${b.bg}"><img src="${b.img}" alt=""></span>
         <div><small>Hello</small><b>${esc(l?.name || 'friend')}</b></div>
-        <div class="b-tools"><span class="b-pill-s">${LINE.star}<b>${s.stars}</b></span><span class="b-pill-s">${LINE.flame}<b>${s.streak}</b></span>
+        <div class="b-tools"><button class="b-pill-s b-wsp" data-ws aria-label="Worksheets">${WS_IC}<b>Worksheets</b>${newCount() ? `<i class="b-wsn">${newCount()}</i>` : ''}</button><span class="b-pill-s">${LINE.star}<b>${s.stars}</b></span><span class="b-pill-s">${LINE.flame}<b>${s.streak}</b></span>
           <button class="b-icon b-par" data-parents aria-label="For parents" title="For parents">${PARENT}</button>
           <button class="b-icon" data-menu aria-label="Menu">${LINE.menu}</button></div>
       </header>
-      <div class="b-tiles">${today}${T.map(([id, a, sub, art]) => `<button class="b-tile" data-i data-tile="${id}"><span class="b-tart">${art}</span><b>${a}</b><small>${sub}</small></button>`).join('')}</div>
+      <div class="b-tiles">${today}${T.map(([id, a, sub, art]) => `<button class="b-tile" data-i data-tile="${id}"><span class="b-tart">${art}</span><b>${a}</b><small>${sub}</small></button>`).join('')}
+        <button class="b-tile b-wst" data-i data-ws><span class="b-tart"><span class="b-wsart">${WS_IC}</span></span><b>Worksheets</b><small>(${newCount() ? `${newCount()} new` : 'from Ms. Kim'})</small>${newCount() ? `<i class="b-wsn">${newCount()}</i>` : ''}</button></div>
     </section>`;
   },
   letters() {

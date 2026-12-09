@@ -26,6 +26,15 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
 - 레퍼런스: `~/.cache/agent-scratch/phonics-path/refs/` (경쟁 앱 22 + 핀터레스트 24, `notes.md`). v2 기준 = pin_clay-island-path ·
   pin_pastel-hill-path-landscape · pin_clay-boardgame-path (3D 점토 정원, 위에서 본 ¾ 시점, 파스텔 무광)
 
+- **12/9 공통 학습 화면 개편** (시안 `mock/task.html`, 사용자 선택 A + "왼쪽에 튜터가 있는건 b로"):
+  - 공통 과제 영역 `.guide.task#task` = 타타 · 학습 과정 칩(`#tkKind` Song/Chant/Learn/Story/Check/Game) · 칸 이름 · 몇 번째 · 제목 · 지시문(아래 도움말 합침) · 다시 듣기.
+    A·B·E = 위 정보 한 블록 두 줄(`.ltbg`, learn.css "ONE compact top block"), C·D·F = `body.tk-card` 왼쪽 과제 카드. 폰 세로는 둘 다 위 카드.
+  - 찬트·노래 영상과 게임은 풀화면(`#lesson[data-mode="frame"]`, fitStages가 무대를 창 크기로) + 얇은 위 띠(닫기 · 칩 · 이름 · 버전 · 학부모 · Next).
+  - 정답/오답 표시는 활동 가운데 잠깐(약 1.6초) 떴다 사라짐, 칭찬 말·목소리는 칸마다 첫 정답 한 번, Blend It은 맞히면 보기 줄 접힘.
+  - 전구(힌트)는 정답에 노란 테두리(`#lesson #area .hint`), 맞히면 전구·다시 버튼 숨김. 별 없는 칸은 별 자리 없음.
+- **워크시트** `worksheets.html?from=X&lesson=N` (`js/worksheets.js`, `js/ws-data.js`, `css/worksheets.css`): 선생님이 보낸 아이별 워크시트(가짜 배정)를
+  앱에서 손가락으로 풀고 채점 · 저장(`pp.ws.<learnerId>`), 인쇄는 보조(A4 가로). 여섯 시안 홈에 메뉴 + 새 장 수.
+
 ## Lesson Plan → 칸 (`js/plan.js`, `tools/build_plan.py`)
 - 원본: `data/constella/FP.K.U1L1.flow.json` (백오피스 `/api/v1/content/lessons/FP.K.U1L1/flow`, 로그인 필요 — 받는 법 `tools/fetch_plan.md`).
   콘텐츠는 제목으로 찾아 넣고, 없으면 빌드가 멈춘다. 썸네일은 `assets/thumbs/`로 받아 둔다.

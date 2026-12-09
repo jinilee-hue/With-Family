@@ -8,6 +8,11 @@
 import { lessons, stats, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS } from './goals.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
+import { newCount, wsHref } from './ws-data.js';
+// Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
+const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('f'); }, true);
+const wsBadge = () => { const n = newCount(); return n ? `<i class="ws-n">${n}</i>` : ''; };
 
 const root = document.getElementById('shell');
 const qs = new URLSearchParams(location.search);
@@ -235,7 +240,7 @@ const VIEWS = {
       <header class="f-top" data-i>
         <div class="f-left"><button class="f-kchip" data-act="switch" aria-label="Switch learner">${kavatar()}<b>${esc(who())}</b><span class="f-ksw">${ICX.swap}</span></button>
           <button class="f-pill f-lpill" data-go="path"><span class="f-ltile">${l.up}${l.letter}</span><span class="f-lt"><b>Lesson ${l.n}</b><small>${l.done} / ${l.total} stops</small></span></button></div>
-        <div class="f-right">${starPill(s)}${parentPill()}</div>
+        <div class="f-right"><button class="f-pill f-ppill f-wsp" data-ws aria-label="Worksheets">${WS_IC}<span>Worksheets</span>${wsBadge()}</button>${starPill(s)}${parentPill()}</div>
       </header>
       <div class="f-hgrid">
         <article class="f-cd f-me ch-${bk()}" data-i data-go="me">

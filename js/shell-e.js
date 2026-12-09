@@ -9,6 +9,11 @@
 import { lessons, stats, badges, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS } from './goals.js';
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
+import { newCount, wsHref } from './ws-data.js';
+// Worksheets (user 2026-12-09: "홈에 워크시트도 볼수있는 메뉴가 있어야하는데"): the teacher's sheets for this learner → worksheets.html
+const WS_IC = '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-ws]'); if (!t) return; e.preventDefault(); e.stopPropagation(); location.href = wsHref('e'); }, true);
+const wsBadge = () => { const n = newCount(); return n ? `<i class="ws-n">${n}</i>` : ''; };
 
 const root = document.getElementById('shell');
 const qs = new URLSearchParams(location.search);
@@ -134,7 +139,7 @@ window.SHELL = {
         <header class="e-top">
           <button class="e-brand" data-go="home" aria-label="With Family">${brand(42, 22)}</button>
           <nav class="e-tabs" id="etabs">${[['home', 'Home', 'home'], ['path', 'Stages', 'grid'], ['songs', 'Songs', 'note'], ['games', 'Games', 'game']]
-            .map(([id, lab, ic]) => `<button class="e-tab" data-go="${id}">${I(ic)}<span>${lab}</span></button>`).join('')}</nav>
+            .map(([id, lab, ic]) => `<button class="e-tab" data-go="${id}">${I(ic)}<span>${lab}</span></button>`).join('')}<button class="e-tab e-ws" data-ws>${WS_IC}<span>Worksheets</span><b class="ewsn"></b></button></nav>
           <div class="e-tr">
             <span class="e-pill star" id="estars"></span>
             <button class="e-ibtn" id="esnd" aria-label="Sound"></button>
@@ -144,7 +149,7 @@ window.SHELL = {
         </header>
         <main class="e-main" id="emain"></main>
         <nav class="e-bnav" id="ebnav">${[['home', 'Home', 'home'], ['path', 'Stages', 'grid'], ['songs', 'Songs', 'note'], ['games', 'Games', 'game'], ['me', 'Me', 'user']]
-          .map(([id, lab, ic]) => `<button class="e-bt" data-go="${id}">${I(ic)}<span>${lab}</span></button>`).join('')}</nav>
+          .map(([id, lab, ic]) => `<button class="e-bt" data-go="${id}">${I(ic)}<span>${lab}</span></button>`).join('')}<button class="e-bt e-ws" data-ws aria-label="Worksheets">${WS_IC}<span>Sheets</span><b class="ewsn"></b></button></nav>
       </div>
     </div>`;
     root.querySelectorAll('.e-top [data-go], #ebnav [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
@@ -192,6 +197,7 @@ const songLabel = o => o.k === 'letterChants' ? o.x.label.replace('-', ' · ') :
 function render() {
   const main = root.querySelector('#emain'); if (!main) return;
   root.querySelectorAll('.e-tab, .e-bt').forEach(b => b.classList.toggle('on', b.dataset.go === page));
+  root.querySelectorAll('.ewsn').forEach(x => { x.innerHTML = wsBadge(); });
   const m = me();
   root.querySelector('#eme').innerHTML = ava(m, 'sm');
   root.querySelector('#estars').innerHTML = `${LINE.star}<b>${stats(api).stars}</b>`;
