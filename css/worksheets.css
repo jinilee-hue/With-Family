@@ -3,14 +3,15 @@
    Sheet = a 1122 × 793 px page (A4 landscape) in Nunito, scaled to fit; `.flow` = the same markup in one column for phones. */
 @font-face { font-family: 'Nunito'; src: url('../assets/fonts/Nunito.woff2') format('woff2'); font-weight: 200 1000; }
 :root {
-  --acc: #ff7a2e; --acc-ink: #fff;
+  --acc: #ff7a2e; --acc-ink: #fff; --acc-l: #fff0e0; --acc-d: #e06a10;   /* light tint + deep text of the concept colour — no yellow + brown (user 2026-12-09) */
   --ink: #26293b; --ink2: #5b6178; --soft: #8b91a7; --line: #e6e8f0; --chip: #f2f3f8; --page: #f4f5f9;
-  --go: #2db37a; --go-l: #e3f6ec; --again: #f0a12c; --again-l: #fff4e0;
+  --go: #2db37a; --go-l: #e3f6ec; --again: var(--acc); --again-l: var(--acc-l);
   --kc: #8c7bff; --kl: #f1eeff;
   --ko: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; --kid: 'Nunito', 'Baloo 2', system-ui, sans-serif;
 }
-body[data-from="a"] { --acc: #14a39a; } body[data-from="b"] { --acc: #e0852f; } body[data-from="c"] { --acc: #7b68f0; }
-body[data-from="d"] { --acc: #1c2032; } body[data-from="e"] { --acc: #a542f0; } body[data-from="f"] { --acc: #138577; }
+body[data-from="a"] { --acc: #14a39a; --acc-l: #e0f5f2; --acc-d: #0f7d75; } body[data-from="b"] { --acc: #e0852f; --acc-l: #fff0e0; --acc-d: #e06a10; }
+body[data-from="c"] { --acc: #7b68f0; --acc-l: #efeaff; --acc-d: #4a31b8; } body[data-from="d"] { --acc: #1c2032; --acc-l: #efebff; --acc-d: #5a3fd6; }
+body[data-from="e"] { --acc: #a542f0; --acc-l: #f3eaff; --acc-d: #7a2fe6; } body[data-from="f"] { --acc: #138577; --acc-l: #e1f6f2; --acc-d: #0e6a5f; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--ko); -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
@@ -43,7 +44,7 @@ svg.st { fill: #d9dce6; stroke: none; }
 .from { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink2); }
 .from svg { width: 18px; height: 18px; }
 .cls-h h2 { margin: 4px 0 0; font: 900 26px/1.1 var(--kid); letter-spacing: -.01em; }
-.due { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 19px; background: #fff4e0; color: #a86400; font-weight: 700; font-size: 14px; }
+.due { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 19px; background: var(--acc-l); color: var(--acc-d); font-weight: 700; font-size: 14px; }
 .due svg { width: 18px; height: 18px; }
 .prog { display: flex; flex-direction: column; gap: 6px; min-width: 130px; font-size: 14px; color: var(--ink2); }
 .prog b { color: var(--ink); font-size: 16px; }
@@ -55,7 +56,7 @@ svg.st { fill: #d9dce6; stroke: none; }
 .pv { position: relative; display: block; cursor: pointer; width: 100%; aspect-ratio: 1122 / 793; overflow: hidden; background: #f6f7fb; border-bottom: 1.5px solid var(--line); }
 .pv-in { position: absolute; left: 0; top: 0; width: 1122px; height: 793px; transform: scale(var(--pk, .27)); transform-origin: 0 0; pointer-events: none; }
 .stc { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 11px; border-radius: 14px; font-size: 13px; font-weight: 800; background: var(--acc); color: var(--acc-ink); }
-.st-doing .stc { background: #ffb42e; color: #4a2c00; } .st-done .stc { background: var(--go); color: #fff; }
+.st-doing .stc { background: var(--acc-l); color: var(--acc-d); } .st-done .stc { background: var(--go); color: #fff; }
 .stc .mini { display: inline-flex; } .stc .mini svg { width: 15px; height: 15px; } .stc .mini .on svg { fill: #ffe066; }
 .stc .mini i { display: flex; }
 .cb { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -98,7 +99,7 @@ body[data-view="sheet"] #app { height: 100%; display: grid; grid-template-rows: 
   position: relative; width: 1122px; height: 793px; background: #fff; display: flex; flex-direction: column; padding: 34px 44px 18px; font-family: var(--kid); color: var(--ink); overflow: hidden; }
 .sheet::before { content: ''; position: absolute; inset: 14px; border: 2px solid #eceef5; border-radius: 28px; pointer-events: none; }
 .k-trace { --kc: #8c6cf5; --kl: #f2eeff; } .k-circle { --kc: #ff5f8f; --kl: #ffeef3; } .k-match { --kc: #3f8cf2; --kl: #eaf3ff; }
-.k-first { --kc: #e89b00; --kl: #fff5dc; } .k-read { --kc: #23a86e; --kl: #e6f7ee; } .k-hunt { --kc: #ff7a3d; --kl: #fff0e6; }
+.k-first { --kc: var(--acc); --kl: var(--acc-l); } .k-read { --kc: #23a86e; --kl: #e6f7ee; } .k-hunt { --kc: #ff7a3d; --kl: #fff0e6; }
 .sh-h { position: relative; display: flex; align-items: flex-start; gap: 20px; min-height: 120px; padding: 6px 150px 0 10px; }
 .sh-tt { min-width: 0; }
 .sh-chip { display: inline-flex; height: 30px; padding: 0 13px; align-items: center; border-radius: 15px; background: var(--kl); color: var(--kc); font-weight: 900; font-size: 15px; }

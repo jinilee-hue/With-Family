@@ -246,8 +246,9 @@ function renderList() {
   <main class="list">
     <div class="intro"><h1>${IC.sheet}선생님이 보낸 워크시트</h1>
       <p>수업에서 배운 내용으로 <b>${esc(learner.name)}</b>에게 맞춰 보낸 워크시트예요. 화면에서 손가락으로 바로 하고, 종이로 뽑아서도 할 수 있어요.</p></div>
-    <nav class="lchips lp-row">${lessonButton(c.n, { info: wsInfo(p) })}${(() => { const n = classSheets(c).filter(s => statusOf(p, s.id) === 'new').length; return n ? `<span class="lnew">${n} new</span>` : ''; })()}
-      ${CLASSES.filter(cl => cl.n !== c.n && classSheets(cl).some(s => statusOf(p, s.id) === 'new')).map(cl => `<button class="lother" data-n="${cl.n}">Lesson ${cl.n} · ${cl.title}<i>${classSheets(cl).filter(s => statusOf(p, s.id) === 'new').length} new</i></button>`).join('')}</nav>
+    <nav class="lchips" aria-label="수업">${CLASSES.filter(cl => classSheets(cl).length).map(cl => {   // one consistent tab per class (user 2026-12-09: "위에 탭이 이상해")
+      const nn = classSheets(cl).filter(s => statusOf(p, s.id) === 'new').length;
+      return `<button class="lchip${cl.n === c.n ? ' on' : ''}" data-n="${cl.n}"><b>${esc(cl.title)}</b><span>Lesson ${cl.n}<small>${cl.date}(${cl.day}) 수업</small></span>${nn ? `<i>${nn} new</i>` : ''}</button>`; }).join('')}</nav>
     <section class="cls">
       <div class="cls-h">
         <div class="cls-t"><span class="from">${IC.user}From ${TEACHER} · ${c.date}(${c.day}) 수업</span><h2>Lesson ${c.n} · ${c.title}</h2></div>
