@@ -62,13 +62,14 @@
 .d-count { display: flex; align-items: center; gap: 8px; }
 .d-count b { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .d-count > span { font-size: 18px; color: var(--d-soft); font-weight: 500; }
-.d-track { position: relative; display: block; width: 130px; height: 4px; border-radius: 4px; background: var(--d-line); margin-left: 14px; overflow: hidden; }
+.d-count > span, .d-count b { white-space: nowrap; flex: none; }   /* "05 / 18" never breaks onto two lines beside the lesson button */
+.d-track { position: relative; display: block; width: 90px; flex: none; height: 4px; border-radius: 4px; background: var(--d-line); margin-left: 14px; overflow: hidden; }
 .d-track > i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--d-ink); }
 .d-track.wide { width: 220px; margin: 0; }
 .d-seg { display: flex; gap: 3px; padding: 4px; background: var(--d-chip); border-radius: 26px; margin-right: 14px; }
 .d-seg button { height: 44px; min-width: 52px; padding: 0 12px; border-radius: 22px; font-size: 17px; font-weight: 800; color: var(--d-soft); }
 .d-seg button.on { background: #fff; color: var(--d-ink); box-shadow: 0 3px 10px var(--d-shade); }
-.d-today { display: flex; align-items: center; gap: 9px; }
+.d-today { display: flex; align-items: center; gap: 9px; margin-left: 18px; }   /* air between the counter track and TODAY */
 .d-today > small { font-size: 13px; font-weight: 600; letter-spacing: .22em; color: var(--d-soft); margin-right: 6px; text-transform: uppercase; }
 .d-songs .d-today > small { letter-spacing: .06em; text-transform: none; font-size: 15px; }
 .d-join { display: block; width: 20px; height: 3px; border-radius: 3px; background: var(--d-line); }
@@ -400,3 +401,10 @@
 .d-count .d-lpb { margin-right: 14px; }
 .d-plch:has(.d-lpb) { padding: 0; background: none; }
 .dstage.pp .d-count .d-lpb { margin-right: 6px; }
+
+/* ================================================================ 화면 색 (parent setting, js/bgpick.js + css/bgpick.css, 2026-12-09):
+   the shell ground follows <html data-bgp>; learning screens are not touched (they stay white) */
+/* D: the rounded canvas takes the ground (like F's flat room), the page around it a deeper shade; chips on the canvas turn into a light tint of it */
+html[data-bgp] body.skin-d { --d-bg: var(--bgp-page); --d-canvas: var(--bgp); }
+html[data-bgp] body.skin-d .d-canvas { --d-chip: color-mix(in srgb, #fff 68%, var(--bgp)); }
+html[data-bgp] body.skin-d #dSheet { --d-chip: #f2f4f8; }   /* the white parent panel keeps its neutral chips */

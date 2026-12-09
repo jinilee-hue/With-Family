@@ -7,6 +7,7 @@
 import { lessons, stats, badges, featured, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports, RI } from './report.js';
+import { mountBg } from './bgpick.js';   // 화면 색 (parent setting)
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 import { lessonButton, mountLessonPick, infoFromApi } from './lessonpick.js';
@@ -219,7 +220,7 @@ const backBtn = '<button class="d-back" data-go="home" aria-label="Back">' + IC.
 function TOP(v) {
   if (v === 'home') return `<div class="d-brand"><wf-brand kind="lock" size="40" word="23"></wf-brand></div>
     <nav class="d-chips" aria-label="Filter">${FILTERS.map(([k, t, ic]) => `<button class="d-chip${k === filter ? ' on' : ''}" data-filter="${k}">${ic}<span>${t}</span></button>`).join('')}</nav>
-    <div class="d-tr"><button class="d-pill d-wst" data-ws aria-label="Worksheets">${WS_IC}<span>Worksheets</span>${wsBadge()}</button><button class="d-pill" data-go="songs">${IC.note}<span>Songs</span></button>${kidChip()}${parBtn}</div>`;
+    <div class="d-tr"><button class="d-pill d-wst" data-ws aria-label="Worksheets">${WS_IC}<span>Worksheets</span>${wsBadge()}</button>${kidChip()}${parBtn}</div>`;   // Songs merged into the Chant chip (user 2026-12-09: "하나로 합쳐")
   if (v === 'songs') { const tabs = ['Alphabet Song', 'Dance with ABC', 'Chants', 'Letter Chants'];
     return `${backBtn}<h1 class="d-ttl">Songs</h1><nav class="d-chips" aria-label="Songs">${tabs.map(t => `<button class="d-chip${t === songTab ? ' on' : ''}" data-tab="${t}">${t === 'Chants' || t === 'Letter Chants' ? IC.mic : IC.note}<span>${t}</span></button>`).join('')}</nav>
     <div class="d-tr">${kidChip()}${parBtn}</div>`; }
@@ -436,7 +437,7 @@ function closeDetail() {
 }
 
 // ---------------------------------------------------------------- parent center (PF A: a centred white panel with tabs)
-const PTABS = [['report', RI.report, '리포트'], ['goals', IC.target, '학습 목표'], ['flow', IC.list, '학습 흐름'], ['week', IC.calendar, '이번 주'], ['help', IC.bulb, '도와주는 법'], ['guide', IC.book, '사용 가이드'], ['faq', IC.help, '자주 묻는 질문']];
+const PTABS = [['report', RI.report, '리포트'], ['goals', IC.target, '학습 목표'], ['flow', IC.list, '학습 흐름'], ['week', IC.calendar, '이번 주'], ['help', IC.bulb, '도와주는 법'], ['guide', IC.book, '사용 가이드'], ['faq', IC.help, '자주 묻는 질문'], ['settings', LINE.gear, '설정']];
 function sheet(on) {
   const sc = root.querySelector('#dScrim'), sh = root.querySelector('#dSheet');
   sc.hidden = !on; sh.hidden = !on; root.querySelector('#dCanvas').classList.toggle('is-sheet', on);
@@ -459,6 +460,7 @@ function setTab(t, first) {
   sh.querySelector(`[data-ptab="${ptab}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   pb.innerHTML = PT[ptab](); pb.scrollTop = 0;
   if (ptab === 'report') mountReports(pb, api, L3().n, { switch: false });
+  if (ptab === 'settings') mountBg(pb, 'd', { tap: () => api.A.sfx.tap() });
   if (!first) { pb.classList.remove('swap'); void pb.offsetWidth; pb.classList.add('swap'); }
   pb.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.sfx.tap(); api.A.say(b.dataset.say); });
   pb.querySelectorAll('[data-stop3]').forEach(b => b.onclick = () => { const x = L3().stops[+b.dataset.stop3]; lessonN = L3().n; api.A.unlock(); api.A.sfx.tap(); page = 'home'; sheet(false); api.startLesson(x.it); });
@@ -471,6 +473,7 @@ const curOf = l => l.cur || l.stops.find(x => x.st !== 'done') || l.stops[l.stop
 const miniFace = (x, i, l) => { const c = stopCard(x, i, l.stops); return `<span class="d-mface" style="--c:${c.col}"><img class="${c.obj ? 'obj' : 'ph'}" src="${c.art}" alt="" loading="lazy"></span>`; };
 const PT = {
   report() { return '<div class="d-rp" data-rp></div>'; },
+  settings() { return '<div class="d-set" data-bgp-ui></div>'; },
   goals() {
     const l = L3(), LG = LGo(), s = stats(api), byId = Object.fromEntries(l.stops.map(x => [x.it.n.id, x])), weak = [...new Set(api.S.weak || [])].slice(0, 8);
     const goals = LG.goals.map((g, i) => { const ids = (GOAL_STOPS[l.n] || [])[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';

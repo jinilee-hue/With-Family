@@ -708,3 +708,7 @@ body.phone-portrait .ap-chips.ap-lp { display: flex; }
 body.phone-portrait .ap-chips.ap-lp .lp-btn { flex: 1 1 auto; }
 body.phone-portrait .pp-head .a-fchips.a-lp .lp-btn { width: 100%; }
 body.phone-land .ap-chips.ap-lp .lp-btn, body.phone-land .ap-chips.ap-lp .lp-today { height: 64px; }
+
+/* ================================================================ 화면 색 (parent setting, js/bgpick.js + css/bgpick.css, 2026-12-09):
+   the shell ground follows <html data-bgp>; learning screens are not touched (they stay white) */
+html[data-bgp] body.shell-a, html[data-bgp] body.shell-a .a-app { background: var(--bgp); }

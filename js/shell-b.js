@@ -7,6 +7,7 @@
 import { lessons, stats, badges, featured, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports } from './report.js';
+import { mountBg } from './bgpick.js';   // 화면 색 (parent setting)
 import { GUIDE_SLIDES, DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
@@ -301,6 +302,7 @@ const PAGES = {
       <button class="b-gjump b-gjump-p" data-gjump data-i>${LINE.book}<span>사용 가이드 · 앱은 이렇게 써요</span>${LINE.next}</button>
       <div class="b-plchips" data-i>${chipsL}</div>
       <div class="b-rp" data-i data-rp></div>
+      <div class="b-bgp" data-i data-bgp-ui></div>
       <div class="b-pgrid">
         <article class="b-pcard b-pgoal" data-i>
           <small class="b-pover">Lesson ${L3.n} · ${L3.up}${L3.letter} · 이번 레슨 목표</small><h2>${esc(LG.title)}</h2><p>${esc(LG.summary)}</p>
@@ -358,6 +360,7 @@ LINE.lock = LINE.lock || LOCKI;
 const AFTER = {
   parents(main) {
     mountReports(main, api, (lessons(api).find(x => x.n === pLesson && x.open) || { n: 3 }).n, { switch: false });
+    mountBg(main, 'b', { tap: () => api.A.sfx.tap() });
     // the four parts pop in, one by one, the first time they scroll into view
     const df = main.querySelector('.b-dayflow'), box = main.querySelector('.b-list');
     if (!df || !('IntersectionObserver' in window)) return;

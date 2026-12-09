@@ -5,6 +5,7 @@
 import { lessons, stats, featured, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports } from './report.js';
+import { mountBg } from './bgpick.js';   // 화면 색 (parent setting)
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
@@ -311,6 +312,7 @@ const VIEWS = {
         <button class="a-ghost pp-gbtn" data-guide-jump>${ICX.help}<span>사용 가이드</span></button>
         <div class="a-fchips a-lp">${lessonButton(l.n, { info: infoFromApi(api) })}</div></header>
       <div class="pp-report" data-i data-rp></div>
+      <div class="pp-bg" data-i data-bgp-ui></div>
       <div class="pp-row1">
         <article class="pp-goal" data-i><small class="pp-k">이번 레슨의 목표</small><h2>${G.title}</h2><p>${G.summary}</p><ol class="pp-goals">${goals}</ol></article>
         <article class="pp-prog" data-i><small class="pp-k">진도</small>
@@ -364,6 +366,7 @@ function guidePart() {
 const AFTER = {
   parents(main) {
     mountReports(main, api, (lessons(api).find(x => x.n === lessonN && x.open) || { n: 3 }).n, { switch: false });
+    mountBg(main, 'a', { tap: () => api.A.sfx.tap() });
     if (!toGuide) return; toGuide = false;
     requestAnimationFrame(() => main.querySelector('#ppGuide')?.scrollIntoView({ block: 'start' }));
   },

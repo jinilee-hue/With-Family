@@ -575,3 +575,12 @@ body.phone-portrait .e-bt.e-ws .ws-n { right: 6px; top: 2px; }
 .e-sw.e-lpw .lp-btn.compact { height: 42px; padding: 0 9px 0 4px; } .e-sw.e-lpw .lp-btn.compact .lp-gl { width: 34px; height: 34px; font-size: 15px; }
 body.phone-land .e-sw.e-lpw .lp-btn { height: 60px; } body.phone-land .e-sw.e-lpw .lp-btn.compact { height: 52px; }
 body.phone-portrait .e-ph .e-sw.e-lpw { display: flex; margin-left: auto; }
+
+/* ================================================================ 화면 색 (parent setting, js/bgpick.js + css/bgpick.css, 2026-12-09):
+   the shell ground follows <html data-bgp>; learning screens are not touched (they stay white) */
+html[data-bgp] body.shell-e { background: var(--bgp-deep); }
+html[data-bgp] body.shell-e .e-app { --bg0: var(--bgp-deep); --bg1: var(--bgp); }
+/* the drifting neon orbs take the picked ground's hue, or they hide it */
+html[data-bgp] body.shell-e .e-bg .o1 { background: var(--bgp-hi); opacity: .75; }
+html[data-bgp] body.shell-e .e-bg .o2 { background: var(--bgp-3); opacity: .5; }
+html[data-bgp] body.shell-e .e-bg .o3 { background: var(--bgp-soft); opacity: .12; }

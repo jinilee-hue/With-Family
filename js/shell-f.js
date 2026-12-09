@@ -8,6 +8,7 @@
 import { lessons, stats, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports, RI } from './report.js';
+import { mountBg } from './bgpick.js';   // 화면 색 (parent setting)
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
@@ -345,7 +346,7 @@ const VIEWS = {
   },
   parents() {
     const ls = lessons(api), l = curLesson(), G = LESSON_GOALS[l.n] || LESSON_GOALS[3];
-    const TABS = [['report', '리포트', RI.report], ['goals', '학습 목표', ICX.target], ['flow', '학습 흐름', ICX.list], ['week', '이번 주', ICX.calendar], ['help', '도와주는 법', ICX.heart], ['guide', '사용 가이드', ICX.book], ['faq', '자주 묻는 질문', ICX.help]];
+    const TABS = [['report', '리포트', RI.report], ['goals', '학습 목표', ICX.target], ['flow', '학습 흐름', ICX.list], ['week', '이번 주', ICX.calendar], ['help', '도와주는 법', ICX.heart], ['guide', '사용 가이드', ICX.book], ['faq', '자주 묻는 질문', ICX.help], ['settings', '설정', LINE.gear]];
     if (!TABS.some(t => t[0] === ptab)) ptab = 'report';
     return `<section class="f-parents">
       <div class="f-behind" inert aria-hidden="true">${VIEWS.home()}</div><div class="f-dim"></div>
@@ -373,6 +374,7 @@ function detail(l, x) {
 // ---------------------------------------------------------------- parent center tabs (Korean)
 const PTAB = {
   report() { return '<div class="f-rp" data-rp></div>'; },
+  settings() { return '<div class="f-set" data-bgp-ui></div>'; },
   goals(l, G) {
     const s = stats(api), pct = Math.round(100 * l.done / l.total), C = 2 * Math.PI * 46, doneId = id => !!api.S.done[`L${l.n}.${id}`], map = GOAL_STOPS[l.n] || [];
     const goals = G.goals.map((g, i) => {
@@ -436,7 +438,7 @@ const PTAB = {
 
 // ---------------------------------------------------------------- after render (motion only at these moments)
 const AFTER = {
-  parents(main) { mountReports(main, api, curLesson().n, { switch: false }); },
+  parents(main) { mountReports(main, api, curLesson().n, { switch: false }); mountBg(main, 'f', { tap: () => api.A.sfx.tap() }); },
   home(main) {
     if (!pending) return;
     const key = pending; pending = null;

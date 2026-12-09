@@ -9,6 +9,7 @@
 import { lessons, stats, badges, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports, RI } from './report.js';
+import { mountBg } from './bgpick.js';   // 화면 색 (parent setting)
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 import { lessonButton, mountLessonPick, infoFromApi } from './lessonpick.js';
@@ -333,7 +334,7 @@ const VIEW = {
   // ---- PARENTS: PF B parent center — a dark modal with a left sidebar over the dimmed arcade
   parents() {
     const m = me(), l = focusLesson();
-    const MENU = [['report', '리포트', 'report'], ['goals', '학습 목표', 'target'], ['flow', '학습 흐름', 'route'], ['week', '이번 주', 'week'], ['help', '도와주는 법', 'bulb'], ['words', '낱말 · 문장', 'words'], ['prog', '진행', 'chart'], ['guide', '사용 가이드', 'guide'], ['faq', '자주 묻는 질문', 'faq']];
+    const MENU = [['report', '리포트', 'report'], ['goals', '학습 목표', 'target'], ['flow', '학습 흐름', 'route'], ['week', '이번 주', 'week'], ['help', '도와주는 법', 'bulb'], ['words', '낱말 · 문장', 'words'], ['prog', '진행', 'chart'], ['guide', '사용 가이드', 'guide'], ['faq', '자주 묻는 질문', 'faq'], ['settings', '설정', 'gear']];
     return `<section class="e-page e-parents">
       <div class="e-under" aria-hidden="true">${VIEW.home()}</div>
       <div class="e-modal" data-i>
@@ -356,6 +357,7 @@ const lswitch = (l, compact = false) => `<div class="e-sw e-lpw">${lessonButton(
 // the parent panels (Korean)
 const PANEL = {
   report() { return '<div class="e-rp" data-rp></div>'; },
+  settings() { return '<div class="e-set" data-bgp-ui></div>'; },
   goals(l) {
     const LG = LESSON_GOALS[l.n] || { summary: '', goals: [] }, done = new Set(l.stops.filter(x => x.st === 'done').map(x => x.it.n.id));
     const MAP = GOAL_STOPS[l.n] || [];   // the shared goal → stops map (js/goals.js)
@@ -441,14 +443,14 @@ const AFTER = {
     })();
   },
   parents(main) {
-    mountReports(main, api, focusLesson().n, { switch: false });
+    mountReports(main, api, focusLesson().n, { switch: false }); mountBg(main, 'e', { dark: true, tap: () => api.A.sfx.tap() });
     main.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => {
       api.A.sfx.tap(); ptab = b.dataset.ptab;
       main.querySelectorAll('[data-ptab]').forEach(x => x.classList.toggle('on', x === b));
       const l = focusLesson(), pc = main.querySelector('#epcont');
       pc.innerHTML = PANEL[ptab](l); pc.scrollTop = 0; pc.classList.remove('in'); void pc.offsetWidth; pc.classList.add('in');
       main.querySelector('.e-ph h2').textContent = b.querySelector('span').textContent;
-      bind(pc); mountReports(pc, api, l.n, { switch: false });
+      bind(pc); mountReports(pc, api, l.n, { switch: false }); mountBg(pc, 'e', { dark: true, tap: () => api.A.sfx.tap() });
     });
   },
 };

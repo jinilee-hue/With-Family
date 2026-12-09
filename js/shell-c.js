@@ -6,6 +6,7 @@
 import { lessons, stats, badges, esc, LINE, stopArt } from './shell-common.js';
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports } from './report.js';
+import { mountBg } from './bgpick.js';   // 화면 색 (parent setting)
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 import { lessonButton, todayPill, mountLessonPick, infoFromApi } from './lessonpick.js';
@@ -190,6 +191,7 @@ const VIEW = {
     return `<section class="c-page c-parents">
       ${head('For parents', `Lesson ${l.n} · ${LG.title || l.up + l.letter}`, `<button class="p-back" data-go="home" aria-label="Back to the map">${LINE.back}<span>Map</span></button><div class="c-lp">${lessonButton(l.n, { info: infoFromApi(api) })}</div>`)}
       <div class="p-rp" data-i data-rp></div>
+      <div class="p-bgp" data-i data-bgp-ui></div>
       <div class="p-grid">
         <div class="p-col">
           <article class="p-card p-goals" data-i><h4>이번 레슨 목표</h4><p class="sum">${LG.summary}</p>
@@ -418,7 +420,7 @@ function bind(main) {
   main.querySelectorAll('[data-say]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.say(el.dataset.say); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); });
   if (page === 'parents') main.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => { api.A.sfx.tap(); lessonN = +b.dataset.lesson; render(); });
   mountLessonPick(main, api, { current: focusLesson().n, onPick: n => { lessonN = n; justKey = null; render(); } });
-  if (page === 'parents') mountReports(main, api, focusLesson().n, { switch: false });
+  if (page === 'parents') { mountReports(main, api, focusLesson().n, { switch: false }); mountBg(main, 'c', { tap: () => api.A.sfx.tap() }); }
   main.querySelectorAll('[data-play]').forEach(el => el.onclick = () => {
     const [k, i] = el.dataset.play.split(':'), item = api.PLAN.catalog[k][+i];
     api.A.unlock(); api.A.sfx.tap();

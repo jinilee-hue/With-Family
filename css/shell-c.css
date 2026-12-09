@@ -635,3 +635,10 @@ body.phone-portrait .crail .c-nav { flex: 1 1 0; min-width: 0; }
 body.phone-portrait .c-lp { margin-left: auto; }
 body.phone-portrait .c-mappage .c-lp .lp-today { display: none; }
 body.phone-land .c-lp .lp-btn, body.phone-land .c-lp .lp-today { height: 64px; }
+
+/* ================================================================ 화면 색 (parent setting, js/bgpick.js + css/bgpick.css, 2026-12-09):
+   the shell ground follows <html data-bgp>; learning screens are not touched (they stay white) */
+html[data-bgp] body.shell-c { background: var(--bgp-deep); }
+html[data-bgp] body.shell-c .c-app { --night: var(--bgp); --night-2: var(--bgp-2); --night-3: var(--bgp-3); --night-soft: var(--bgp-soft);
+  background: radial-gradient(900px 520px at 72% -8%, var(--bgp-hi) 0%, transparent 62%), radial-gradient(700px 500px at 8% 108%, var(--bgp-2) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bgp) 0%, var(--bgp-deep) 100%); }

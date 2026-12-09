@@ -581,3 +581,7 @@ body.phone-land .f-left .f-lpt { display: none; }
 /* portrait home top row: learner chip shows the avatar only so the lesson button is never covered by the right-hand pills (2026-12-09) */
 body.phone-portrait .f-home .f-kchip b { display: none; }
 body.phone-portrait .f-home .f-top .f-left { flex: none; }
+
+/* ================================================================ 화면 색 (parent setting, js/bgpick.js + css/bgpick.css, 2026-12-09):
+   the shell ground follows <html data-bgp>; learning screens are not touched (they stay white) */
+html[data-bgp] body.shell-f { --ground: var(--bgp); --ground-deep: var(--bgp-deep); --ground-edge: var(--bgp-edge); --on-ground: var(--bgp-ink); }

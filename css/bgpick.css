@@ -1,0 +1,53 @@
+/* 화면 색 — the parent setting that changes the shell ground of a concept (user 2026-12-09: "부모님 설정에 스킨 색 컬러 변경 … f컬러 배경색을 d에 한번
+   넣어서 보고싶긴해서"). <html data-bgp="<id>"> carries the choice (set before first paint by the inline script in each X.html, saved in
+   localStorage 'wf.bg.<concept>'); each css/shell-X.css maps these variables onto its own ground. Learning screens stay white.
+   Light grounds: --bgp (ground) · --bgp-page (the page around a canvas, a little deeper) · --bgp-deep (deep accent of the ground)
+                  · --bgp-edge (shadow under chunky cards) · --bgp-ink (text sitting on the ground)
+   Dark grounds (C, E): --bgp · --bgp-deep · --bgp-hi (glow) · --bgp-2 / --bgp-3 (raised night tones) · --bgp-soft (soft text) */
+:is(html, .bgp-sw)[data-bgp="yellow"]   { --bgp: #ffe14d; --bgp-page: #f3cd2c; --bgp-deep: #e0ab00; --bgp-edge: rgba(190, 132, 0, .45); --bgp-ink: #1a2b48; }
+:is(html, .bgp-sw)[data-bgp="mint"]     { --bgp: #c8f0e3; --bgp-page: #afe3d3; --bgp-deep: #5fbfa5; --bgp-edge: rgba(30, 140, 110, .35); --bgp-ink: #12312c; }
+:is(html, .bgp-sw)[data-bgp="sky"]      { --bgp: #cfe6ff; --bgp-page: #b5d6f8; --bgp-deep: #6aa3dc; --bgp-edge: rgba(40, 100, 180, .32); --bgp-ink: #13305a; }
+:is(html, .bgp-sw)[data-bgp="lavender"] { --bgp: #e3dbff; --bgp-page: #cdc1f7; --bgp-deep: #9a86e6; --bgp-edge: rgba(100, 70, 200, .3); --bgp-ink: #24194f; }
+:is(html, .bgp-sw)[data-bgp="peach"]    { --bgp: #ffdcc9; --bgp-page: #f9c6aa; --bgp-deep: #e8946a; --bgp-edge: rgba(210, 110, 60, .32); --bgp-ink: #2a2238; }
+:is(html, .bgp-sw)[data-bgp="gray"]     { --bgp: #eceef2; --bgp-page: #d9dce4; --bgp-deep: #9aa1b2; --bgp-edge: rgba(60, 70, 90, .22); --bgp-ink: #1c2032; }
+:is(html, .bgp-sw)[data-bgp="navy"]     { --bgp: #141a4a; --bgp-deep: #0a0e2c; --bgp-hi: #26307a; --bgp-2: #1d2560; --bgp-3: #2a3480; --bgp-soft: #b3b9ee; }
+:is(html, .bgp-sw)[data-bgp="teal"]     { --bgp: #0b3a40; --bgp-deep: #06222a; --bgp-hi: #12606a; --bgp-2: #0f4a52; --bgp-3: #176068; --bgp-soft: #a6dcdf; }
+:is(html, .bgp-sw)[data-bgp="plum"]     { --bgp: #3a1240; --bgp-deep: #220a28; --bgp-hi: #5c1f66; --bgp-2: #4a1852; --bgp-3: #5e2368; --bgp-soft: #e0b3e6; }
+:is(html, .bgp-sw)[data-bgp="forest"]   { --bgp: #10361f; --bgp-deep: #082014; --bgp-hi: #1c5a34; --bgp-2: #164528; --bgp-3: #1f5a36; --bgp-soft: #b0dcbf; }
+:is(html, .bgp-sw)[data-bgp="ink"]      { --bgp: #1d1f27; --bgp-deep: #0f1016; --bgp-hi: #333744; --bgp-2: #262935; --bgp-3: #313543; --bgp-soft: #c0c4d2; }
+/* the swatch of each concept's own ground ("기본") */
+.bgp-sw[data-bgp="default"][data-c="a"] { --bgp: #ffffff; --bgp-page: #f1f2f6; }
+.bgp-sw[data-bgp="default"][data-c="b"] { --bgp: #fbf5ee; --bgp-page: #f3ece6; }
+.bgp-sw[data-bgp="default"][data-c="c"] { --bgp: #2a2270; --bgp-page: #1d1850; }
+.bgp-sw[data-bgp="default"][data-c="d"] { --bgp: #ffffff; --bgp-page: #eceef3; }
+.bgp-sw[data-bgp="default"][data-c="e"] { --bgp: #0b0e2c; --bgp-page: #05071a; }
+.bgp-sw[data-bgp="default"][data-c="f"] { --bgp: #ffe14d; --bgp-page: #e0ab00; }
+
+/* the setting UI (parent pages are Korean) */
+.bgp { font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; color: var(--bgp-ui-ink, #1c2032); }
+.bgp-box { background: var(--bgp-ui-card, #fff); border-radius: 22px; padding: 20px 22px 22px; box-shadow: 0 1px 0 rgba(30, 34, 60, .08); }
+.bgp h4 { margin: 0 0 4px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.bgp h4 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--rp-acc, #1c2032); }
+.bgp .bgp-sub { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--bgp-ui-soft, #6b7086); }
+.bgp-row { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.bgp-sw { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 84px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+.bgp-dot { position: relative; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(160deg, var(--bgp) 0 60%, var(--bgp-page, var(--bgp-deep, var(--bgp))) 60%); box-shadow: inset 0 0 0 1.5px rgba(30, 34, 60, .12); }
+.bgp-dot i { width: 34px; height: 24px; border-radius: 7px; background: #fff; box-shadow: 0 4px 8px rgba(20, 24, 40, .18); translate: 0 -4px; }
+.bgp-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 0 var(--rp-acc, #1c2032); transition: box-shadow .2s; }
+.bgp-sw.on .bgp-dot::after { box-shadow: inset 0 0 0 4px var(--rp-acc, #1c2032); }
+.bgp-sw .ck { position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--rp-acc, #1c2032); display: none; place-items: center; }
+.bgp-sw.on .ck { display: grid; }
+.bgp-sw .ck svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bgp-sw b { font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--bgp-ui-soft, #5b6178); }
+.bgp-sw.on b { color: var(--bgp-ui-ink, #1c2032); font-weight: 800; }
+.bgp-sw:focus-visible .bgp-dot { outline: 3px solid var(--rp-acc, #1c2032); outline-offset: 3px; }
+.bgp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.bgp-foot small { font-size: 13px; color: var(--bgp-ui-soft, #6b7086); }
+.bgp-reset { height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: var(--bgp-ui-chip, #f2f4f8); color: var(--bgp-ui-ink, #1c2032); font: 700 14.5px 'Pretendard', sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.bgp-reset svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bgp-reset[disabled] { opacity: .45; cursor: default; }
+/* dark panels (C, E parents) */
+.bgp.dark { --bgp-ui-ink: #f5f6ff; --bgp-ui-soft: #b9bde0; --bgp-ui-card: rgba(255, 255, 255, .06); --bgp-ui-chip: rgba(255, 255, 255, .1); }
+.bgp.dark .bgp-dot { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .25); }
+@media (max-width: 600px) { .bgp-row { gap: 10px 8px; } .bgp-sw { width: 74px; } .bgp-dot { width: 62px; height: 62px; } }

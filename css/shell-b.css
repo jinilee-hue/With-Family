@@ -638,3 +638,8 @@ body.phone-portrait .b-home .b-tiles:has(.b-wst) .b-tile[data-tile="me"] > b { f
 body.phone-portrait .b-sws.b-lp { flex-wrap: wrap; } body.phone-portrait .b-sws.b-lp .lp-btn { flex: 1 1 auto; }
 body.phone-land .b-sws.b-lp .lp-btn, body.phone-land .b-sws.b-lp .lp-today { height: 64px; }
 .b-plchips .lp-btn { margin: 0; }
+
+/* ================================================================ 화면 색 (parent setting, js/bgpick.js + css/bgpick.css, 2026-12-09):
+   the shell ground follows <html data-bgp>; learning screens are not touched (they stay white) */
+html[data-bgp] body.shell-b { background: var(--bgp-page); }
+html[data-bgp] body.shell-b .b-app { background: var(--bgp); }
