@@ -439,3 +439,16 @@ body.phone-land.skin-d .d-lcard .d-field, body.phone-land.skin-d .d-lbtn { heigh
 body.phone-land.skin-d .fs.who { padding-top: 70px; } body.phone-land.skin-d .whos { margin-top: 90px; }
 body.phone-land.skin-d .wcard2 { width: 200px; height: 211px; } body.phone-land.skin-d .wcard2 b { font-size: 28px; }
 body.phone-land.skin-d .gd-vis { height: 330px; }
+
+/* task card (tablet / PC / landscape phone): the coloured box is shorter and sits at the bottom; Tata stands in it with the upper body above
+   its top edge, like the PF character cards (user 2026-12-09: "보라색 박스 높이 줄여서 밑에 위치 기준으로 캐릭터와 겹치게"). The "Lesson 3 · Ss"
+   tag is gone — the lesson is already in the text under it ("lesson3 ss는 밑에 내용에도 있잖아"). */
+body:not(.phone-portrait).skin-d .lesson .guide { position: relative; background: none; box-shadow: none; overflow: hidden; border-radius: 30px; }
+/* the box starts a fixed distance under Tata's head (not a share of the column), so she always straddles its top edge like the who's-learning cards */
+body:not(.phone-portrait).skin-d .lesson .guide .gcard::after { content: ''; display: block; position: absolute; z-index: -1; left: -22px; right: -22px; top: calc(100% - min(200px, 55%)); bottom: -900px;
+  width: auto; height: auto; translate: none; filter: none; border-radius: 30px 30px 0 0;
+  background: radial-gradient(120% 40% at 12% 0%, color-mix(in srgb, #fff 30%, var(--d-kc)) 0%, transparent 60%),
+    linear-gradient(165deg, color-mix(in srgb, #fff 8%, var(--d-kc)) 0%, var(--d-kc) 30%, color-mix(in srgb, #000 22%, var(--d-kc)) 70%); transition: background .4s; }
+body:not(.phone-portrait).skin-d .lesson .guide > * { position: relative; z-index: 1; }
+body:not(.phone-portrait).skin-d .lesson .guide .gcard .tata { height: min(300px, 86%); top: auto; bottom: 4%; translate: -50% 0; z-index: 2; }
+.skin-d .lesson .gtag { display: none; }
