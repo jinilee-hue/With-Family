@@ -215,7 +215,7 @@ body.skin-e .rp-msgs button.on { background: linear-gradient(90deg, #7b3cff, #ff
   gap: 12px; font: 900 30px 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #26306b; }
 .callp svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .callp:active { transform: translateY(4px); box-shadow: 0 4px 0 #26306b; }
-.later { border: 0; background: none; font-weight: 800; font-size: 17px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; padding: 8px 14px; }
+#showLater { border: 0; background: none; font-weight: 800; font-size: 17px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; padding: 8px 14px; }
 body.phone-portrait .recs, body.phone-portrait .shows { grid-template-columns: 1fr; gap: 10px; }
 body.phone-portrait .rec { min-height: 78px; padding: 10px 10px 10px 16px; } body.phone-portrait .rec .sent { font-size: 22px; }
 body.phone-portrait .rec .rmic { width: 56px; height: 56px; } body.phone-portrait .rec .rme { width: 44px; height: 44px; }

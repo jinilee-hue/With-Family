@@ -301,9 +301,10 @@ body.skin-d #lesson[data-mode="frame"] #btnMain:not(.off) { background: #fff; co
 .skin-d .prow.done .pt b { color: #fff; }
 .skin-d .prow .ps { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; background: rgba(255, 255, 255, .28); color: #fff; font-family: var(--d-font); font-size: 15px; }
 .skin-d .prow.done .ps { background: #fff; color: var(--c); }
-.skin-d .prow.now { transform: translateY(-8px) scale(1.05); box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--d-ink), 0 22px 34px -16px color-mix(in srgb, var(--c) 80%, transparent); }
+/* the current part: no ring — bigger and lifted with a deeper shadow (user 2026-12-09: "이런 선 빼고 크기와 그림자 크게") */
+.skin-d .prow.now { z-index: 2; transform: translateY(-12px) scale(1.12); box-shadow: 0 30px 44px -16px color-mix(in srgb, var(--c) 85%, transparent), 0 12px 20px -10px rgba(20, 24, 40, .28); }
 .skin-d .prow.now .ps { background: #fff; color: var(--c); }
-.skin-d .prow.later { opacity: .72; filter: saturate(.7); }
+.skin-d .prow.later { opacity: 1; filter: none; }   /* every card equally vivid, like the home cards */
 .skin-d .plan-goal { justify-content: center; font-family: var(--d-ko); margin-top: 14px; }
 .skin-d .plan-goal span { font-family: var(--d-font); font-weight: 700; color: var(--d-ink); }
 
@@ -400,7 +401,7 @@ body.phone-portrait.skin-d .prow .pi { position: static; translate: none; width:
 body.phone-portrait.skin-d .prow .pi svg { width: 28px; height: 28px; }
 body.phone-portrait.skin-d .prow .pt b { font-size: 18px; } body.phone-portrait.skin-d .prow .pt small { font-size: 12.5px; }
 body.phone-portrait.skin-d .prow .ps { position: static; margin-left: auto; flex: none; }
-body.phone-portrait.skin-d .prow.now { transform: none; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--d-ink); }
+body.phone-portrait.skin-d .prow.now { transform: scale(1.03); box-shadow: 0 18px 30px -12px color-mix(in srgb, var(--c) 85%, transparent), 0 8px 14px -8px rgba(20, 24, 40, .28); }
 /* portrait: result = one card (Tata, stars, week), Up next + parents note under it inside the card */
 body.phone-portrait.skin-d .res-card { width: 100%; margin-top: 96px; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 0 16px 16px; border-radius: 30px;
   background: radial-gradient(120% 80% at 12% 0%, color-mix(in srgb, #fff 30%, var(--k-learn1)) 0%, transparent 58%), linear-gradient(160deg, color-mix(in srgb, #fff 8%, var(--k-learn1)), var(--k-learn1) 46%, color-mix(in srgb, #000 24%, var(--k-learn1))); }
