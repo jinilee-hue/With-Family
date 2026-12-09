@@ -4,16 +4,10 @@
   --rp-ink: #1c2032; --rp-ink2: #5b6178; --rp-soft: #8f95aa; --rp-line: #e8ebf2; --rp-chip: #f2f4f8; --rp-bg: #f6f7fa;
   --rp-go: #2db37a; --rp-go-l: #e3f6ec; --rp-gold: #ffc531; --rp-gold-l: #fff6d8; --rp-mint: #2bb5a0; --rp-mint-l: #e1f6f2;
   --rp-lav: #8b6cf6; --rp-lav-l: #efeaff; --rp-coral: #ff7a5c; --rp-coral-l: #fff0eb; --rp-navy: #26306b; --rp-s: #ff4f8b;
-  --rp-acc: #1c2032; --rp-acc-ink: #fff; --rp-tint: #efeaff; --rp-tint-ink: #5a3fd6;
+  --rp-acc-ink: #fff;   /* --rp-acc / --rp-tint / --rp-tint-ink per concept: css/ui.css */
   --rp-ko: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; --rp-en: 'Nunito', 'Outfit', 'Baloo 2', system-ui, sans-serif;
   font-family: var(--rp-ko); color: var(--rp-ink);
 }
-body.skin-a { --rp-acc: #14a39a; --rp-tint: #e0f5f2; --rp-tint-ink: #0f7d75; }
-body.skin-b { --rp-acc: #ef7d22; --rp-tint: #fff0e0; --rp-tint-ink: #e06a10; }   /* orange, not brown (user 2026-12-09) */
-body.skin-c { --rp-acc: #5b3fd6; --rp-tint: #efeaff; --rp-tint-ink: #4a31b8; }
-body.skin-d { --rp-acc: #1c2032; --rp-tint: #efebff; --rp-tint-ink: #5a3fd6; }
-body.skin-e { --rp-acc: #8b3cff; --rp-tint: #f3eaff; --rp-tint-ink: #7a2fe6; }
-body.skin-f { --rp-acc: #138577; --rp-tint: #e1f6f2; --rp-tint-ink: #0e6a5f; }
 :is(body.skin-a, body.skin-b, body.skin-c, body.skin-d, body.skin-e, body.skin-f) :is(.rp-ov, .rp-root, #rpPrint, :is(.rp-ov, .rp-root) .rp-toast) { --rp-acc: inherit; --rp-tint: inherit; --rp-tint-ink: inherit; }
 :is(.rp-ov, .rp-root) .rp-ic { color: var(--rp-acc); width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 :is(.rp-ov, .rp-root) .rp-star { width: 20px; height: 20px; fill: var(--rp-gold); flex: none; } :is(.rp-ov, .rp-root) .rp-star.off { fill: #e3e6ef; }
@@ -21,6 +15,8 @@ body.skin-f { --rp-acc: #138577; --rp-tint: #e1f6f2; --rp-tint-ink: #0e6a5f; }
 :is(.rp-ov, .rp-root) .rp-s { color: var(--rp-s); }
 :is(.rp-ov, .rp-root) .rp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 25px; border: 0; font: 800 16px var(--rp-ko); cursor: pointer; }
 :is(.rp-ov, .rp-root) .rp-btn.dark { background: var(--rp-acc); color: var(--rp-acc-ink); }
+/* icons on filled buttons follow the button text (the accent icon colour vanished on D's navy button — user 2026-12-09) */
+:is(.rp-ov, .rp-root) :is(.rp-btn.dark, .rp-btn.off, .rp-go) .rp-ic { color: inherit; }
 body.skin-e .rp-btn.dark { background: linear-gradient(90deg, #7b3cff, #b14bff 45%, #ff4fa3); }
 :is(.rp-ov, .rp-root) .rp-btn.ghost { background: #fff; color: var(--rp-ink); box-shadow: inset 0 0 0 2px var(--rp-line); }
 :is(.rp-ov, .rp-root) .rp-btn.off { background: #c9cdea; color: #fff; cursor: default; }

@@ -6,7 +6,7 @@
 .lesson, .result, .flow {
   --ink: #26293b; --soft: #8a8fa3; --line: #eceef4; --line-2: #e2e5ee;
   --go: #43b97f; --go-d: #339a68; --go-l: #e7f7ef; --sel: #8c7bff; --sel-d: #4b37c9; --sel-l: #f0edff; --s: #ff6f61;
-  --bad: #ff8a5c; --bad-d: #e0683a; --bad-l: #fff1ea; --hint: #e3a400; --hint-l: #fffaea;
+  --bad: #ff8a5c; --bad-d: #e0683a; --bad-l: #fff1ea; --hint: var(--rp-acc, #7a5cf0); --hint-l: var(--rp-tint, #efebff);
   --t-pink: #ffe3ec; --t-pink-i: #e04f7d; --t-yel: var(--rp-tint, #efebff); --t-yel-i: var(--rp-tint-ink, #5a3fd6);   /* no yellow + brown by default: the concept's main tone (user 2026-12-09) */ --t-blue: #e0ecff; --t-blue-i: #3c76db;
   --t-mint: #dcf5e9; --t-mint-i: #2a9a66; --t-lav: #ece7ff; --t-lav-i: #7559e6;
   --shadow: 0 6px 20px rgba(32, 40, 80, .06);
@@ -23,7 +23,7 @@
 .rb svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .rb:active { transform: scale(.93); }
 .rb.gone { visibility: hidden; }
-.rb.hint { color: var(--hint); background: var(--hint-l); border-color: #ffeab0; }
+.rb.hint { color: var(--hint); background: var(--hint-l); border-color: color-mix(in srgb, var(--hint) 25%, #fff); }
 .primary { height: 62px; min-width: 320px; padding: 0 34px; border-radius: 99px; background: var(--go); color: #fff; font-weight: 900; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   box-shadow: 0 5px 0 var(--go-d); transition: transform .12s, background-color .2s, box-shadow .2s, color .2s; }
 .primary svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -44,7 +44,7 @@
 .pbar i { display: block; height: 100%; width: 3%; border-radius: 99px; background: var(--go); transition: width .55s cubic-bezier(.3, 1.3, .5, 1); position: relative; overflow: hidden; }
 .pbar i.grow::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); animation: sweep .7s .15s ease-out; }
 @keyframes sweep { to { left: 110%; } }
-.lives { margin-left: auto; height: 40px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; gap: 4px; background: #fff8e1; }
+.lives { margin-left: auto; height: 40px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; gap: 4px; background: var(--rp-tint, #efebff); }
 .lives i { position: relative; width: 24px; height: 24px; background: var(--ic-star) center / contain no-repeat; }
 .lives i.off { background-image: var(--ic-star-dim); }
 .lives i.lost::after { content: ''; position: absolute; inset: 0; background: var(--ic-star) center / contain no-repeat; filter: none; animation: starfly .9s cubic-bezier(.3, .6, .5, 1) forwards; }
@@ -183,10 +183,10 @@ html.talking .tata:not(.m-cheer):not(.m-oops) .tata-in { animation: talk .36s ea
 .opt.wrong { border-color: var(--bad); background: var(--bad-l); }
 .opt.wrong:not(.shake) { opacity: .4; border-color: var(--line); background: #fff; }
 .opt.shake { animation: shake .45s; }
-.opt.hint { border-color: var(--hint); box-shadow: 0 0 0 5px #fff3c4; animation: hint 1s ease-in-out infinite; }
+.opt.hint { border-color: var(--hint); box-shadow: 0 0 0 5px color-mix(in srgb, var(--hint) 18%, transparent); animation: hint 1s ease-in-out infinite; }
 /* the bulb's hint must always show (user 2026-12-09: "전구 눌렀을때 아무것도 안나오던데" — the entry animation `.area.in .opt` and the skins'
    own borders were winning): an id-level rule — a thick yellow ring + a soft glow + the bob */
-#lesson #area .hint { outline: 5px solid var(--hint); outline-offset: 5px; box-shadow: 0 0 0 14px rgba(255, 200, 40, .22); animation: hint 1s ease-in-out infinite; z-index: 3; }
+#lesson #area .hint { outline: 5px solid var(--hint); outline-offset: 5px; box-shadow: 0 0 0 14px color-mix(in srgb, var(--hint) 20%, transparent); animation: hint 1s ease-in-out infinite; z-index: 3; }
 .opt.dim { opacity: .45; }
 @keyframes rightpop { 35% { transform: scale(1.08) rotate(-2deg); } 70% { transform: scale(.98); } }
 @keyframes badge { 0% { transform: scale(0) rotate(-60deg); } }

@@ -13,7 +13,7 @@ body.skin-c .primary.off { background: #eceef3; color: #b3b8c6; box-shadow: 0 5p
 /* top bar: close · the green bar (fills the row) · For parents · stars */
 body.skin-c .ltop { gap: 18px; }
 body.skin-c .pbar { height: 12px; background: #eef0f5; }
-body.skin-c .lives { background: #fff8e1; box-shadow: inset 0 0 0 1.5px #ffecb0; }
+body.skin-c .lives { background: var(--rp-tint); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rp-acc) 22%, #fff); }
 
 
 /* "Listen again" becomes ④'s tip card: a speaker in a white circle, the label, a small line, a pencil */
@@ -26,7 +26,7 @@ body.skin-c .listen::after { content: ''; position: absolute; right: 16px; top: 
 body.skin-c .listen.talk { border-color: #ffd66b; box-shadow: 0 0 0 4px #fff3c4; }
 
 /* the activity column */
-body.skin-c .rb.hint { color: #e3a400; background: #fffaea; border-color: #ffe7a0; }
+body.skin-c .rb.hint { color: var(--hint); background: var(--hint-l); border-color: color-mix(in srgb, var(--hint) 25%, #fff); }
 body.skin-c .opt.sel { border-color: var(--sel); box-shadow: 0 0 0 5px var(--sel-l); }
 
 /* Word Builder (④): white tiles with an ink letter, placed letters lavender in the slots */

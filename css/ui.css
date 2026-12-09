@@ -122,3 +122,13 @@ body[data-screen="home"] .tag-start.on-home { display: block !important; }
 #shell { position: fixed; inset: 0; display: none; }
 body[data-screen="shell"] #shell { display: block; }
 body.has-shell .hud, body.has-shell .tag-start { display: none !important; }
+
+/* each concept's MAIN colour tokens, used everywhere instead of default yellow/brown (user 2026-12-09): accent · light tint · tint ink.
+   Defined here (loaded first on every page) so learning screens, homes and the parent report all agree. */
+body { --rp-acc: #1c2032; --rp-tint: #efeaff; --rp-tint-ink: #5a3fd6; }
+body.skin-a { --rp-acc: #14a39a; --rp-tint: #e0f5f2; --rp-tint-ink: #0f7d75; }
+body.skin-b { --rp-acc: #ef7d22; --rp-tint: #fff0e0; --rp-tint-ink: #e06a10; }   /* orange, not brown (user 2026-12-09) */
+body.skin-c { --rp-acc: #5b3fd6; --rp-tint: #efeaff; --rp-tint-ink: #4a31b8; }
+body.skin-d { --rp-acc: #1c2032; --rp-tint: #efebff; --rp-tint-ink: #5a3fd6; }
+body.skin-e { --rp-acc: #8b3cff; --rp-tint: #f3eaff; --rp-tint-ink: #7a2fe6; }
+body.skin-f { --rp-acc: #138577; --rp-tint: #e1f6f2; --rp-tint-ink: #0e6a5f; }

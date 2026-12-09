@@ -302,7 +302,7 @@
 .d-gsteps li > i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--d-ink); color: #fff; font-style: normal; font-family: var(--d-font); font-weight: 700; font-size: 15px; }
 .d-gsteps b { display: block; font-size: 17px; font-weight: 800; word-break: keep-all; }
 .d-gsteps p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--d-ink2); word-break: keep-all; }
-.d-faq { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+.d-faq { display: flex; flex-direction: column; gap: 10px; }   /* full content width like the other tabs (user 2026-12-09: 콘텐츠 width 그리드) */
 .d-faq details { border-radius: 22px; background: var(--d-chip); overflow: hidden; }
 .d-faq summary { list-style: none; display: grid; grid-template-columns: 34px minmax(0, 1fr) 24px; align-items: center; gap: 14px; min-height: 66px; padding: 10px 20px; cursor: pointer; font-size: 17px; font-weight: 800; word-break: keep-all; }
 .d-faq summary::-webkit-details-marker { display: none; }
@@ -310,7 +310,7 @@
 .d-faq summary svg { transition: transform .25s; color: var(--d-ink2); }
 .d-faq details[open] summary svg { transform: rotate(180deg); }
 .d-faq details p { margin: 0; padding: 0 22px 20px 68px; font-size: 16px; line-height: 1.7; color: var(--d-ink2); word-break: keep-all; }
-.d-pb > .d-link { max-width: 900px; margin-top: 16px; }
+.d-pb > .d-link { margin-top: 16px; }
 
 /* ================================================================ phones */
 /* portrait (430-wide stage): canvas fills the screen; top bar = brand symbol · learner · Parents, chips scroll under it */

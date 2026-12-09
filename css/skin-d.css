@@ -211,7 +211,7 @@ body.skin-d .lesson, body.skin-d .result, body.skin-d .flow {
 .skin-d .primary.off { background: var(--d-chip); color: #b3b8c6; box-shadow: none; }
 .skin-d .ghostbtn { background: var(--d-chip); border: 0; font-family: var(--d-font); font-weight: 700; }
 .skin-d .rb { background: var(--d-chip); border: 0; color: var(--d-ink); }
-.skin-d .rb.hint { background: #fff4d6; color: #c98a00; }
+.skin-d .rb.hint { background: var(--hint-l); color: var(--hint); }
 
 /* header (round 7): back chip · the step segments filling the row · For parents · stars — the stop name and count moved into the task card */
 .skin-d .ltop { display: flex; align-items: center; gap: 18px; }
@@ -223,7 +223,7 @@ body.skin-d .lesson, body.skin-d .result, body.skin-d .flow {
 .skin-d .ldots i.now { background: var(--d-kc, var(--k-learn1)); }
 .skin-d .pbtn { margin-left: auto; height: 46px; padding: 0 18px 0 14px; border: 0; background: var(--d-chip); font-family: var(--d-font); font-weight: 600; font-size: 15px; color: var(--d-ink); }
 .skin-d .pbtn svg { stroke: var(--d-ink); }
-.skin-d .lives { margin-left: 0; height: 46px; padding: 0 14px; background: #fff8e1; }
+.skin-d .lives { margin-left: 0; height: 46px; padding: 0 14px; background: var(--rp-tint); }
 
 /* the COMMON TASK CARD (round 7, option B — user: "왼쪽에 튜터가 있는건 b로"): the tall gradient character card holds everything about
    "what to do" — Tata on top, the process chip · stop · count, the title, one instruction line, Listen again. The card takes the colour of

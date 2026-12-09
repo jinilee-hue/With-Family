@@ -6,7 +6,7 @@
 body.skin-e .lesson, body.skin-e .result, body.skin-e .flow {
   --ink: #10132f; --soft: #767b9f; --line: #ecebf6; --line-2: #e2e0f1;
   --go: #12b894; --go-d: #0a8f73; --go-l: #e0f8f1; --sel: #8b5cff; --sel-d: #5b2fd6; --sel-l: #f0eaff; --s: #ff4fa3;
-  --hint: #e3a400; --hint-l: #fff8e3;
+  --hint: #8b3cff; --hint-l: #f3eaff;
   --navy: #10132f; --neon: linear-gradient(125deg, #2ee6ff 0%, #8b5cff 48%, #ff4fa3 100%); --pillg: linear-gradient(90deg, #7b3cff 0%, #b14bff 45%, #ff4fa3 100%);
   --ui: 'Outfit', 'Pretendard', 'Nunito', sans-serif;
   --pf-font: 'Outfit', 'Pretendard', sans-serif; --pf-weight: 900; --pf-ls: .045em; --pf-tt: uppercase;
@@ -23,7 +23,7 @@ body.skin-e .ltop .rb { width: 48px; height: 48px; }
 
 /* header: [× key] [neon bar ……………] [For parents] [stars] */
 body.skin-e .rb { background: var(--navy); border: 0; color: #fff; box-shadow: 0 6px 14px rgba(16, 19, 47, .22), inset 0 1px 0 rgba(255, 255, 255, .12); }
-body.skin-e .rb.hint { background: var(--navy); color: #ffd166; border: 0; }
+body.skin-e .rb.hint { background: var(--navy); color: #c9a6ff; border: 0; }
 body.skin-e .prog { gap: 8px; }
 body.skin-e #btnParent { margin-left: auto; } body.skin-e .lives { margin-left: 0; }
 body.skin-e .pbar { height: 12px; background: #eeecf8; }
@@ -84,7 +84,7 @@ body.skin-e .ghostbtn { font-family: var(--ui); }
 
 /* picks: violet glow, right = mint, the arcade glow on cards */
 body.skin-e .opt.sel { border-color: var(--sel); box-shadow: 0 0 0 4px #e6dcff, 0 0 24px rgba(139, 92, 255, .35); }
-body.skin-e .opt.hint { border-color: #ffc83d; }
+body.skin-e .opt.hint { border-color: var(--hint); }
 body.skin-e .card, body.skin-e .pc, body.skin-e .ltile, body.skin-e .oxb, body.skin-e .btile, body.skin-e .wcard { box-shadow: 0 8px 22px rgba(40, 30, 110, .08); }
 body.skin-e .btile.next { box-shadow: 0 0 0 5px #e6dcff, 0 0 24px rgba(139, 92, 255, .3); }
 body.skin-e .oxb.x svg { stroke: #a58bff; }
