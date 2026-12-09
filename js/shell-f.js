@@ -19,7 +19,8 @@ const qs = new URLSearchParams(location.search);
 let api = null, page = 'home', lessonN = 3, back = 'home', pending = null, selKey = null, songTab = 'songs', ptab = 'goals', bagTab = 'stickers', bagSel = 0, toGuide = false;
 const PAGES = ['home', 'path', 'songs', 'bag', 'me', 'parents'];
 const MAIN = { home: 1 };
-const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1', 'line3'], ['line2'], ['context', 'fluency', 'story'], ['hfw'], ['trace']] };
+const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1', 'line3'], ['line2'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
+  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
 const TIPS = ['하루 15~20분, 2~3칸이면 충분해요. 매일 조금씩이 가장 좋아요.', '정답을 바로 알려 주기보다 "다시 들어 볼까?" 하고 기다려 주세요.', '끝난 칸은 언제든 다시 할 수 있어요. 별 3개를 함께 목표로 해 보세요.'];
 const CH = 'assets/img/chars/';
 const BUDDY = {
@@ -32,6 +33,8 @@ const POOL = { song: ['tata-jump', 'nunu-jump', 'bobo-jump'], chant: ['nunu-jump
   mf: ['nunu-book', 'tata-book', 'bobo-point'], story: ['tata-book', 'nunu-book'], review: ['bobo-think', 'bobo-jump'], game: ['bobo-jump', 'tata-jump'], chest: ['classmate-group'] };
 const KIND = { song: 'Song', chant: 'Chant', learn: 'Learn', mf: 'Words', story: 'Story', review: 'Check', game: 'Game', chest: 'Games' };
 const CHAPTERS = {
+  2: [['Warm up', ['a-song', 'a-lower']], ['Learn & Say', ['a-learn', 'a-sayit', 'a-hfw']], ['Read', ['a-ican', 'a-fluency']],
+    ['Write & Build', ['a-trace', 'a-dict', 'a-build', 'a-sort', 'a-sw']], ['Review & Play', ['a-draw', 'a-check', 'a-dance', 'a-games']]],
   3: [['Warm up', ['song-abc', 'lsc']], ['Learn & Blend', ['learn-blend', 'line1', 'line2', 'line3']], ['Read', ['context', 'fluency', 'hfw', 'story']],
     ['Write & Build', ['trace', 'dictation', 'build', 'sort', 'read-write']], ['Review & Play', ['review', 'song-dance', 'g-chest']]],
   1: [['Warm up', ['song-abc', 'mf-a', 'chant']], ['Learn & Say', ['learn-say', 'mf-b', 'say-it', 'g-croco']], ['Sort', ['sort', 'g-baskets', 'mf-c']],
@@ -191,7 +194,7 @@ function myBadges() {
 /** stickers = one per stop of the lesson: the stop's picture, earned when the stop is done */
 function stickers() {
   const out = [];
-  [3, 1].forEach(n => { const l = lessonOf(n); if (!l || !l.open) return; l.stops.forEach((x, i) => out.push({ x, i, n, art: stopArt(x.it.n), char: charOf(x.it.n, i), on: x.st === 'done' })); });
+  [3, 2, 1].forEach(n => { const l = lessonOf(n); if (!l || !l.open) return; l.stops.forEach((x, i) => out.push({ x, i, n, art: stopArt(x.it.n), char: charOf(x.it.n, i), on: x.st === 'done' })); });
   return out;
 }
 
@@ -360,7 +363,7 @@ const VIEWS = {
 // the stop picked on the path: a big card + name + tags + its goal (for parents) + Start
 function detail(l, x) {
   if (!x) return '';
-  const n = x.it.n, i = l.stops.indexOf(x), g = l.n === 3 ? STOP_GOALS[n.id] : null, parts = (n.parts || []).length;
+  const n = x.it.n, i = l.stops.indexOf(x), g = l.n !== 1 ? STOP_GOALS[n.id] : null, parts = (n.parts || []).length;
   const btn = x.st === 'lock' ? `<span class="f-gbtn off">${ICX.lock}<span>Locked</span></span>` : `<button class="f-gbtn" data-key="${x.it.key}">${x.st === 'done' ? ICX.replay : ICX.play}<span>${x.st === 'done' ? 'Again' : 'Start'}</span></button>`;
   return `<span class="f-dbig k-${n.kind}"><img src="${charOf(n, i)}" alt=""></span>
     <span class="f-dt"><b>${i + 1}. ${esc(n.name)}</b><span class="f-tags"><span>${KIND_IC[n.kind] || ICX.book}${KIND[n.kind] || 'Learn'}</span><span>${esc(n.sec || '')}</span>${parts > 1 ? `<span>${parts} parts</span>` : ''}${x.st === 'done' ? `<span>${starsRow(x.stars)}</span>` : ''}</span>
@@ -375,7 +378,7 @@ const PTAB = {
       const ids = map[i] || [], d = ids.filter(doneId).length, all = ids.length && d === ids.length;
       return `<li class="${all ? 'ok' : d ? 'half' : ''}"><span class="f-gk">${all ? ICX.check : ids.length ? `${d}/${ids.length}` : i + 1}</span><span><b>${g.t}</b><small>${g.d}</small></span></li>`;
     }).join('');
-    const cur = l.cur || l.stops[l.stops.length - 1], cg = l.n === 3 ? STOP_GOALS[cur.it.n.id] : null;
+    const cur = l.cur || l.stops[l.stops.length - 1], cg = l.n !== 1 ? STOP_GOALS[cur.it.n.id] : null;
     return `<div class="f-pset">
       <div class="f-pcol"><section class="f-sec"><h4>${ICX.target}이번 레슨의 목표</h4><p class="f-big">${G.title}</p><p class="f-p">${G.summary}</p><ol class="f-goals">${goals}</ol></section></div>
       <div class="f-pcol">
@@ -389,7 +392,7 @@ const PTAB = {
     let sec = null;
     const rows = l.stops.map((x, i) => {
       const n = x.it.n, head = n.sec !== sec ? (sec = n.sec, `<h5>${esc(n.sec)}</h5>`) : '';
-      const g = l.n === 3 ? STOP_GOALS[n.id]?.goal || '' : '';
+      const g = l.n !== 1 ? STOP_GOALS[n.id]?.goal || '' : '';
       return `${head}<button class="f-frow is-${x.st}" data-key="${x.it.key}"><span class="f-fn k-${n.kind}">${x.st === 'done' ? ICX.check : x.st === 'lock' ? ICX.lock : i + 1}</span><span class="f-ft"><b>${esc(n.name)}</b>${g ? `<small>${g}</small>` : ''}</span>${x.st === 'done' ? starsRow(x.stars) : x.st === 'cur' ? `<span class="f-now-tag">${ICX.play}지금</span>` : ''}</button>`;
     }).join('');
     return `<section class="f-sec"><h4>${ICX.list}학습 순서 <em>Lesson Plan 순서대로 · 누르면 시작</em></h4><div class="f-flow">${rows}</div></section>`;
@@ -406,7 +409,7 @@ const PTAB = {
         <section class="f-sec"><h4>${ICX.star}모은 별 · 배지</h4><div class="f-badges">${myBadges().map(b => `<span class="f-badge ${b.k}${b.on ? ' on' : ''}"><i>${b.on ? b.icon : ICX.lock}</i><small>${b.name}</small></span>`).join('')}</div></section></div></div>`;
   },
   help(l, G) {
-    const cur = l.cur || l.stops[l.stops.length - 1], cg = l.n === 3 ? STOP_GOALS[cur.it.n.id] : null;
+    const cur = l.cur || l.stops[l.stops.length - 1], cg = l.n !== 1 ? STOP_GOALS[cur.it.n.id] : null;
     const weak = (api.S.weak || []).filter(w => /^[a-z]+$/.test(w));
     return `<div class="f-pset">
       <div class="f-pcol"><section class="f-sec f-now"><h4>${ICX.heart}지금 하는 칸 <em>${esc(cur.it.n.name)}</em></h4>${cg ? `<p class="f-p"><b>목표</b> ${cg.goal}</p><p class="f-p"><b>이렇게</b> ${cg.how}</p>` : ''}

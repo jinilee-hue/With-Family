@@ -772,6 +772,455 @@ export const PLAN = {
     }
    ]
   },
+  "FP.K.U1L2": {
+   "tb": "FP.K.U1L2",
+   "title": "Lesson 2 · Aa",
+   "stops": [
+    {
+     "id": "a-song",
+     "kind": "song",
+     "name": "Alphabet Song",
+     "sec": "Song",
+     "parts": [
+      {
+       "type": "frame",
+       "label": "Alphabet Song · Stretch Time",
+       "title": "In Class · Alphabet Song · Stretch_Time_DinoABC",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/61f35571e6afc681a7475ad3b0d0621a/index.html",
+       "thumb": "assets/thumbs/10bb1f28477d.webp",
+       "src": "FP.K.U1L2 · Lesson · other"
+      }
+     ],
+     "more": [
+      {
+       "type": "frame",
+       "label": "Pipe Song",
+       "title": "In Class · Alphabet Song · Pipe Song",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/6ed512f0ccce8c08261f32d3009d0dfe/index.html",
+       "thumb": "assets/thumbs/0639732d2af4.webp",
+       "src": "FP.K.U1L3 · Lesson · Song"
+      },
+      {
+       "type": "frame",
+       "label": "Popcorn Party",
+       "title": "In Class · Alphabet Song · Popcorn_Party_v6",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/7439d04d71172cf34e6713d1df40b2cc/index.html",
+       "thumb": "assets/thumbs/559668514d7c.webp",
+       "src": "FP.K.U1L3 · Lesson · Song"
+      },
+      {
+       "type": "frame",
+       "label": "Freeze",
+       "title": "In Class · Alphabet Song · Freeze",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/ef353ddfdca059613f7b3892729049b9/index.html",
+       "thumb": "assets/thumbs/76fe266a5ff5.webp",
+       "src": "FP.K.U1L3 · Lesson · Song"
+      },
+      {
+       "type": "frame",
+       "label": "Rock Band",
+       "title": "In Class · Alphabet Song · Rock Band",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/53d87b49ea50f91a531951289fbcc4b3/index.html",
+       "thumb": "assets/thumbs/2d08f339fefe.webp",
+       "src": "FP.K.U1L1 · Lesson · Alphabet Song"
+      },
+      {
+       "type": "frame",
+       "label": "Train",
+       "title": "In Class · Alphabet Song · Train",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/d3213a484ccc0340e7d74eac480386bb/index.html",
+       "thumb": "assets/thumbs/070d4c5c076b.webp",
+       "src": "FP.K.U1L1 · Lesson · Alphabet Song"
+      }
+     ]
+    },
+    {
+     "id": "a-lower",
+     "kind": "learn",
+     "name": "Lowercase Letters",
+     "sec": "Alphabet · p21–22",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-lower",
+       "label": "Lowercase Letters"
+      }
+     ]
+    },
+    {
+     "id": "a-learn",
+     "kind": "learn",
+     "name": "Learn and Say",
+     "sec": "Introduction · p23",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-intro",
+       "label": "Meet Aa"
+      },
+      {
+       "type": "quiz",
+       "node": "l2-meet",
+       "label": "Check"
+      }
+     ]
+    },
+    {
+     "id": "a-sayit",
+     "kind": "learn",
+     "name": "Say It",
+     "sec": "Introduction · p23 · short a",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-sayit",
+       "label": "Say It"
+      }
+     ]
+    },
+    {
+     "id": "a-hfw",
+     "kind": "learn",
+     "name": "Words to Know",
+     "sec": "HFW · p24 · I · can",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-hfw",
+       "label": "Read · Spell · Write"
+      },
+      {
+       "type": "frame",
+       "label": "Heart Words",
+       "title": "Heart Words",
+       "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/09/",
+       "thumb": "assets/thumbs/e3f3c4abe8a9.webp",
+       "src": "FP.K.U1L2 · HW · Use in Context",
+       "kind": "game"
+      }
+     ]
+    },
+    {
+     "id": "a-ican",
+     "kind": "story",
+     "name": "I Can",
+     "sec": "Read Connected Text · p25",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-book",
+       "label": "I Can"
+      },
+      {
+       "type": "frame",
+       "label": "Story Hut",
+       "title": "Story Hut · 이야기 오두막 — FPR K Lesson 2 ④",
+       "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/10/",
+       "thumb": "assets/thumbs/d123eeb7e126.webp",
+       "src": "FP.K.U1L2 · RT · I Can",
+       "kind": "game"
+      }
+     ]
+    },
+    {
+     "id": "a-trace",
+     "kind": "learn",
+     "name": "Trace and Write",
+     "sec": "Handwriting · p27",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-trace",
+       "label": "Trace and Write"
+      },
+      {
+       "type": "frame",
+       "label": "Trace A a",
+       "title": "Trace and Write · A a",
+       "url": "https://devconstella.polarislabs.ai.kr/learn/trace-and-write/FP.K.U1L2",
+       "thumb": "assets/thumbs/d90228578709.webp",
+       "src": "FP.K.U1L2 · Handwriting · Trace and Write"
+      }
+     ]
+    },
+    {
+     "id": "a-dict",
+     "kind": "learn",
+     "name": "Think and Write",
+     "sec": "Dictation · p28",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-dict",
+       "label": "Think and Write"
+      },
+      {
+       "type": "frame",
+       "label": "Listen Post 3D",
+       "title": "Listen Post 3D",
+       "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/11/",
+       "thumb": "assets/thumbs/c1826b676402.webp",
+       "src": "FP.K.U1L2 · DC · Think and Write",
+       "kind": "game"
+      }
+     ]
+    },
+    {
+     "id": "a-build",
+     "kind": "learn",
+     "name": "Word Building",
+     "sec": "Word Building · p29",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-build",
+       "label": "Build the Word"
+      },
+      {
+       "type": "frame",
+       "label": "Word Blocks",
+       "title": "Word Blocks",
+       "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_10/",
+       "thumb": "assets/thumbs/60fc57742119.webp",
+       "src": "FP.K.U1L2 · WB · Trace, Write, and Build",
+       "kind": "game"
+      }
+     ]
+    },
+    {
+     "id": "a-sort",
+     "kind": "learn",
+     "name": "Sort It Out",
+     "sec": "Sound Sort · p30",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-sort",
+       "label": "Sort It Out"
+      },
+      {
+       "type": "quiz",
+       "node": "l2-sortq",
+       "label": "Check"
+      }
+     ]
+    },
+    {
+     "id": "a-sw",
+     "kind": "learn",
+     "name": "Say and Write",
+     "sec": "Practice · p31",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-sw",
+       "label": "Say and Write"
+      }
+     ]
+    },
+    {
+     "id": "a-fluency",
+     "kind": "story",
+     "name": "Build Fluency",
+     "sec": "Review · p32",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-fluency",
+       "label": "Build Fluency"
+      },
+      {
+       "type": "frame",
+       "label": "Dancing Robot",
+       "title": "Dancing Robot",
+       "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_11/",
+       "thumb": "assets/thumbs/dc05c2d4f497.webp",
+       "src": "FP.K.U1L2 · CR · Build Fluency",
+       "kind": "game"
+      }
+     ]
+    },
+    {
+     "id": "a-draw",
+     "kind": "game",
+     "name": "Draw About It",
+     "sec": "Writing Extension · p33",
+     "parts": [
+      {
+       "type": "frame",
+       "label": "Art Exhibition",
+       "title": "Art Exhibition",
+       "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_12/",
+       "thumb": "assets/thumbs/039b9b5a468f.webp",
+       "src": "FP.K.U1L2 · WE · Draw About It",
+       "kind": "game"
+      }
+     ]
+    },
+    {
+     "id": "a-check",
+     "kind": "review",
+     "name": "Fluency Check",
+     "sec": "Assessment · p34",
+     "parts": [
+      {
+       "type": "learn",
+       "node": "l2-fcheck",
+       "label": "Fluency Check"
+      },
+      {
+       "type": "quiz",
+       "node": "l2-review",
+       "label": "Review"
+      }
+     ]
+    },
+    {
+     "id": "a-dance",
+     "kind": "song",
+     "name": "Dance with ABC",
+     "sec": "Song",
+     "parts": [
+      {
+       "type": "frame",
+       "label": "Dance with ABC · Stretch Time",
+       "title": "Dance with ABC · Stretch_Time",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/e204c36e2078e3c7effad46f63e69ebc/index.html",
+       "thumb": "assets/thumbs/22740d5b61c1.webp",
+       "src": "FP.K.U1L2 · Lesson · other"
+      }
+     ],
+     "more": [
+      {
+       "type": "frame",
+       "label": "Disco Dance",
+       "title": "Dance with ABC · Disco Dance",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/734760cb6a2a007007df7b59aa86c1ab/index.html",
+       "thumb": "assets/thumbs/3f41124bcc3f.webp",
+       "src": "FP.K.U1L3 · Lesson · Dance with ABC"
+      },
+      {
+       "type": "frame",
+       "label": "Action Song",
+       "title": "Dance with ABC · Action Song",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/4f4c3f5a8040e8ff8c7844fd5708788c/index.html",
+       "thumb": "assets/thumbs/f205201067a3.webp",
+       "src": "FP.K.U1L3 · Lesson · Dance with ABC"
+      },
+      {
+       "type": "frame",
+       "label": "Shape Song",
+       "title": "Dance with ABC · Shape Song",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/58bb071ec8c3d299bbca3689c0183747/index.html",
+       "thumb": "assets/thumbs/ecca72cbdd23.webp",
+       "src": "FP.K.U1L3 · Lesson · Dance with ABC"
+      },
+      {
+       "type": "frame",
+       "label": "Body Shape Song",
+       "title": "Dance with ABC · Body Shape Song",
+       "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/b9234b968904115b5531a4151d98224b/index.html",
+       "thumb": "assets/thumbs/9e94c4ba4acc.webp",
+       "src": "FP.K.U1L1 · Lesson · Dance with ABC"
+      }
+     ]
+    },
+    {
+     "id": "a-games",
+     "kind": "chest",
+     "name": "G-Learning",
+     "sec": "G-Learning",
+     "parts": [
+      {
+       "type": "shelf",
+       "label": "Pick a game",
+       "items": [
+        {
+         "type": "frame",
+         "label": "Toy Catch",
+         "title": "GL_Toy Catch",
+         "url": "https://jinilee-hue.github.io/Toy-Catch/",
+         "thumb": "assets/thumbs/996aded9a9d1.webp",
+         "src": "FP.K.U1L2 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Heart Words",
+         "title": "Heart Words",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/09/",
+         "thumb": "assets/thumbs/e3f3c4abe8a9.webp",
+         "src": "FP.K.U1L2 · HW · Use in Context"
+        },
+        {
+         "type": "frame",
+         "label": "Word Blocks",
+         "title": "Word Blocks",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_10/",
+         "thumb": "assets/thumbs/60fc57742119.webp",
+         "src": "FP.K.U1L2 · WB · Trace, Write, and Build"
+        },
+        {
+         "type": "frame",
+         "label": "Listen Post 3D",
+         "title": "Listen Post 3D",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/11/",
+         "thumb": "assets/thumbs/c1826b676402.webp",
+         "src": "FP.K.U1L2 · DC · Think and Write"
+        },
+        {
+         "type": "frame",
+         "label": "Dancing Robot",
+         "title": "Dancing Robot",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_11/",
+         "thumb": "assets/thumbs/dc05c2d4f497.webp",
+         "src": "FP.K.U1L2 · CR · Build Fluency"
+        },
+        {
+         "type": "frame",
+         "label": "Art Exhibition",
+         "title": "Art Exhibition",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_12/",
+         "thumb": "assets/thumbs/039b9b5a468f.webp",
+         "src": "FP.K.U1L2 · WE · Draw About It"
+        },
+        {
+         "type": "frame",
+         "label": "Story Hut · 이야기 오두막 — FPR K Lesson 2 ④",
+         "title": "Story Hut · 이야기 오두막 — FPR K Lesson 2 ④",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/10/",
+         "thumb": "assets/thumbs/d123eeb7e126.webp",
+         "src": "FP.K.U1L2 · RT · I Can"
+        },
+        {
+         "type": "frame",
+         "label": "Balloon Pop!",
+         "title": "Balloon Pop! 풍선 터뜨리기",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/08/",
+         "thumb": "assets/thumbs/37610667c8c9.webp",
+         "src": "FP.K.U1L1 · LR · Lesson Review"
+        },
+        {
+         "type": "frame",
+         "label": "ABC Train",
+         "title": "ABC Train",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_03/",
+         "thumb": "assets/thumbs/a5488ee56d60.webp",
+         "src": "FP.K.U1L1 · Lesson · G-Learning"
+        },
+        {
+         "type": "frame",
+         "label": "Rhythm Party",
+         "title": "Rhythm Party",
+         "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/07/",
+         "thumb": "assets/thumbs/120cd4e996ba.webp",
+         "src": "FP.K.U1L1 · LR · Lesson Review"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "FP.K.U1L3": {
    "tb": "FP.K.U1L3",
    "title": "Lesson 3 · Ss",
@@ -1886,6 +2335,48 @@ export const PLAN = {
     "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_08/",
     "thumb": "assets/thumbs/1db6e749f174.webp",
     "tb": "FP.K.U1L1"
+   },
+   {
+    "label": "Heart Words",
+    "title": "Heart Words",
+    "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/09/",
+    "thumb": "assets/thumbs/e3f3c4abe8a9.webp",
+    "tb": "FP.K.U1L2"
+   },
+   {
+    "label": "Story Hut · 이야기 오두막 — FPR K Lesson 2 ④",
+    "title": "Story Hut · 이야기 오두막 — FPR K Lesson 2 ④",
+    "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/10/",
+    "thumb": "assets/thumbs/d123eeb7e126.webp",
+    "tb": "FP.K.U1L2"
+   },
+   {
+    "label": "Listen Post 3D",
+    "title": "Listen Post 3D",
+    "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/antony/11/",
+    "thumb": "assets/thumbs/c1826b676402.webp",
+    "tb": "FP.K.U1L2"
+   },
+   {
+    "label": "Word Blocks",
+    "title": "Word Blocks",
+    "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_10/",
+    "thumb": "assets/thumbs/60fc57742119.webp",
+    "tb": "FP.K.U1L2"
+   },
+   {
+    "label": "Dancing Robot",
+    "title": "Dancing Robot",
+    "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_11/",
+    "thumb": "assets/thumbs/dc05c2d4f497.webp",
+    "tb": "FP.K.U1L2"
+   },
+   {
+    "label": "Art Exhibition",
+    "title": "Art Exhibition",
+    "url": "https://file.koreapolyschool.com/Contents/LCMSContents/temp/glearning/bred/cont_12/",
+    "thumb": "assets/thumbs/039b9b5a468f.webp",
+    "tb": "FP.K.U1L2"
    }
   ],
   "pictureGames": [

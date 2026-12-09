@@ -627,3 +627,8 @@ body.phone-portrait .b-home .b-tiles:has(.b-wst) .b-tile[data-tile="me"] > b { f
 .b-wsart { height: 100%; aspect-ratio: 1; max-height: 104px; border-radius: 24px; background: #fff3e6; display: grid; place-items: center; color: var(--b-or); }
 .b-wsart svg { width: 54%; height: 54%; stroke-width: 1.8; }
 .b-wst .b-wsn { right: 10px; top: 10px; }
+
+/* Parents page: which lesson (Lesson 2 opened 2026-12-09 — every lesson up to the class's lesson is open) */
+.b-plchips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+.b-plchip { height: 40px; padding: 0 16px; border-radius: 20px; background: var(--b-card); border: 1.5px solid var(--b-line); font-weight: 800; font-size: 15px; color: var(--b-soft); }
+.b-plchip.on { background: var(--b-or); border-color: transparent; color: var(--b-card); }

@@ -48,7 +48,7 @@ function items(s) {
     return { pics: ws, words: shuffle(ws, lid + 'mw' + c.n) };
   }
   if (s.kind === 'first') {
-    const t = pickWords(c, lid, c.firstMix.length ? 4 : 6), mix = shuffle(c.firstMix, lid + 'f' + c.n).slice(0, 2);
+    const t = pickWords(c.firstWords ? { ...c, words: c.firstWords } : c, lid, c.firstMix.length ? 4 : 6), mix = shuffle(c.firstMix, lid + 'f' + c.n).slice(0, c.firstWords ? 6 - Math.min(4, c.firstWords.length) : 2);
     return { list: shuffle([...t, ...mix], lid + 'fo' + c.n).map(w => ({ w, a: w[0] })), bank: c.bank };
   }
   if (s.kind === 'read') return { rows: c.read.map((r, i) => ({ ...r, opts: shuffle([r.right, r.wrong], lid + 'r' + i) })) };
@@ -256,7 +256,7 @@ function renderList() {
         return `<article class="card st-${st}" data-id="${s.id}">
           <div class="pv" data-open role="button" tabindex="0" aria-label="${esc(K.t(s.c))}"><div class="pv-in" inert>${sheetHTML(s, { ans: r.ans, idx: k + 1, total: list.length })}</div>
             <span class="stc">${st === 'done' ? `<span class="mini">${stars(r.stars || 0)}</span>` : ''}${ST_LABEL[st]}</span></div>
-          <div class="cb"><div class="cb-k"><span class="kind">${K.ko}</span>${s.personal ? `<span class="me">${esc(learner.name)} 맞춤</span>` : ''}</div>
+          <div class="cb"><div class="cb-k"><span class="kind">${typeof K.ko === 'function' ? K.ko(c) : K.ko}</span>${s.personal ? `<span class="me">${esc(learner.name)} 맞춤</span>` : ''}</div>
             <h3>${esc(K.t(s.c))}</h3><p class="tip">${esc(K.tip(s.c))}</p>
             <div class="ca"><button class="primary" data-open>${st === 'done' ? IC.eye : IC.play}<span>${st === 'new' ? '시작하기' : st === 'doing' ? '이어서 하기' : '다시 보기'}</span></button>
               <button class="icon" data-print aria-label="인쇄">${IC.print}</button></div></div></article>`;
@@ -284,7 +284,7 @@ function openSheet(s) {
   document.body.dataset.view = 'sheet';
   app.innerHTML = `
   <header class="vtop"><button class="back" id="toList">${IC.back}<span>목록</span></button>
-    <div class="vt"><small>Lesson ${c.n} · ${c.title} · ${K.ko} · ${idx + 1} / ${list.length}</small><b>${esc(K.t(c))}</b></div>
+    <div class="vt"><small>Lesson ${c.n} · ${c.title} · ${typeof K.ko === 'function' ? K.ko(c) : K.ko} · ${idx + 1} / ${list.length}</small><b>${esc(K.t(c))}</b></div>
     <button class="ghost say" id="say">${IC.spk}<span>듣기</span></button>
     <button class="ghost" id="print1">${IC.print}<span>인쇄</span></button></header>
   <p class="vtip">${IC.parent}<span>${esc(K.tip(c))}</span></p>

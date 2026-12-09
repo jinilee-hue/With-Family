@@ -15,7 +15,7 @@ import { star3d } from './props.js';
 import { PLAN } from './plan.js';
 import { VOICE } from './voice.js';
 import { needsStart, startFlow, learner } from './startflow.js';
-import { LESSON_GOALS, STOP_GOALS, STEP_TIPS, MODE_TIPS } from './goals.js';
+import { LESSON_GOALS, STOP_GOALS, STEP_TIPS, STEP_TIPS_BY_LESSON, MODE_TIPS } from './goals.js';
 
 const qs = new URLSearchParams(location.search);
 const $ = s => document.querySelector(s);
@@ -429,8 +429,12 @@ function bad(el, sub) {
   setTimeout(() => tata(restPose), 900);
 }
 const firstOf = t => { if (L.seen.has(t)) return false; L.seen.add(t); return true; };
-/** the word starts with the lesson's sound (Lesson 1: m, Lesson 3: s) */
-const isT = w => String(w)[0].toLowerCase() === L.lesson.letter;
+/** the word has the lesson's sound: at the start (Lesson 1: m, Lesson 3: s) or, for the short-vowel lesson, anywhere in it
+    (Lesson 2: a — cat, bag; course.js `has` lists the words) */
+const isT = w => L.lesson.has ? L.lesson.has.includes(String(w).toLowerCase()) : String(w)[0].toLowerCase() === L.lesson.letter;
+const inWord = () => !!L.lesson.has;
+const hasLine = (w, l = L.lesson.letter) => inWord() ? `${w} has /${l}/.` : `${w} starts with /${l}/.`;
+const noLine = w => inWord() ? `${w} has a different sound.` : `${w} starts with a different sound.`;
 /** /s/ /s/ sun — the lesson's sound twice, then the word */
 const chant = w => A.seq(['s:' + L.lesson.letter, 0.1, 's:' + L.lesson.letter, 0.18, 'w:' + w], 0.04);
 /** the spoken prompt; "Listen again" replays it; idle 9 s → replay (twice at most) */
@@ -470,7 +474,11 @@ const dimOthers = el => [...el.parentElement.children].forEach(o => { if (o !== 
 const hintEl = sel => () => area.querySelector(sel)?.classList.add('hint');
 const pic = (w, cls = '') => `<button class="opt pc ${cls}" data-w="${w}" aria-label="${w}"><img src="assets/words/${w}.webp" alt="" draggable="false"></button>`;
 /** a word with the lesson's letter in its colour */
-const hl = w => (w[0].toLowerCase() === L.lesson.letter ? `<em class="s">${w[0]}</em>${w.slice(1)}` : w);
+const hl = w => {
+  const l = L.lesson.letter;
+  if (L.lesson.has) { const i = String(w).toLowerCase().indexOf(l); return isT(w) && i >= 0 ? `${w.slice(0, i)}<em class="s">${w[i]}</em>${w.slice(i + 1)}` : w; }
+  return w[0].toLowerCase() === l ? `<em class="s">${w[0]}</em>${w.slice(1)}` : w;
+};
 const LETTER_WORD = { m: 'mop', s: 'sun', a: 'apple' };
 const forCard = (ch, w) => `<div class="forcard card"><small>${ch} is for</small><b>${hl(w)}</b><img src="assets/words/${w}.webp" alt="" draggable="false"><button class="say" data-say="${w}" aria-label="Listen">${I.speaker}</button></div>`;
 /** sentence → word chips (buttons, or spans inside a row button); punctuation stays plain */
@@ -544,7 +552,7 @@ const STEPS = {
       const P = prompt(tok, (firstOf('listen') ? ['t:listen', 0.15] : []).concat(['w:' + st.w])); P.play();
       let miss = 0;
       choose([...area.querySelectorAll('.opt')], async c => {
-        if (c.dataset.w === st.w) { P.stop(); dimOthers(c); await good(c, st.w, isT(st.w) ? `${st.w} starts with /${L.lesson.letter}/.` : `That's ${st.w}!`); res({ ok: !miss, miss: !!miss, w: st.w }); return; }
+        if (c.dataset.w === st.w) { P.stop(); dimOthers(c); await good(c, st.w, isT(st.w) ? hasLine(st.w) : `That's ${st.w}!`); res({ ok: !miss, miss: !!miss, w: st.w }); return; }
         miss++; loseLife(); bad(c); A.seq(['t:oops', 0.1, 'w:' + st.w]);
         if (miss >= 2) area.querySelector(`.opt[data-w="${st.w}"]`)?.classList.add('hint');
       });
@@ -568,18 +576,18 @@ const STEPS = {
   sort(st, tok) {
     return new Promise(res => {
       const yes = isT(st.w), l = L.lesson.letter;
-      setStep(`Does it start with /${l}/?`, `<div class="oxrow">${pic(st.w, 'big')}<div class="ox"><button class="opt oxb o" data-v="1" aria-label="Yes">${I.o}</button><button class="opt oxb x" data-v="0" aria-label="No">${I.x}</button></div></div>`, '',
+      setStep(inWord() ? `Do you hear /${l}/?` : `Does it start with /${l}/?`, `<div class="oxrow">${pic(st.w, 'big')}<div class="ox"><button class="opt oxb o" data-v="1" aria-label="Yes">${I.o}</button><button class="opt oxb x" data-v="0" aria-label="No">${I.x}</button></div></div>`, '',
         { sub: 'Tap the picture to hear it again.', hint: hintEl(`.oxb.${yes ? 'o' : 'x'}`) });
-      const P = prompt(tok, ['w:' + st.w, 0.25].concat(firstOf('sort') ? ['t:sort', 0.1] : []).concat(['s:' + l])); P.play();
+      const P = prompt(tok, ['w:' + st.w, 0.25].concat(firstOf('sort') ? [inWord() ? 't:hear' : 't:sort', 0.1] : []).concat(['s:' + l])); P.play();
       area.querySelector('.pc').onclick = () => { A.stopVoice(); A.say('w:' + st.w); };
       let miss = 0;
       choose([...area.querySelectorAll('.oxb')], async b => {
         if ((b.dataset.v === '1') === yes) {
-          P.stop(); await good(b, null, yes ? `${st.w} starts with /${l}/.` : `${st.w} starts with a different sound.`); if (yes) await chant(st.w);
+          P.stop(); await good(b, null, yes ? hasLine(st.w, l) : noLine(st.w)); if (yes) await chant(st.w);
           res({ ok: !miss, miss: !!miss, w: st.w }); return;
         }
         miss++; loseLife(); bad(b);
-        if (yes) chant(st.w); else A.seq(['t:notthis', 0.1, 'w:' + st.w]);
+        if (yes) chant(st.w); else A.seq([inWord() ? 't:notthis_in' : 't:notthis', 0.1, 'w:' + st.w]);
       });
     });
   },
@@ -587,9 +595,9 @@ const STEPS = {
     return new Promise(res => {
       const targets = st.opts.filter(isT), l = L.lesson.letter;
       setStep(`Find the /${l}/ pictures`, `<div class="row four">${st.opts.map(w => pic(w)).join('')}</div>`, '',
-        { sub: `Pick every picture that starts with /${l}/, then tap Check.`, help: 'Tap a picture to hear it.',
+        { sub: `Pick every picture ${inWord() ? 'with' : 'that starts with'} /${l}/, then tap Check.`, help: 'Tap a picture to hear it.',
           hint: () => [...area.querySelectorAll('.opt')].find(c => isT(c.dataset.w) && !c.classList.contains('sel') && !c.classList.contains('right'))?.classList.add('hint') });
-      const P = prompt(tok, (firstOf('findall') ? ['t:findall', 0.15] : []).concat(['s:' + l, 0.1, 's:' + l])); P.play();
+      const P = prompt(tok, (firstOf('findall') ? [inWord() ? 't:findall_in' : 't:findall', 0.15] : []).concat(['s:' + l, 0.1, 's:' + l])); P.play();
       const cards = [...area.querySelectorAll('.opt')];
       let miss = 0, busy = false;
       cards.forEach(c => c.onclick = () => {
@@ -607,7 +615,7 @@ const STEPS = {
           await good(null, null, `They all start with /${l}/.`); res({ ok: !miss, miss: !!miss, w: targets[0] }); return;
         }
         miss++; loseLife();
-        if (wrong.length) wrong.forEach(c => bad(c, `${wrong[0].dataset.w} starts with a different sound.`));
+        if (wrong.length) wrong.forEach(c => bad(c, noLine(wrong[0].dataset.w)));
         else { A.sfx.bad(); feedback('bad', left === 1 ? 'Find one more!' : `Find ${left} more!`); tata('oops'); setTimeout(() => tata(restPose), 900); }
         busy = false;
       });
@@ -1097,7 +1105,7 @@ function stepWords(st) {
 }
 function openParent() {
   const Lg = LESSON_GOALS[L.lesson?.n] || {}, g = STOP_GOALS[L.node?.id], mode = lessonEl.dataset.mode;
-  const st = mode === 'quiz' ? L.cur : null, tip = st ? STEP_TIPS[st.t] : MODE_TIPS[mode === 'quiz' ? 'plan' : mode];
+  const st = mode === 'quiz' ? L.cur : null, tip = st ? ((STEP_TIPS_BY_LESSON[L.lesson?.n] || {})[st.t] || STEP_TIPS[st.t]) : MODE_TIPS[mode === 'quiz' ? 'plan' : mode];
   const words = stepWords(st), sent = st && (st.text || (st.lines || []).map(x => x.text).join('  '));
   const parts = (L.parts || []).map((p, k) => `<li class="${k < L.partI ? 'done' : k === L.partI ? 'now' : ''}">${partInfo(p).name}</li>`).join('');
   $('#psBody').innerHTML = `

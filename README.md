@@ -35,6 +35,12 @@ Say It · Sort It Out · Trace and Write · Say and Write) · 각 Activity의 G-
 - **워크시트** `worksheets.html?from=X&lesson=N` (`js/worksheets.js`, `js/ws-data.js`, `css/worksheets.css`): 선생님이 보낸 아이별 워크시트(가짜 배정)를
   앱에서 손가락으로 풀고 채점 · 저장(`pp.ws.<learnerId>`), 인쇄는 보조(A4 가로). 여섯 시안 홈에 메뉴 + 새 장 수.
 
+- **레슨 2(Aa · short a) 열림** (12/9, 사용자: "lesson3면 lesson1~2는 다 열어줘야지" — 수업 레슨까지는 모두 열림, 4·5는 잠금):
+  Constella 레슨 2 수업 순서(`data/constella/FP.K.U1L2.*`, 로그인 필요)의 교재 팩(sb-*)은 공개 화면이 없어(404) 본학습은 레슨팩 내용으로 앱에서 다시 만듦
+  (`js/course.js` l2-*, `tools/build_plan.py` STOPS2 16칸, 칸 id `a-*`). 노래 · Constella 따라 쓰기(A a) · G-Learning 게임(Heart Words, Story Hut, Listen Post 3D,
+  Word Blocks, Dancing Robot, Art Exhibition)은 프레임. /a/는 낱말 가운데서도 들리므로(cat, bag) course.js `has` 목록으로 판정(main.js `isT`·`hasLine`).
+  낱말 그림 `tools/build_words.py`, 음성은 `tools/build_voice_l2.py`로 추가(전체 빌드 `build_voice.py`에도 같은 목록). 학부모 목표 `goals.js` 2, 워크시트 `ws-data.js` 레슨 2.
+
 ## Lesson Plan → 칸 (`js/plan.js`, `tools/build_plan.py`)
 - 원본: `data/constella/FP.K.U1L1.flow.json` (백오피스 `/api/v1/content/lessons/FP.K.U1L1/flow`, 로그인 필요 — 받는 법 `tools/fetch_plan.md`).
   콘텐츠는 제목으로 찾아 넣고, 없으면 빌드가 멈춘다. 썸네일은 `assets/thumbs/`로 받아 둔다.

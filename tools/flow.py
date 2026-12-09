@@ -11,7 +11,7 @@ OUT = pathlib.Path.home() / '.cache/agent-scratch/phonics-path/flow'; OUT.mkdir(
 ANSWER = """async (wrongFirst) => {
   const st = PP.L.cur; if (!st) return 'none';
   const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)], sleep = ms => new Promise(r => setTimeout(r, ms));
-  const LT = PP.L.lesson.letter, isT = w => w[0].toLowerCase() === LT;
+  const LT = PP.L.lesson.letter, isT = w => PP.L.lesson.has ? PP.L.lesson.has.includes(w.toLowerCase()) : w[0].toLowerCase() === LT;
   const main = async () => { for (let k = 0; k < 80 && q('#btnMain').classList.contains('off'); k++) await sleep(100); q('#btnMain').click(); await sleep(350); };
   const pickCheck = async el => { el.click(); await sleep(200); await main(); };
   const until = async (f, n = 80) => { for (let k = 0; k < n && !f(); k++) await sleep(150); };

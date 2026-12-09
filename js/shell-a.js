@@ -17,7 +17,8 @@ let api = null, page = 'home', lessonN = 3, back = 'home', song = 'Alphabet Song
 const PAGES_TAB = { home: 'home', path: 'path', lessons: 'path', rewards: 'rewards', me: 'me', parents: 'parents' };
 // round 3 (user: "학부모가 학습플로우와 학습목표를 알수 있게 … 도와주기 쉬운 ui구조"): a Parents tab and a goal line per stop
 // (no goals on the child's home — user: "홈에 학습목표가 들어가면 안되지")
-const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1', 'line3'], ['line2'], ['context', 'fluency', 'story'], ['hfw'], ['trace']] };
+const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1', 'line3'], ['line2'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
+  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
 const TIPS = ['하루 15~20분, 2~3칸이면 충분해요. 매일 조금씩이 가장 좋아요.', '정답을 바로 알려 주기보다 "다시 들어 볼까?" 하고 기다려 주세요.', '끝난 칸은 언제든 다시 할 수 있어요. 별 3개를 함께 목표로 해 보세요.'];
 const BUDDY = { tata: { img: 'assets/img/chars/tata.webp', bg: '#ffe6d3' }, bobo: { img: 'assets/img/chars/bobo.webp', bg: '#dde9ff' }, nunu: { img: 'assets/img/chars/nunu.webp', bg: '#fff1c2' } };
 const ICX = {
@@ -157,9 +158,10 @@ const head = (title, sub, extra = '') => `<header class="a-head" data-i><button 
 const VIEWS = {
   home() {
     const s = stats(api), f = featured(api), b = myBadges().filter(x => x.on).length;
-    const l3 = lessonOf(3), l1 = lessonOf(1);
+    const l3 = lessonOf(3), l2 = lessonOf(2), l1 = lessonOf(1);
     const slides = [
       { n: 3, chip: 'Featured lesson', title: 'Lesson 3 · Ss', sub: 'Meet s, blend s · a · m and read “I am Sam.”', art: 'assets/context/p1.webp', done: l3.done, total: l3.total, tint: '#e8f4ff' },
+      { n: 2, chip: 'Keep going', title: 'Lesson 2 · Aa', sub: 'Short a — apple, cat, bag and "I can run."', art: 'assets/img/chars/nunu-book.webp', pic: 'assets/words/apple.webp', done: l2.done, total: l2.total, tint: '#eef7e6' },
       { n: 1, chip: 'Keep going', title: 'Lesson 1 · Mm', sub: 'The /m/ sound — moon, milk, map and mop.', art: 'assets/img/chars/bobo-point.webp', pic: 'assets/words/milk.webp', done: l1.done, total: l1.total, tint: '#fff3e0' },
     ];
     const sl = slides[banner % slides.length];
@@ -204,19 +206,19 @@ const VIEWS = {
   },
   path() {
     const ls = lessons(api), l = ls.find(x => x.n === lessonN && x.open) || ls.find(x => x.n === 3);
-    const pct = Math.round(100 * l.done / l.total), word = l.n === 3 ? 'sun' : 'mop';
+    const pct = Math.round(100 * l.done / l.total), word = { 1: 'mop', 2: 'apple', 3: 'sun' }[l.n] || 'sun';
     const rows = l.stops.map((x, i) => {
       const n = x.it.n, h = '';
       const parts = (n.parts || []).length, sub = `${esc(n.sec || '')} · ${parts} ${parts === 1 ? 'part' : 'parts'}`;
       const end = x.st === 'done' ? `<span class="rs">${[0, 1, 2].map(k => `<i class="${k < x.stars ? 'on' : ''}" style="--k:${k}"></i>`).join('')}</span><span class="re ok">${ICX.check}</span>`
         : x.st === 'cur' ? `<span class="re go">${ICX.play}</span>` : `<span class="re lk">${ICX.lockS}</span>`;
-      const g = l.n === 3 && STOP_GOALS[n.id] ? `<em class="rg">${STOP_GOALS[n.id].goal}</em>` : '';
+      const g = l.n !== 1 && STOP_GOALS[n.id] ? `<em class="rg">${STOP_GOALS[n.id].goal}</em>` : '';
       return `${h}<button class="a-row is-${x.st}" data-row="${i}" data-key="${x.it.key}"><img class="rt" src="${stopArt(n)}" alt=""><span class="rn"><b>${esc(n.name)}</b><small>${sub}</small>${g}</span>${end}</button>`;
     }).join('');
     const chips = ls.map(x => `<button class="a-lchip${x.n === l.n ? ' on' : ''}${x.open ? '' : ' off'}" ${x.open ? `data-lesson-switch="${x.n}"` : ''}>${x.open ? '' : ICX.lockS}<b>${x.up}${x.letter}</b></button>`).join('');
     return `<section class="a-path">
       <aside class="ap-left">
-        <header class="ap-head" data-i><span class="ap-icon"><b>${l.up}${l.letter}</b></span><div><h1>Lesson ${l.n} · ${l.up}${l.letter}</h1><p>${l.n === 3 ? 'Sounds, words and reading with S' : 'Sounds and words with M'}</p></div></header>
+        <header class="ap-head" data-i><span class="ap-icon"><b>${l.up}${l.letter}</b></span><div><h1>Lesson ${l.n} · ${l.up}${l.letter}</h1><p>${{ 3: 'Sounds, words and reading with S', 2: 'Short a, words and reading with A' }[l.n] || 'Sounds and words with M'}</p></div></header>
         <div class="ap-prog" data-i><span class="a-bar"><i style="width:${pct}%"></i></span><b>${l.done} / ${l.total}</b></div>
         <article class="a-lotd" data-i><small>Letter of the Day</small>
           <div class="lo-art"><span class="lo-l"><b>${l.up}</b><b class="lo">${l.letter}</b></span><img src="assets/words/${word}.webp" alt=""></div>
@@ -243,9 +245,10 @@ const VIEWS = {
     return `<section class="a-sub">${head('Phonics Games', 'Play with the sounds you learned.')}${sec('Our games', 'games')}${sec('Picture games', 'pictureGames')}${sec('G-Learning', 'glearning')}</section>`;
   },
   stories() {
-    const l = lessonOf(3), pick = ['context', 'story', 'fluency'];
-    const cards = pick.map(id => l.stops.find(x => x.it.n.id === id)).filter(Boolean);
-    const blurb = { context: 'I am Sam. Sam can run. Can Sam run?', story: 'I can see a ball, a bone, a bowl … and Sam!', fluency: 'Read four sentences with the words lighting up.' };
+    const l = lessonOf(3), l2 = lessonOf(2), pick = ['context', 'story', 'fluency'];
+    const cards = pick.map(id => l.stops.find(x => x.it.n.id === id)).concat((l2?.open ? ['a-ican'] : []).map(id => l2.stops.find(x => x.it.n.id === id))).filter(Boolean);
+    const blurb = { context: 'I am Sam. Sam can run. Can Sam run?', story: 'I can see a ball, a bone, a bowl … and Sam!', fluency: 'Read four sentences with the words lighting up.',
+      'a-ican': 'Lesson 2 · I can run. I can swing. I am happy.' };
     return `<section class="a-sub">${head('Stories', 'Read along with Sam.')}
       <div class="a-stories">${cards.map(x => `<button class="a-story is-${x.st}" data-i data-row-key="${x.it.key}"><span class="sa"><img src="${stopArt(x.it.n)}" alt=""></span><span class="sb"><b>${esc(x.it.n.name)}</b><small>${blurb[x.it.n.id]}</small>
         <span class="a-mini-cta">${x.st === 'lock' ? ICX.lockS + ' Locked' : x.st === 'done' ? 'Read again' : 'Read now'} ${x.st === 'lock' ? '' : ICX.next}</span></span></button>`).join('')}</div></section>`;
@@ -295,10 +298,10 @@ const VIEWS = {
     let sec = null;
     const flow = l.stops.map(x => {
       const n = x.it.n, head = n.sec !== sec ? (sec = n.sec, `<h5>${esc(n.sec)}</h5>`) : '';
-      const g = l.n === 3 ? STOP_GOALS[n.id]?.goal || '' : '';
+      const g = l.n !== 1 ? STOP_GOALS[n.id]?.goal || '' : '';
       return `${head}<button class="pf-row is-${x.st}" data-row-key="${x.it.key}"><span class="pf-st">${x.st === 'done' ? ICX.check : x.st === 'cur' ? ICX.play : ICX.lockS}</span><span class="pf-tx"><b>${esc(n.name)}</b>${g ? `<small>${g}</small>` : ''}</span>${x.st === 'done' ? `<span class="rs">${[0, 1, 2].map(k => `<i class="${k < x.stars ? 'on' : ''}"></i>`).join('')}</span>` : ''}</button>`;
     }).join('');
-    const cur = l.cur || l.stops[l.stops.length - 1], cg = l.n === 3 ? STOP_GOALS[cur.it.n.id] : null;
+    const cur = l.cur || l.stops[l.stops.length - 1], cg = l.n !== 1 ? STOP_GOALS[cur.it.n.id] : null;
     const today = api.todayIdx(), week = (G.week || []).map((w, i) => `<li class="${i === today ? 'today' : ''}"><b>${w.split(' · ')[0]}</b><span>${w.split(' · ').slice(1).join(' · ')}</span></li>`).join('');
     const weak = (api.S.weak || []).filter(w => /^[a-z]+$/.test(w));
     const per = s.week.map((d, i) => api.S.days.includes(d) ? 8 + ((i * 7 + s.stops * 3) % 14) : 0), tot = per.reduce((a, b) => a + b, 0) || s.stops * 6, max = Math.max(20, ...per);

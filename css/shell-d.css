@@ -389,3 +389,9 @@
 .ws-n { position: absolute; right: -5px; top: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #ff5f7e; color: #fff; font-style: normal; font-weight: 700; font-size: 12.5px; line-height: 22px; text-align: center; box-shadow: 0 0 0 3px #fff; }
 .dstage.pp .d-wsb { display: none; }
 .dstage.pp .d-wst { display: flex; }
+
+/* parent center: which lesson (Lesson 2 opened 2026-12-09 — every lesson up to the class's lesson is open) */
+.d-plch { flex: none; display: flex; gap: 4px; padding: 5px; background: var(--d-chip); border-radius: 30px; }
+.d-plch button { height: 40px; min-width: 48px; padding: 0 12px; border-radius: 20px; font-family: var(--d-font); font-size: 16px; font-weight: 700; color: var(--d-ink2); }
+.d-plch button.on { background: var(--d-ink); color: var(--d-white); }
+.dstage.pp .d-plch { order: 2; }

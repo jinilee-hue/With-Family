@@ -27,6 +27,11 @@ SENTENCES3 = {'sip': 'Sip soup with a spoon.', 'iamsam': 'I am Sam.', 'iseesam':
 # the POLY in context pages (their sentences are only in the pictures) and the HFW / sentence words without pack audio: kit TTS fill
 EXTRA3 = {'amisam': 'Am I Sam?', 'samcanrun': 'Sam can run.', 'cansamrun': 'Can Sam run?', 'samcansit': 'Sam can sit.', 'samcanhop': 'Sam can hop.'}
 EXTRA_WORDS3 = {'i': 'I', 'a': 'a', 'run': 'run', 'sit': 'sit', 'hop': 'hop'}
+# Lesson 2 (short a), opened 2026-12-09 — same lists as tools/build_voice_l2.py (which added them without a full rebuild)
+WORDS2 = ('ant cat bag log pin fan apple bite that cap goat van pot hat ax milk moon bat cab jam pan bed nose wave mop '
+          'sit hop run swing slide happy like dance can am i to').split()
+SENTENCES2 = {'bite': 'Bite that apple.', 'icanrun': 'I can run.', 'canirun': 'Can I run?', 'iliketodance': 'I like to dance.',
+              'icansit': 'I can sit.', 'icanhop': 'I can hop.', 'icanswing': 'I can swing.', 'icanslide': 'I can slide.', 'iamhappy': 'I am happy.'}
 SR = 24000
 FR = int(SR * .01)
 LEAD, TAIL = .10, .25
@@ -70,6 +75,10 @@ LINES = {
     'baskets': 'Which sound does it start with? Tap the basket!',
     'match': 'Listen and tap the matching picture!',
     'next': 'Great! Tap next!',
+    'meet_a': 'This is A! Tap it and listen!',
+    'hear': 'Do you hear this sound?',
+    'findall_in': 'Find all the pictures with this sound!',
+    'notthis_in': "That one doesn't have this sound.",
 }
 LINES_KO = {
     'hello': '안녕! 오늘도 소리 놀이 해 볼까?',
@@ -107,6 +116,10 @@ LINES_KO = {
     'baskets': '어떤 소리로 시작할까? 바구니를 눌러 볼까?',
     'match': '잘 듣고 맞는 그림을 눌러 볼까?',
     'next': '잘했어! 다음을 눌러 볼까?',
+    'meet_a': '이건 에이야! 눌러서 소리를 들어 볼까?',
+    'hear': '이 소리가 들릴까?',
+    'findall_in': '이 소리가 나는 그림을 모두 찾아 볼까?',
+    'notthis_in': '그건 이 소리가 안 나.',
 }
 assert set(LINES) == set(LINES_KO), set(LINES) ^ set(LINES_KO)
 
@@ -174,7 +187,7 @@ for w in WORDS3:
     dst = OUT / f'w_{w}.mp3'
     clips[f'w:{w}'] = [dst.name, *trim(src, dst)]
 s3 = pk3['sound']; dst = OUT / 's_s.mp3'; clips['s:s'] = [dst.name, *trim(s3['audio'], dst)]
-pk2 = lessonpack.load(lessonpack.pack_dir('FP.K.U1L2'))
+pk2 = lessonpack.fill(lessonpack.load(lessonpack.pack_dir('FP.K.U1L2')), log=lambda *a: None)
 dst = OUT / 's_a.mp3'; clips['s:a'] = [dst.name, *trim(pk2['sound']['audio'], dst)]
 for key, text in SENTENCES3.items():
     s = next(x for x in pk3['sentences'] if x['text'] == text)
@@ -186,6 +199,15 @@ for key, text in EXTRA3.items():
 for key, text in EXTRA_WORDS3.items():
     dst = OUT / f'w_{key}.mp3'
     clips[f'w:{key}'] = [dst.name, *trim(lessonpack._tts(pk3, text), dst)]
+for w in WORDS2:
+    if f'w:{w}' in clips:
+        continue
+    e = pk2['words'].get(w); audio = e and e.get('audio')
+    dst = OUT / f'w_{w}.mp3'
+    clips[f'w:{w}'] = [dst.name, *trim(audio or lessonpack._tts(pk2, 'I' if w == 'i' else w), dst)]
+for key, text in SENTENCES2.items():
+    dst = OUT / f'x_{key}.mp3'
+    clips[f'x:{key}'] = [dst.name, *trim(lessonpack._tts(pk2, text), dst, floor_db=-45)]
 print('pack clips', len(clips))
 
 jobs = [(f't:{k}', t, 'en') for k, t in LINES.items()] + [(f'k:{k}', t, 'ko') for k, t in LINES_KO.items()]

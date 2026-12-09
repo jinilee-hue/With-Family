@@ -172,8 +172,8 @@ const VIEW = {
   parents() {
     const l = focusLesson(), LG = LESSON_GOALS[l.n] || { title: '', summary: '', goals: [], words: [], sentences: [], week: [] }, s = stats(api), k = streak();
     const doneIds = new Set(l.stops.filter(x => x.st === 'done').map(x => x.it.n.id));
-    const MAP = { 0: ['lsc', 'learn-blend', 'line1'], 1: ['line2'], 2: ['context', 'fluency', 'story'], 3: ['hfw'], 4: ['trace'] };
-    const goalDone = i => l.n === 3 ? (MAP[i] || []).every(id => doneIds.has(id)) : l.done === l.total;
+    const MAP = l.n === 2 ? { 0: ['a-lower', 'a-learn'], 1: ['a-sayit', 'a-sort'], 2: ['a-hfw'], 3: ['a-ican', 'a-fluency'], 4: ['a-trace'] } : { 0: ['lsc', 'learn-blend', 'line1'], 1: ['line2'], 2: ['context', 'fluency', 'story'], 3: ['hfw'], 4: ['trace'] };
+    const goalDone = i => l.n !== 1 ? (MAP[i] || []).every(id => doneIds.has(id)) : l.done === l.total;
     const c = l.stops.find(x => x.st === 'cur'), cg = c && STOP_GOALS[c.it.n.id];
     // the flow, grouped by the Lesson Plan section (the part of the section name before " · ")
     let grp = null, num = 0;

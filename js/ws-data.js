@@ -17,6 +17,18 @@ export const CLASSES = [
       { text: 'Sam can sit.', key: 'x:samcansit', words: ['Sam', 'can', 'sit.'], right: 'assets/context/p5.webp', wrong: 'assets/context/p6.webp' },
     ],
     sheets: ['trace', 'circle', 'match', 'first', 'read'] },
+  // Lesson 2 (short a), opened 2026-12-09: /a/ is heard inside the word (cat, bag), so `inWord` — the circle sheet asks "with /a/",
+  // and the first-letter sheet uses the words that START with a (firstWords) next to m / s words
+  { n: 2, letter: 'a', up: 'A', title: 'Aa', sound: '/a/', date: '12/3', day: '목', due: '12/5', dueDay: '금', inWord: true,
+    words: ['cat', 'bag', 'fan', 'ant', 'apple', 'ax', 'cap', 'hat', 'van', 'jam', 'pan', 'bat'],
+    others: ['log', 'pin', 'goat', 'pot', 'bed', 'nose', 'wave', 'moon', 'mop', 'milk', 'sun', 'sock'],
+    bank: ['a', 'm', 's'], firstWords: ['ant', 'apple', 'ax'], firstMix: ['moon', 'mop', 'milk', 'sun', 'sock'],
+    read: [   // the "I Can" book (Lesson 2): two pictures differ only by the action, so the child has to read
+      { text: 'I can run.', key: 'x:icanrun', words: ['I', 'can', 'run.'], right: 'assets/words/run.webp', wrong: 'assets/words/sit.webp' },
+      { text: 'I can swing.', key: 'x:icanswing', words: ['I', 'can', 'swing.'], right: 'assets/words/swing.webp', wrong: 'assets/words/slide.webp' },
+      { text: 'I can hop.', key: 'x:icanhop', words: ['I', 'can', 'hop.'], right: 'assets/words/hop.webp', wrong: 'assets/words/run.webp' },
+    ],
+    sheets: ['trace', 'circle', 'match', 'first', 'read'] },
   { n: 1, letter: 'm', up: 'M', title: 'Mm', sound: '/m/', date: '12/2', day: '수', due: '12/4', dueDay: '금',
     words: ['moon', 'milk', 'mop', 'map', 'mouse', 'mug', 'man', 'mask', 'mitten', 'monkey', 'mushroom', 'mat'],
     others: ['sun', 'apple', 'ball', 'fish', 'fox', 'egg', 'kite', 'doll', 'heart', 'gift', 'ten', 'lid'],
@@ -29,8 +41,11 @@ export const classOf = n => CLASSES.find(c => c.n === +n) || CLASSES[0];
 export const KINDS = {
   trace: { t: c => `Trace the letter ${c.up}${c.letter}`, i: () => 'Start at the number 1 and follow the dots with your finger.', p: () => 'Start at the number 1. Trace the dots, then write on your own.', ko: '따라 쓰기',
     tip: c => `부모님과 함께: 숫자 1에서 시작해 화살표 방향으로 쓰는지 봐 주세요. 쓰면서 "${c.sound}" 소리를 같이 내요.`, say: c => ['t:trace', 0.2, 's:' + c.letter] },
-  circle: { t: c => `Circle the ${c.sound} pictures`, i: c => `Tap every picture that starts with ${c.sound}. Tap again to undo.`, p: c => `Circle every picture that starts with ${c.sound}.`, ko: '첫소리 찾기',
-    tip: c => `부모님과 함께: 그림 이름을 천천히 말해 주고, 첫소리 "${c.sound}"가 들리는지 아이가 고르게 해 주세요.`, say: c => ['t:findall', 0.2, 's:' + c.letter] },
+  circle: { t: c => `Circle the ${c.sound} pictures`, i: c => `Tap every picture ${c.inWord ? 'with' : 'that starts with'} ${c.sound}. Tap again to undo.`,
+    p: c => `Circle every picture ${c.inWord ? 'with' : 'that starts with'} ${c.sound}.`, ko: c => (c.inWord ? '소리 찾기' : '첫소리 찾기'),
+    tip: c => c.inWord ? `부모님과 함께: 그림 이름을 천천히 늘여 말해 주고("c-aaa-t"), ${c.sound} 소리가 들리는지 아이가 고르게 해 주세요.`
+      : `부모님과 함께: 그림 이름을 천천히 말해 주고, 첫소리 "${c.sound}"가 들리는지 아이가 고르게 해 주세요.`,
+    say: c => [c.inWord ? 't:findall_in' : 't:findall', 0.2, 's:' + c.letter] },
   match: { t: () => 'Match the word and the picture', i: () => 'Tap a picture, then tap its word.', p: () => 'Draw a line from each picture to its word.', ko: '낱말 · 그림 잇기',
     tip: () => '부모님과 함께: 낱말을 손가락으로 짚으며 읽고, 소리 버튼으로 확인해 보세요.', say: () => ['t:words'] },
   first: { t: () => 'Write the first letter', i: () => 'Tap a letter, then tap the box to fill it in.', p: () => 'Say the word. Write the first letter in the box.', ko: '첫 글자 쓰기',

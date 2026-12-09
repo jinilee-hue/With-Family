@@ -63,6 +63,10 @@ export const STOP_ART = {
   context: 'assets/context/p1.webp', fluency: 'assets/context/p3.webp', hfw: 'assets/words/see.webp', story: 'assets/words/ball.webp',
   trace: 'assets/words/sun.webp', dictation: 'assets/words/mouse.webp', build: 'assets/context/sam-boy.webp', sort: 'assets/words/seal.webp',
   'read-write': 'assets/words/apple.webp', review: 'assets/context/p2.webp',
+  // Lesson 2 (short a)
+  'a-lower': 'assets/words/ant.webp', 'a-learn': 'assets/words/apple.webp', 'a-sayit': 'assets/words/cat.webp', 'a-hfw': 'assets/words/can.webp',
+  'a-ican': 'assets/words/run.webp', 'a-trace': 'assets/words/hat.webp', 'a-dict': 'assets/words/ax.webp', 'a-build': 'assets/words/fan.webp',
+  'a-sort': 'assets/words/bat.webp', 'a-sw': 'assets/words/bag.webp', 'a-fluency': 'assets/words/swing.webp', 'a-check': 'assets/words/happy.webp',
 };
 /** a picture for a stop: the map above, else its first content's thumbnail (songs, chants, games) */
 export function stopArt(n) {

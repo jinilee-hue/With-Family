@@ -7,6 +7,7 @@ so a renamed or removed content stops the build instead of silently linking the 
 A stop = one place on the lesson's garden path. Its parts play in order: 'frame' = the Constella / G-Learning content
 itself (public URL, embeddable), 'quiz' = this app's simple check (course.js nodes), 'shelf' = a choice of games.
 - Lesson 1 (FP.K.U1L1, m): the 2026-12-08 first build, Meaning First levels between the blocks.
+- Lesson 2 (FP.K.U1L2, a): opened 2026-12-09; its Student Book packs have no public screen, so every main activity is rebuilt in the app.
 - Lesson 3 (FP.K.U1L3, s): 본학습 follows its Lesson Plan section by section (user 2026-12-08 "본학습은 lesson3을 기준으로")
   — Learn and Blend → Blend It Line 1–3 → In Context → Fluency Reading → HFW → Take-Home Book → Trace → Dictation →
   Word Building → Sort → Read and Write → Build Fluency, with the songs at both ends and a game shelf last.
@@ -21,7 +22,7 @@ DATA = ROOT / 'data/constella'
 THUMBS = ROOT / 'assets/thumbs'
 PLAY = 'https://devconstella.polarislabs.ai.kr'
 PACK_URL = {'trace-and-write': f'{PLAY}/learn/trace-and-write/FP.K.U1L1'}
-TBS = ['FP.K.U1L1', 'FP.K.U1L3']
+TBS = ['FP.K.U1L1', 'FP.K.U1L3', 'FP.K.U1L2']
 
 ENT, WORDS, FLOW = {}, {}, {}
 for tb in TBS:
@@ -183,6 +184,47 @@ for st in STOPS3:
             if it['title'] == 'In Class · Picture Game · Picture Kart':
                 it['url'] = f'{PLAY}/play/picture-kart/{L3}'
 
+# ------------------------------------------------------------------ Lesson 2 (a) — opened 2026-12-09 (user: "lesson3면 lesson1~2는 다 열어줘야지")
+# Its Lesson Plan = Student Book packs (sb-*) that have no public screen (/play/sb-*/FP.K.U1L2 → 404), so the main activities are rebuilt
+# in the app (js/course.js l2-*, lesson pack FP.K.U1L2), in the Lesson Plan's order; the songs, the Constella trace (A a) and the
+# G-Learning games of each section stay frames. Stop ids start with "a-" so the parents' goals (js/goals.js) never collide with Lesson 3's.
+L2 = 'FP.K.U1L2'
+F2 = lambda t, l=None: frame(t, l, L2)
+
+
+def G2(title, label):
+    """a G-Learning game inside a lesson stop (its chip says Game)"""
+    return {**F2(title, label), 'kind': 'game'}
+
+
+_t2 = ENT[L2]['In Class · Trace and Write · SB p27 Trace and Write']
+TRACE2 = {'type': 'frame', 'label': 'Trace A a', 'title': 'Trace and Write · A a', 'url': f'{PLAY}/learn/trace-and-write/{L2}', 'thumb': thumb(_t2),
+          'src': f'{L2} · Handwriting · Trace and Write'}
+ABC_MORE = ('In Class · Alphabet Song · Pipe Song', 'In Class · Alphabet Song · Popcorn_Party_v6', 'In Class · Alphabet Song · Freeze', 'In Class · Alphabet Song · Rock Band', 'In Class · Alphabet Song · Train')
+DANCE_MORE = ('Dance with ABC · Disco Dance', 'Dance with ABC · Action Song', 'Dance with ABC · Shape Song', 'Dance with ABC · Body Shape Song')
+STORY_HUT = 'Story Hut · 이야기 오두막 — FPR K Lesson 2 ④'
+STOPS2 = [
+    dict(id='a-song', kind='song', name='Alphabet Song', sec='Song', parts=[F2('In Class · Alphabet Song · Stretch_Time_DinoABC', 'Alphabet Song · Stretch Time')],
+         more=[F2(t, t.split(' · ')[-1].replace('_v6', '').replace('_', ' ')) for t in ABC_MORE]),
+    dict(id='a-lower', kind='learn', name='Lowercase Letters', sec='Alphabet · p21–22', parts=[learn('l2-lower', 'Lowercase Letters')]),
+    dict(id='a-learn', kind='learn', name='Learn and Say', sec='Introduction · p23', parts=[learn('l2-intro', 'Meet Aa'), quiz('l2-meet')]),
+    dict(id='a-sayit', kind='learn', name='Say It', sec='Introduction · p23 · short a', parts=[learn('l2-sayit', 'Say It')]),
+    dict(id='a-hfw', kind='learn', name='Words to Know', sec='HFW · p24 · I · can', parts=[learn('l2-hfw', 'Read · Spell · Write'), G2('Heart Words', 'Heart Words')]),
+    dict(id='a-ican', kind='story', name='I Can', sec='Read Connected Text · p25', parts=[learn('l2-book', 'I Can'), G2(STORY_HUT, 'Story Hut')]),
+    dict(id='a-trace', kind='learn', name='Trace and Write', sec='Handwriting · p27', parts=[learn('l2-trace', 'Trace and Write'), TRACE2]),
+    dict(id='a-dict', kind='learn', name='Think and Write', sec='Dictation · p28', parts=[learn('l2-dict', 'Think and Write'), G2('Listen Post 3D', 'Listen Post 3D')]),
+    dict(id='a-build', kind='learn', name='Word Building', sec='Word Building · p29', parts=[learn('l2-build', 'Build the Word'), G2('Word Blocks', 'Word Blocks')]),
+    dict(id='a-sort', kind='learn', name='Sort It Out', sec='Sound Sort · p30', parts=[learn('l2-sort', 'Sort It Out'), quiz('l2-sortq')]),
+    dict(id='a-sw', kind='learn', name='Say and Write', sec='Practice · p31', parts=[learn('l2-sw', 'Say and Write')]),
+    dict(id='a-fluency', kind='story', name='Build Fluency', sec='Review · p32', parts=[learn('l2-fluency', 'Build Fluency'), G2('Dancing Robot', 'Dancing Robot')]),
+    dict(id='a-draw', kind='game', name='Draw About It', sec='Writing Extension · p33', parts=[G2('Art Exhibition', 'Art Exhibition')]),
+    dict(id='a-check', kind='review', name='Fluency Check', sec='Assessment · p34', parts=[learn('l2-fcheck', 'Fluency Check'), quiz('l2-review', 'Review')]),
+    dict(id='a-dance', kind='song', name='Dance with ABC', sec='Song', parts=[F2('Dance with ABC · Stretch_Time', 'Dance with ABC · Stretch Time')],
+         more=[F2(t, t.split(' · ')[-1].replace('_', ' ')) for t in DANCE_MORE]),
+    dict(id='a-games', kind='chest', name='G-Learning', sec='G-Learning', parts=[shelf('Pick a game', ['GL_Toy Catch', 'Heart Words', 'Word Blocks', 'Listen Post 3D', 'Dancing Robot',
+                                                                                                     'Art Exhibition', STORY_HUT, 'Balloon Pop! 풍선 터뜨리기', 'ABC Train', 'Rhythm Party'], L2)]),
+]
+
 # ------------------------------------------------------------------ catalogs for the Songs / Games tabs (both lessons, de-duplicated)
 def catalog(pred, label_fn):
     out, seen = [], set()
@@ -214,10 +256,11 @@ CATALOG = {'songs': songs, 'letterChants': letter, 'chants': chants, 'games': ga
 
 THUMBS.mkdir(parents=True, exist_ok=True)
 plan = {'source': 'Constella Lesson Plan (devconstella) — snapshots in data/constella',
-        'lessons': {L1: {'tb': L1, 'title': 'Lesson 1 · Mm', 'stops': STOPS1}, L3: {'tb': L3, 'title': 'Lesson 3 · Ss', 'stops': STOPS3}},
+        'lessons': {L1: {'tb': L1, 'title': 'Lesson 1 · Mm', 'stops': STOPS1}, L2: {'tb': L2, 'title': 'Lesson 2 · Aa', 'stops': STOPS2},
+                    L3: {'tb': L3, 'title': 'Lesson 3 · Ss', 'stops': STOPS3}},
         'catalog': CATALOG}
 jd = json.dumps(plan, ensure_ascii=False, indent=1)
 (ROOT / 'js/plan.js').write_text('/* generated by tools/build_plan.py from the Constella Lesson Plan snapshots — do not edit */\nexport const PLAN = ' + jd + ';\n', encoding='utf-8')
-for tb, st in ((L1, STOPS1), (L3, STOPS3)):
+for tb, st in ((L1, STOPS1), (L2, STOPS2), (L3, STOPS3)):
     print(tb, len(st), 'stops,', sum(len(s['parts']) for s in st), 'parts')
 print({k: len(v) for k, v in CATALOG.items()}, len(list(THUMBS.glob('*.webp'))), 'thumbs')

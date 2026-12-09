@@ -66,7 +66,10 @@ const FILTERS = [
   ['check', 'Check', IC.star, n => n.kind === 'review' || (n.parts || []).some(p => p.type === 'quiz')],
   ['game', 'Game', IC.game, n => ['game', 'chest'].includes(n.kind)],
 ];
-const GOAL_STOPS = [['lsc', 'learn-blend', 'line1'], ['line2', 'build'], ['context', 'fluency', 'story'], ['hfw'], ['trace']];
+const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1'], ['line2', 'build'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
+  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
+const LETTER_NAME = { 1: '엠', 2: '에이', 3: '에스' };
+let pLesson = 3;   // the lesson the parent center shows (chips in its header switch it)
 const PICTURED = new Set(['sun', 'sock', 'seal', 'sink', 'soap', 'saw', 'see', 'sip', 'soup', 'spoon', 'seven', 'moon', 'milk', 'mop', 'map', 'mouse', 'mug', 'man']);
 const pad = n => String(n).padStart(2, '0');
 const starRow = (on, cls = '') => `<span class="d-stars ${cls}">${[0, 1, 2].map(k => `<i class="${k < on ? 'on' : ''}">${IC.star}</i>`).join('')}</span>`;
@@ -438,10 +441,12 @@ function sheet(on) {
   sc.hidden = !on; sh.hidden = !on; root.querySelector('#dCanvas').classList.toggle('is-sheet', on);
   if (!on) return;
   sh.innerHTML = `<header class="d-ph"><h2><small>PARENTS</small>부모님</h2>
+      <nav class="d-plch" id="dPlch">${lessons(api).filter(x => x.open).map(x => `<button class="${x.n === L3().n ? 'on' : ''}" data-plesson="${x.n}">${x.up}${x.letter}</button>`).join('')}</nav>
       <nav class="d-ptabs" id="dPtabs">${PTABS.map(([k, ic, t]) => `<button class="d-ptab${k === ptab ? ' on' : ''}" data-ptab="${k}">${ic}<span>${t}</span></button>`).join('')}</nav>
       <button class="d-x" data-close aria-label="닫기">${IC.x}</button></header>
     <div class="d-pb" id="dPb"></div>`;
   sh.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { api.A.sfx.tap(); setTab(b.dataset.ptab); });
+  sh.querySelectorAll('[data-plesson]').forEach(b => b.onclick = () => { api.A.sfx.tap(); pLesson = +b.dataset.plesson; sh.querySelectorAll('[data-plesson]').forEach(x => x.classList.toggle('on', x === b)); setTab(ptab); });
   sh.querySelector('[data-close]').onclick = () => { api.A.sfx.tap(); page = 'home'; sheet(false); markPage(); };
   sc.onclick = () => { page = 'home'; sheet(false); markPage(); };
   setTab(ptab, true);
@@ -454,20 +459,21 @@ function setTab(t, first) {
   pb.innerHTML = PT[ptab](); pb.scrollTop = 0;
   if (!first) { pb.classList.remove('swap'); void pb.offsetWidth; pb.classList.add('swap'); }
   pb.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.sfx.tap(); api.A.say(b.dataset.say); });
-  pb.querySelectorAll('[data-stop3]').forEach(b => b.onclick = () => { const x = lessons(api).find(l => l.n === 3).stops[+b.dataset.stop3]; lessonN = 3; api.A.unlock(); api.A.sfx.tap(); page = 'home'; sheet(false); api.startLesson(x.it); });
+  pb.querySelectorAll('[data-stop3]').forEach(b => b.onclick = () => { const x = L3().stops[+b.dataset.stop3]; lessonN = L3().n; api.A.unlock(); api.A.sfx.tap(); page = 'home'; sheet(false); api.startLesson(x.it); });
   pb.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { api.A.sfx.tap(); setTab(b.dataset.goto); });
   pb.querySelectorAll('[data-guide]').forEach(b => b.onclick = () => { api.A.sfx.tap(); const q = new URLSearchParams(location.search); q.delete('stop'); q.delete('tab'); q.set('at', 'guide'); location.href = location.pathname + '?' + q; });
 }
-const L3 = () => lessons(api).find(x => x.n === 3);
+const L3 = () => lessons(api).find(x => x.n === pLesson && x.open) || lessons(api).find(x => x.n === 3);
+const LGo = () => LESSON_GOALS[L3().n] || LESSON_GOALS[3];
 const curOf = l => l.cur || l.stops.find(x => x.st !== 'done') || l.stops[l.stops.length - 1];
 const miniFace = (x, i, l) => { const c = stopCard(x, i, l.stops); return `<span class="d-mface" style="--c:${c.col}"><img class="${c.obj ? 'obj' : 'ph'}" src="${c.art}" alt="" loading="lazy"></span>`; };
 const PT = {
   goals() {
-    const l = L3(), LG = LESSON_GOALS[3], s = stats(api), byId = Object.fromEntries(l.stops.map(x => [x.it.n.id, x])), weak = [...new Set(api.S.weak || [])].slice(0, 8);
-    const goals = LG.goals.map((g, i) => { const ids = GOAL_STOPS[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';
+    const l = L3(), LG = LGo(), s = stats(api), byId = Object.fromEntries(l.stops.map(x => [x.it.n.id, x])), weak = [...new Set(api.S.weak || [])].slice(0, 8);
+    const goals = LG.goals.map((g, i) => { const ids = (GOAL_STOPS[l.n] || [])[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';
       return `<li class="${st}"><i>${st === 'done' ? IC.check : i + 1}</i><div><b>${esc(g.t)}</b><p>${esc(g.d)}</p></div>${ids.length ? `<em>${dn} / ${ids.length}칸</em>` : ''}</li>`; }).join('');
     return `<div class="d-pgrid"><div class="d-pcol">
-        <div class="d-lesc"><small>LESSON 3 · Ss · 이번 레슨 목표</small><h3>${esc(LG.title)}</h3><p>${esc(LG.summary)}</p></div>
+        <div class="d-lesc"><small>LESSON ${l.n} · ${l.up}${l.letter} · 이번 레슨 목표</small><h3>${esc(LG.title)}</h3><p>${esc(LG.summary)}</p></div>
         <ol class="d-goals">${goals}</ol></div>
       <div class="d-pcol">
         <section class="d-ss"><h4>${IC.chart}진행</h4><div class="d-nums"><div><b>${l.done}<small>/${l.total}</small></b><span>마친 칸</span></div><div><b>${s.stars}</b><span>별</span></div><div><b>${s.streak}</b><span>이번 주 학습일</span></div></div>
@@ -478,25 +484,25 @@ const PT = {
   },
   flow() {
     const l = L3(), groups = [];
-    l.stops.forEach((x, i) => { const n = x.it.n, top = String(n.sec || '').split(' · ')[0], g = STOP_GOALS[n.id];
+    l.stops.forEach((x, i) => { const n = x.it.n, top = String(n.sec || '').split(' · ')[0], g = l.n !== 1 ? STOP_GOALS[n.id] : null;
       if (!groups.length || groups[groups.length - 1].top !== top) groups.push({ top, rows: [] });
       const right = x.st === 'done' ? starRow(x.stars, 'sm') : x.st === 'cur' ? `<span class="d-nowc">${IC.play}지금</span>` : `<span class="d-lk">${IC.lock}</span>`;
       groups[groups.length - 1].rows.push(`<button class="d-frow is-${x.st}" ${x.st !== 'lock' ? `data-stop3="${i}"` : 'disabled'}>${miniFace(x, i, l)}<span class="d-ftx"><b>${pad(i + 1)} · ${esc(n.name)}</b><small>${esc(g?.goal || n.sec || '')}</small></span>${right}</button>`); });
-    return `<p class="d-lead">레슨 3은 ${l.total}칸이에요. 칸은 순서대로 열리고, 끝낸 칸은 별과 함께 언제든 다시 할 수 있어요. 열린 칸을 누르면 바로 시작해요.</p>
+    return `<p class="d-lead">레슨 ${l.n}은 ${l.total}칸이에요. 칸은 순서대로 열리고, 끝낸 칸은 별과 함께 언제든 다시 할 수 있어요. 열린 칸을 누르면 바로 시작해요.</p>
       <div class="d-flow">${groups.map(g => `<div class="d-fg"><h4>${esc(g.top)}</h4>${g.rows.join('')}</div>`).join('')}</div>`;
   },
   week() {
-    const LG = LESSON_GOALS[3], ti = api.todayIdx(), days = api.weekDays();
+    const LG = LGo(), ti = api.todayIdx(), days = api.weekDays();
     return `<p class="d-lead">하루 3~4칸, 15분 안팎이면 충분해요. 요일은 권장 순서예요 — 놓친 날은 다음 날 이어서 하면 돼요.</p>
-      <div class="d-wplan">${LG.week.map((w, i) => { const [d, ...r] = w.split(' · '), on = api.S.days.includes(days[i]);
+      <div class="d-wplan">${(LG.week || []).map((w, i) => { const [d, ...r] = w.split(' · '), on = api.S.days.includes(days[i]);
         return `<div class="d-wday${i === ti ? ' today' : ''}${on ? ' on' : ''}"><div class="d-wtop"><b>${esc(d)}</b>${on ? `<i>${IC.check}</i>` : i === ti ? '<em>오늘</em>' : ''}</div><p>${esc(r.join(' · '))}</p></div>`; }).join('')}</div>`;
   },
   help() {
-    const l = L3(), LG = LESSON_GOALS[3], cur = curOf(l), g = STOP_GOALS[cur.it.n.id], ci = l.stops.indexOf(cur);
+    const l = L3(), LG = LGo(), cur = curOf(l), g = l.n !== 1 ? STOP_GOALS[cur.it.n.id] : null, ci = l.stops.indexOf(cur);
     return `<div class="d-pgrid"><div class="d-pcol">
         <div class="d-nowcard">${miniFace(cur, ci, l)}<div><small>지금 이 칸 · ${pad(ci + 1)}</small><b>${esc(cur.it.n.name)}</b></div>${cur.st !== 'lock' ? `<button class="d-mbtn dark" data-stop3="${ci}">${IC.play}<span>${cur.st === 'done' ? '다시 하기' : '시작하기'}</span></button>` : ''}</div>
         ${g ? `<section class="d-ss"><h4>${IC.target}이 칸의 목표</h4><p>${esc(g.goal)}</p></section><section class="d-tip"><h4>${IC.bulb}이렇게 도와주세요</h4><p>${esc(g.how)}</p></section>` : ''}
-        <section class="d-ss"><h4>${IC.list}늘 기억하면 좋은 것</h4><ul class="d-tips"><li>정답을 말해 주기보다 <b>Listen again</b>을 눌러 다시 듣게 해 주세요.</li><li>글자 이름(에스)보다 소리(/s/)로 말해 주세요.</li><li>학습 화면 위의 <b>For parents</b>에서 지금 활동의 도움말을 볼 수 있어요.</li></ul></section></div>
+        <section class="d-ss"><h4>${IC.list}늘 기억하면 좋은 것</h4><ul class="d-tips"><li>정답을 말해 주기보다 <b>Listen again</b>을 눌러 다시 듣게 해 주세요.</li><li>글자 이름(${LETTER_NAME[l.n] || '에스'})보다 소리(/${l.letter}/)로 말해 주세요.</li><li>학습 화면 위의 <b>For parents</b>에서 지금 활동의 도움말을 볼 수 있어요.</li></ul></section></div>
       <div class="d-pcol">
         <section class="d-ss"><h4>${IC.speaker}함께 연습할 낱말 · 누르면 소리</h4><div class="d-pwords">${LG.words.map(w => `<button data-say="w:${w}">${PICTURED.has(w) ? `<img src="assets/words/${w}.webp" alt="">` : `<i>${IC.speaker}</i>`}<b>${w === 'sam' ? 'Sam' : w}</b></button>`).join('')}</div></section>
         <section class="d-ss"><h4>${IC.book}문장 · 누르면 소리</h4><div class="d-sents">${LG.sentences.map(x => `<button data-say="${x.key}"><i>${IC.play}</i><b>${esc(x.text)}</b></button>`).join('')}</div></section></div></div>`;

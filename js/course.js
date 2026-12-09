@@ -1,4 +1,4 @@
-// Course = FPR K Unit 1. Lesson 1 (Mm) is playable from the lesson pack FP.K.U1L1; Lessons 2–5 are shown locked
+// Course = FPR K Unit 1. Lessons 1–3 are open (every lesson up to the class's current one — Lesson 3); 4–5 are shown locked
 // (letters/themes from POND fprk-data.js) until their packs exist.
 // Node = one Duolingo-style session of 6–8 short steps, built from the textbook activities of Lesson 1:
 //   meet  ← Alphabet + Learn and Say (A-IN.LS: m…m…m…, "Pour the milk in the mug.")
@@ -67,7 +67,88 @@ export const COURSE = {
         { id: 'chest', name: 'Review', icon: 'chest', review: true, steps: [] },
       ],
     },
-    { n: 2, letter: 'a', up: 'A', sound: '/a/', title: 'Aa', nodes: ['meet', 'say', 'read', 'chest'] },
+    // Lesson 2 (FP.K.U1L2, short a) — opened 2026-12-09 (user: "lesson3면 lesson1~2는 다 열어줘야지": every lesson up to the class's lesson is open).
+    // Its Lesson Plan's Student Book packs have no public screen, so every main activity is rebuilt here from the lesson pack
+    // (activity_ref in brackets); songs, the Constella trace and the G-Learning games stay frames (tools/build_plan.py STOPS2).
+    // Short a is heard INSIDE most words (cat, bag): `has` = the pack words with /a/ — listen / sort / findall judge by it.
+    {
+      n: 2, letter: 'a', up: 'A', sound: '/a/', title: 'Aa', open: true,
+      has: ['a', 'am', 'ant', 'apple', 'ax', 'can', 'cat', 'bag', 'fan', 'cap', 'van', 'hat', 'bat', 'cab', 'jam', 'pan', 'happy', 'that', 'dance'],
+      nodes: [
+        { id: 'l2-lower', steps: [                       // Lowercase Letters [A-AL]: A and a
+          { t: 'letter', opts: ['a', 'o', 'd'] },
+          { t: 'letter', opts: ['H', 'A', 'N'] },
+          { t: 'sounds', items: [{ c: 'a', w: 'apple' }, { c: 'm', w: 'mop' }, { c: 's', w: 'sun' }] },
+        ] },
+        { id: 'l2-intro', steps: [                       // Learn and Say [A-IN.LS]: a...a...a..., Bite that apple.
+          { t: 'meet', w: 'apple' },
+          { t: 'chant', key: 'bite', text: 'Bite that apple.', pics: ['bite', 'apple'] },
+        ] },
+        { id: 'l2-sayit', steps: [                       // Say It [A-IN.SI]: ant cat bag log pin fan
+          { t: 'words', list: ['ant', 'cat', 'bag', 'fan'] },
+          { t: 'sort', w: 'bag' }, { t: 'sort', w: 'log' }, { t: 'sort', w: 'pin' },
+          { t: 'say', w: 'cat' },
+        ] },
+        { id: 'l2-hfw', steps: [                         // Read-Spell-Write [A-HW.RW]: I, can · Use in Context [A-HW.UC]: I can sit. I can hop.
+          { t: 'build', title: 'Read · Spell · Write', w: 'can', letters: ['c', 'a', 'n'], extra: ['m', 's'] },
+          { t: 'lines', title: 'Use in Context', lines: [{ text: 'I can sit.', key: 'icansit' }, { text: 'I can hop.', key: 'icanhop' }] },
+        ] },
+        { id: 'l2-book', steps: [                        // Read Connected Text "I Can" [A-RT]
+          { t: 'read', title: 'I Can', img: 'assets/words/run.webp', word: true, text: 'I can run.', key: 'x:icanrun', page: 0, pages: 4 },
+          { t: 'read', title: 'I Can', img: 'assets/words/swing.webp', word: true, text: 'I can swing.', key: 'x:icanswing', page: 1, pages: 4 },
+          { t: 'read', title: 'I Can', img: 'assets/words/slide.webp', word: true, text: 'I can slide.', key: 'x:icanslide', page: 2, pages: 4 },
+          { t: 'read', title: 'I Can', img: 'assets/words/happy.webp', word: true, text: 'I am happy.', key: 'x:iamhappy', page: 3, pages: 4 },
+        ] },
+        { id: 'l2-trace', steps: [                       // Trace and Write [A-HN.TW]: apple cap goat van pot hat
+          { t: 'trace', ch: 'A', w: 'apple' },
+          { t: 'trace', ch: 'a', w: 'ant' },
+          { t: 'findall', opts: ['cap', 'goat', 'van', 'pot'] },
+        ] },
+        { id: 'l2-dict', steps: [                        // Think and Write [A-DC.TW]: ant milk cat ax apple moon
+          { t: 'first', w: 'ant', opts: ['m', 'a', 's'] },
+          { t: 'first', w: 'milk', opts: ['a', 'm', 's'] },
+          { t: 'first', w: 'ax', opts: ['s', 'm', 'a'] },
+          { t: 'first', w: 'moon', opts: ['m', 's', 'a'] },
+        ] },
+        { id: 'l2-build', steps: [                       // Trace, Write, and Build [A-WB.TB]: am I can
+          { t: 'build', w: 'am', noPic: true, letters: ['a', 'm'], extra: ['s'] },
+          { t: 'build', w: 'can', letters: ['c', 'a', 'n'], extra: ['m', 't'] },
+          { t: 'build', w: 'cat', letters: ['c', 'a', 't'], extra: ['m', 's'] },
+        ] },
+        { id: 'l2-sort', steps: [                        // Sort It Out [A-SS.SO]: ax bat cab jam pan | bed nose wave
+          { t: 'sort', w: 'bat' }, { t: 'sort', w: 'bed' }, { t: 'sort', w: 'jam' }, { t: 'sort', w: 'nose' },
+          { t: 'findall', opts: ['cab', 'wave', 'pan', 'bed'] },
+        ] },
+        { id: 'l2-sw', steps: [                          // Say and Write [A-IP.SW]: ax apple moon bag fan mop
+          { t: 'first', w: 'apple', opts: ['a', 'm', 's'] },
+          { t: 'first', w: 'mop', opts: ['s', 'a', 'm'] },
+          { t: 'first', w: 'bag', opts: ['b', 'm', 'a'] },
+          { t: 'first', w: 'fan', opts: ['a', 'f', 's'] },
+        ] },
+        { id: 'l2-fluency', steps: [                     // Build Fluency [A-CR.BF]
+          { t: 'lines', title: 'Build Fluency', lines: [{ text: 'I can run.', key: 'icanrun' }, { text: 'Can I run?', key: 'canirun' }, { text: 'I like to dance.', key: 'iliketodance' }] },
+        ] },
+        { id: 'l2-fcheck', steps: [                      // Fluency Check [A-CA.FC]
+          { t: 'lines', title: 'Fluency Check', lines: [{ text: 'I am happy.', key: 'iamhappy' }, { text: 'I can sit.', key: 'icansit' }, { text: 'I can hop.', key: 'icanhop' }, { text: 'I can run.', key: 'icanrun' }] },
+        ] },
+        // ---- checks (a wrong answer costs a star)
+        { id: 'l2-meet', steps: [
+          { t: 'letter', opts: ['o', 'a', 'e'] },
+          { t: 'listen', w: 'apple', opts: ['moon', 'apple', 'pin'] },
+          { t: 'listen', w: 'cat', opts: ['cat', 'log', 'goat'] },
+        ] },
+        { id: 'l2-sortq', steps: [
+          { t: 'sort', w: 'cab' }, { t: 'sort', w: 'wave' },
+          { t: 'findall', opts: ['jam', 'bed', 'pan', 'nose'] },
+        ] },
+        { id: 'l2-review', steps: [
+          { t: 'listen', w: 'ant', opts: ['ant', 'moon', 'goat'] },
+          { t: 'letter', opts: ['A', 'H', 'N'] },
+          { t: 'findall', opts: ['fan', 'pot', 'hat', 'log'] },
+          { t: 'say', w: 'cat' },
+        ] },
+      ],
+    },
     // Lesson 3 (FP.K.U1L3, s): the stops come from its Constella Lesson Plan (plan.js); these nodes are only the app's own
     // check quizzes those stops end with (lesson pack FP.K.U1L3 words, /a/ from FP.K.U1L2 for blending)
     {
@@ -188,6 +269,8 @@ export function reviewSteps(weak) {
 // letter strokes for the trace step, in a 100 × 100 box (SVG path data; one entry = one stroke, in writing order)
 export const STROKES = {
   M: ['M22 88 L22 14', 'M22 14 L50 62 L78 14', 'M78 14 L78 88'],
+  A: ['M20 88 L50 12', 'M50 12 L80 88', 'M31 60 L69 60'],   // up, down, across (like M here) so the start dots don't sit on each other
+  a: ['M66 53 C64 43 58 38 50 38 C38 38 31 49 31 63 C31 78 39 88 50 88 C60 88 67 81 68 70', 'M68 38 L68 88'],   // ball, then stick (start dots apart)
   S: ['M72 24 C66 14 54 12 46 13 C34 14 26 22 28 32 C30 42 42 46 52 49 C64 52 74 58 73 70 C72 82 60 89 48 88 C38 87 30 83 26 76'],
   s: ['M68 47 C63 41 56 40 50 40 C41 40 35 45 36 52 C37 58 45 61 52 63 C61 65 68 69 67 77 C66 85 58 89 50 88 C42 88 35 85 32 80'],
   m: ['M20 88 L20 42', 'M20 58 C20 44 30 38 37 38 C45 38 50 44 50 54 L50 88', 'M50 58 C50 44 60 38 67 38 C75 38 80 44 80 54 L80 88'],

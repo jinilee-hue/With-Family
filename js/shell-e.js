@@ -354,8 +354,8 @@ const lswitch = l => `<div class="e-sw">${lessons(api).map(x => `<button class="
 const PANEL = {
   goals(l) {
     const LG = LESSON_GOALS[l.n] || { summary: '', goals: [] }, done = new Set(l.stops.filter(x => x.st === 'done').map(x => x.it.n.id));
-    const MAP = { 0: ['lsc', 'learn-blend', 'line1'], 1: ['line2'], 2: ['context', 'fluency', 'story'], 3: ['hfw'], 4: ['trace'] };
-    const ok = i => l.n === 3 ? (MAP[i] || []).every(id => done.has(id)) : l.done === l.total;
+    const MAP = l.n === 2 ? { 0: ['a-lower', 'a-learn'], 1: ['a-sayit', 'a-sort'], 2: ['a-hfw'], 3: ['a-ican', 'a-fluency'], 4: ['a-trace'] } : { 0: ['lsc', 'learn-blend', 'line1'], 1: ['line2'], 2: ['context', 'fluency', 'story'], 3: ['hfw'], 4: ['trace'] };
+    const ok = i => l.n !== 1 ? (MAP[i] || []).every(id => done.has(id)) : l.done === l.total;
     return `<p class="e-lead">${LG.summary}</p>
       <ol class="e-goals">${LG.goals.map((g, i) => `<li class="${ok(i) ? 'done' : ''}"><span class="no">${ok(i) ? LINE.check : i + 1}</span><div><b>${g.t}</b><p>${g.d}</p></div>${ok(i) ? '<em>완료</em>' : ''}</li>`).join('')}</ol>`;
   },
@@ -373,7 +373,7 @@ const PANEL = {
   help(l) {
     const c = l.stops.find(x => x.st === 'cur'), g = c && STOP_GOALS[c.it.n.id];
     return `${c && g ? `<article class="e-box hot"><small>지금 할 칸 · ${esc(c.it.n.name)}</small><b>${g.goal}</b><p>${g.how}</p><button class="e-gpill" data-stop="${c.it.n.id}">${LINE.play}<span>이 칸 바로 시작</span></button></article>` : ''}
-      <ul class="e-tips"><li>${IC.bulb}<span>정답을 알려 주기보다 소리를 함께 말해 보세요.</span></li><li>${IC.speak}<span>글자 이름(에스)보다 소리(/s/)를 강조해 주세요.</span></li><li>${IC.parent}<span>끝나면 "오늘 무슨 소리 배웠어?" 하고 물어봐 주세요.</span></li><li>${LINE.star}<span>확인 문제에서 틀리면 별이 하나 줄어요. 다시 하면 별을 다시 받을 수 있어요.</span></li></ul>`;
+      <ul class="e-tips"><li>${IC.bulb}<span>정답을 알려 주기보다 소리를 함께 말해 보세요.</span></li><li>${IC.speak}<span>글자 이름(${{ 1: '엠', 2: '에이', 3: '에스' }[l.n] || '에스'})보다 소리(/${l.letter}/)를 강조해 주세요.</span></li><li>${IC.parent}<span>끝나면 "오늘 무슨 소리 배웠어?" 하고 물어봐 주세요.</span></li><li>${LINE.star}<span>확인 문제에서 틀리면 별이 하나 줄어요. 다시 하면 별을 다시 받을 수 있어요.</span></li></ul>`;
   },
   words(l) {
     const LG = LESSON_GOALS[l.n] || { words: [], sentences: [] };

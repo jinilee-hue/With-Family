@@ -17,6 +17,20 @@ export const LESSON_GOALS = {
     sentences: [{ text: 'I am Sam.', key: 'x:iamsam' }, { text: 'I can see Sam.', key: 'x:icanseesam' }, { text: 'I see a man.', key: 'x:iseeaman' }],
     week: ['월 · 노래 · 글자 소리 챈트 · Learn and Blend', '화 · 소리 카드 · 소리 잇기 · 목표 낱말', '수 · 문장 읽기 · 유창성 · 자주 쓰는 낱말', '목 · 이야기 책 · 따라 쓰기 · 받아쓰기', '금 · 낱말 만들기 · 분류 · 복습 · 게임'],
   },
+  2: {
+    title: 'Aa — 짧은 a 소리 /a/',
+    summary: '글자 a의 짧은 소리 /a/를 익히고, 낱말 처음(ant, apple)과 가운데(cat, bag)에서 /a/를 찾아요. I, can을 넣은 짧은 문장을 읽어요.',
+    goals: [
+      { t: '글자와 소리', d: 'A·a를 보고 /a/ 소리를 내요 (apple, ant). 대문자와 소문자를 짝지어요.' },
+      { t: '소리 찾기', d: '낱말 안에서 /a/를 들어요: cat, bag, fan에는 있고 log, pin에는 없어요.' },
+      { t: '자주 쓰는 낱말', d: 'I, can을 읽고 can의 철자를 말해요.' },
+      { t: '문장 읽기', d: '"I can run." "I am happy."를 손가락으로 짚으며 읽어요.' },
+      { t: '쓰기', d: '대문자 A, 소문자 a를 쓰는 순서대로 써요.' },
+    ],
+    words: ['apple', 'ant', 'ax', 'cat', 'bag', 'fan', 'can', 'am', 'cap', 'hat', 'van', 'jam', 'pan', 'bat'],
+    sentences: [{ text: 'I can run.', key: 'x:icanrun' }, { text: 'I am happy.', key: 'x:iamhappy' }, { text: 'Bite that apple.', key: 'x:bite' }],
+    week: ['월 · 노래 · 소문자 · Learn and Say · Say It', '화 · 자주 쓰는 낱말 · 이야기 "I Can"', '수 · 따라 쓰기 · 받아쓰기', '목 · 낱말 만들기 · 소리 분류', '금 · 유창성 · 그리기 · 확인 · 게임'],
+  },
   1: {
     title: 'Mm — 소리 /m/',
     summary: '글자 m의 소리 /m/을 익히고, m으로 시작하는 낱말을 듣고 찾고 말해요.',
@@ -51,6 +65,23 @@ export const STOP_GOALS = {
   review: { goal: '이번 레슨의 문장과 낱말을 복습해요.', how: '어려워한 낱말은 끝난 뒤 "다시 볼 낱말"에서 확인하세요.' },
   'song-dance': { goal: '노래와 율동으로 마무리해요.', how: '함께 몸을 움직이며 즐겁게 끝내요.' },
   'g-chest': { goal: '게임으로 배운 소리를 연습해요.', how: '하루 한두 판이면 충분해요.' },
+  // Lesson 2 (short a) — ids start with "a-" (tools/build_plan.py STOPS2)
+  'a-song': { goal: '알파벳 노래로 글자 이름과 순서를 익혀요.', how: '같이 노래하며 화면의 글자를 손가락으로 짚어 주세요.' },
+  'a-lower': { goal: '대문자 A와 소문자 a를 짝짓고, 배운 글자 a · m · s의 소리를 구별해요.', how: '"큰 A, 작은 a"처럼 짝을 말해 주세요. 글자 이름보다 소리 /a/를 강조해 주세요.' },
+  'a-learn': { goal: '/a/ 소리를 듣고 말하고, "Bite that apple."에서 a 낱말을 찾아요.', how: '사과를 깨무는 흉내를 내며 /a/ 소리를 함께 내 보세요.' },
+  'a-sayit': { goal: '낱말 안에서 /a/를 들어요 (cat, bag, fan / log, pin).', how: '낱말을 천천히 늘여 말해 주세요: "c-aaa-t". 가운데 소리에 귀 기울이게 해 주세요.' },
+  'a-hfw': { goal: '자주 쓰는 낱말 I, can을 읽고 can의 철자를 익혀요.', how: '"c-a-n, can!"처럼 철자를 말하며 함께 써 보세요. 끝나면 Heart Words 게임이 이어져요.' },
+  'a-ican': { goal: '짧은 이야기 "I Can"을 읽어요 (I can run. I am happy.).', how: '쪽마다 그림을 보고 "무엇을 할 수 있어?" 물은 뒤 읽어 주세요. Story Hut 게임이 이어져요.' },
+  'a-trace': { goal: 'A, a를 쓰는 순서대로 쓰고, /a/가 들어간 그림을 찾아요.', how: '초록 점에서 시작하는지 봐 주세요. 소문자 a는 동그라미 다음에 막대예요.' },
+  'a-dict': { goal: '낱말을 듣고 첫 글자를 골라요 (ant, milk, ax, moon).', how: '낱말을 천천히 말해 주고 "첫소리가 뭐였지?" 물어봐 주세요.' },
+  'a-build': { goal: '글자를 순서대로 놓아 am, can, cat을 만들어요.', how: '소리를 하나씩 말해 주면 순서를 찾기 쉬워요. 전구 버튼은 다음 글자 힌트예요.' },
+  'a-sort': { goal: '/a/ 소리가 들리는 그림과 아닌 그림을 나눠요 (bat, jam / bed, nose).', how: '두 낱말을 번갈아 말하며 가운데 소리를 비교해 보게 해 주세요.' },
+  'a-sw': { goal: '그림 낱말의 첫 글자를 골라요 (apple, mop, bag, fan).', how: '정답보다 "첫소리가 뭐였지?" 질문이 더 도움이 돼요.' },
+  'a-fluency': { goal: '짧은 문장을 끊지 않고 읽어요: I can run. / Can I run?', how: '한 문장을 2~3번 반복하면 점점 매끄러워져요. 물음표 문장은 끝을 올려 읽어요.' },
+  'a-draw': { goal: '그리기 게임으로 배운 낱말을 떠올려요.', how: '그린 그림의 이름을 영어로 말해 보게 해 주세요.' },
+  'a-check': { goal: '이번 레슨의 문장과 낱말을 확인해요.', how: '어려워한 낱말은 끝난 뒤 "다시 볼 낱말"에서 확인하세요.' },
+  'a-dance': { goal: '노래와 율동으로 마무리해요.', how: '함께 몸을 움직이며 즐겁게 끝내요.' },
+  'a-games': { goal: '게임으로 배운 소리를 연습해요.', how: '하루 한두 판이면 충분해요.' },
 };
 
 /** what each activity type asks of the child, and one line of help */
@@ -72,6 +103,21 @@ export const STEP_TIPS = {
   build: { what: '글자를 순서대로 놓아 낱말 만들기', how: '소리를 하나씩 말해 주면 순서를 찾기 쉬워요.' },
   first: { what: '첫 글자 고르기', how: '"첫소리가 뭐였지?"라고 물어봐 주세요.' },
   baskets: { what: '첫소리로 그림 나누기', how: '그림 이름을 말하고 어느 바구니인지 물어봐 주세요.' },
+};
+/** a lesson whose sound needs other words for the same activity (Lesson 2: short a is heard inside the word) */
+export const STEP_TIPS_BY_LESSON = {
+  1: {
+    meet: { what: '새 글자와 소리 만나기', how: '함께 /m/ 소리를 세 번 내 보세요. 맛있는 음식을 볼 때처럼 "mmm"!' },
+    letter: { what: '소리를 듣고 글자 고르기', how: '글자 이름 대신 소리로 물어봐 주세요: "/m/ 소리 나는 글자는?"' },
+    sort: { what: '첫소리가 같은지 판단하기', how: '낱말을 천천히, 첫소리만 길게 말해 주세요: "mmmoon".' },
+  },
+  2: {
+    meet: { what: '새 글자와 소리 만나기', how: '함께 /a/ 소리를 세 번 내 보세요. 사과를 깨물 때처럼 입을 크게!' },
+    letter: { what: '소리를 듣고 글자 고르기', how: '글자 이름(에이) 대신 소리로 물어봐 주세요: "/a/ 소리 나는 글자는?"' },
+    sort: { what: '/a/ 소리가 들리는지 판단하기', how: '낱말을 천천히 늘여 말해 주세요: "c-aaa-t". 처음뿐 아니라 가운데 소리도 들어요.' },
+    findall: { what: '/a/ 소리가 들리는 그림 모두 찾기', how: '그림을 하나씩 눌러 들어 보고, 가운데 소리까지 들어 보게 해 주세요.' },
+    words: { what: '낱말 그림 카드 듣기', how: '그림 이름을 말하고 /a/ 소리를 길게 늘여 주세요: "f-aaa-n".' },
+  },
 };
 export const MODE_TIPS = {
   frame: { what: '영상 보며 따라 하기', how: '아이와 함께 보며 소리와 동작을 따라 해 주세요. 끝나면 Next를 눌러요.' },

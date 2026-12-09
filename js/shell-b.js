@@ -24,8 +24,11 @@ const BUDDY = { tata: { img: 'assets/img/chars/tata.webp', bg: '#ffe6d3' }, bobo
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const PARENT = '<svg viewBox="0 0 24 24"><circle cx="8.5" cy="7" r="3"/><circle cx="16.5" cy="10" r="2.3"/><path d="M3 19.5c.6-3.5 2.8-5.5 5.5-5.5s4.9 2 5.5 5.5M13.5 19.5c.3-2.4 1.5-3.8 3-3.8s2.7 1.4 3 3.8"/></svg>';
 // which Lesson 3 stops make up each lesson goal (goals.js order): sound · blending · sentences · HFW · writing
-const GOAL_STOPS = [['lsc', 'learn-blend', 'line1'], ['line2', 'build'], ['context', 'fluency', 'story'], ['hfw'], ['trace']];
-const PICTURED = new Set(['sun', 'sock', 'seal', 'sink', 'soap', 'saw', 'see', 'sip', 'soup', 'spoon', 'seven', 'moon', 'milk', 'mop', 'map', 'mouse', 'mug', 'man']);
+const GOAL_STOPS = { 3: [['lsc', 'learn-blend', 'line1'], ['line2', 'build'], ['context', 'fluency', 'story'], ['hfw'], ['trace']],
+  2: [['a-lower', 'a-learn'], ['a-sayit', 'a-sort'], ['a-hfw'], ['a-ican', 'a-fluency'], ['a-trace']] };
+const LETTER_NAME = { 1: '엠', 2: '에이', 3: '에스' };
+const PICTURED = new Set(['sun', 'sock', 'seal', 'sink', 'soap', 'saw', 'see', 'sip', 'soup', 'spoon', 'seven', 'moon', 'milk', 'mop', 'map', 'mouse', 'mug', 'man',
+  'apple', 'ant', 'ax', 'cat', 'bag', 'fan', 'can', 'cap', 'hat', 'van', 'jam', 'pan', 'bat']);
 const EASE = 'cubic-bezier(.45, 0, .2, 1)';
 
 /** the wordmark: every letter its own colour and tilt (typeset, no pictures of letters) */
@@ -33,6 +36,7 @@ export const WM = (txt, cls = '') => `<span class="wm ${cls}" aria-label="${txt}
   : `<b style="--c:${COLS[i % COLS.length]};--r:${ROT[i % ROT.length]}deg;--i:${i}">${c}</b>`).join('')}</span>`;
 const letterCol = ch => COLS[ABC.indexOf(ch.toLowerCase()) % COLS.length];
 
+let pLesson = 3;   // the lesson the Parents page shows (chips switch it)
 let api = null, page = 'home', lessonN = 3, pick = 's', songTab = 'Alphabet Song', justKey = null, busy = false, menuOpen = false;
 
 // ---------------------------------------------------------------- the way in (startflow.js drives these; ids from the contract)
@@ -260,29 +264,33 @@ const PAGES = {
       ${sec('Phonics Games', 'games')}${sec('Picture Games', 'pictureGames')}${sec('G-Learning', 'glearning')}</section>`;
   },
   stories() {
-    const l = lessons(api).find(x => x.n === 3), ids = ['context', 'story', 'fluency'];
+    const l = lessons(api).find(x => x.n === 3), ids = ['context', 'story', 'fluency'], l2 = lessons(api).find(x => x.n === 2 && x.open);
     const ss = ids.map(id => l.stops.findIndex(x => x.it.n.id === id)).filter(i => i >= 0);
+    const ss2 = l2 ? [l2.stops.findIndex(x => x.it.n.id === 'a-ican')].filter(i => i >= 0) : [];
     return `<section class="b-page b-list">${head('Stories', 'Read with Sam. Tap a story to open it.', shot('assets/context/p1.webp', 'thumb'))}
       <div class="b-books">${ss.map(i => { const x = l.stops[i], n = x.it.n; return `<article class="b-book is-${x.st}" data-i>
         <span class="b-bpic"><img src="${stopArt(n)}" alt=""></span><div><small>${esc(n.sec || '')}</small><b>${esc(n.name)}</b>
-        ${x.st === 'lock' ? `<span class="b-lock sm">${LINE.lock || LOCKI}<em>Finish the steps before it</em></span>` : `<button class="b-btn or" data-stop3="${i}">${x.st === 'done' ? 'Read again' : 'Read'} ${LINE.next}</button>`}</div></article>`; }).join('')}</div></section>`;
+        ${x.st === 'lock' ? `<span class="b-lock sm">${LINE.lock || LOCKI}<em>Finish the steps before it</em></span>` : `<button class="b-btn or" data-stop3="${i}">${x.st === 'done' ? 'Read again' : 'Read'} ${LINE.next}</button>`}</div></article>`; }).join('')}${ss2.map(i => { const x = l2.stops[i], n = x.it.n; return `<article class="b-book is-${x.st}" data-i>
+        <span class="b-bpic"><img src="${stopArt(n)}" alt=""></span><div><small>Lesson 2 · ${esc(n.sec || '')}</small><b>${esc(n.name)}</b>
+        ${x.st === 'lock' ? `<span class="b-lock sm">${LINE.lock || LOCKI}<em>Finish the steps before it</em></span>` : `<button class="b-btn or" data-stop3="${i}" data-ln="2">${x.st === 'done' ? 'Read again' : 'Read'} ${LINE.next}</button>`}</div></article>`; }).join('')}</div></section>`;
   },
   parents() {
-    const L3 = lessons(api).find(x => x.n === 3), LG = LESSON_GOALS[3], s = stats(api), byId = Object.fromEntries(L3.stops.map(x => [x.it.n.id, x]));
-    const cur = L3.cur || L3.stops.find(x => x.st !== 'done') || L3.stops[L3.stops.length - 1], cg = STOP_GOALS[cur.it.n.id];
+    const L3 = lessons(api).find(x => x.n === pLesson && x.open) || lessons(api).find(x => x.n === 3), LG = LESSON_GOALS[L3.n] || LESSON_GOALS[3], s = stats(api), byId = Object.fromEntries(L3.stops.map(x => [x.it.n.id, x]));
+    const GS = GOAL_STOPS[L3.n] || [], chipsL = lessons(api).filter(x => x.open).map(x => `<button class="b-plchip${x.n === L3.n ? ' on' : ''}" data-plesson="${x.n}">Lesson ${x.n} · ${x.up}${x.letter}</button>`).join('');
+    const cur = L3.cur || L3.stops.find(x => x.st !== 'done') || L3.stops[L3.stops.length - 1], cg = L3.n !== 1 ? STOP_GOALS[cur.it.n.id] : null;
     const goals = LG.goals.map((g, i) => {
-      const ids = GOAL_STOPS[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';
+      const ids = GS[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';
       return `<li class="${st}"><i>${st === 'done' ? LINE.check : i + 1}</i><div><b>${esc(g.t)}</b><span>${esc(g.d)}</span>${ids.length ? `<em>${dn} / ${ids.length} 칸</em>` : ''}</div></li>`;
     }).join('');
-    const ti = api.todayIdx(), week = LG.week.map((w, i) => { const [d, ...r] = w.split(' · '); return `<li class="${i === ti ? 'today' : ''}${api.S.days.includes(api.weekDays()[i]) ? ' on' : ''}"><b>${d}</b><span>${esc(r.join(' · '))}</span></li>`; }).join('');
+    const ti = api.todayIdx(), week = (LG.week || []).map((w, i) => { const [d, ...r] = w.split(' · '); return `<li class="${i === ti ? 'today' : ''}${api.S.days.includes(api.weekDays()[i]) ? ' on' : ''}"><b>${d}</b><span>${esc(r.join(' · '))}</span></li>`; }).join('');
     const weak = [...new Set(api.S.weak || [])].slice(0, 8);
     const groups = [];
     L3.stops.forEach((x, i) => {
-      const n = x.it.n, top = String(n.sec || '').split(' · ')[0], g = STOP_GOALS[n.id];
+      const n = x.it.n, top = String(n.sec || '').split(' · ')[0], g = L3.n !== 1 ? STOP_GOALS[n.id] : null;
       if (!groups.length || groups[groups.length - 1].top !== top) groups.push({ top, rows: [] });
       const right = x.st === 'done' ? `<span class="b-stars sm">${[0, 1, 2].map(k => `<i class="${k < x.stars ? 'on' : ''}">${LINE.star}</i>`).join('')}</span>`
         : x.st === 'cur' ? `<span class="b-now">${LINE.play}Now</span>` : `<span class="b-lock xs">${LINE.lock || LOCKI}</span>`;
-      groups[groups.length - 1].rows.push(`<button class="b-frow is-${x.st}" ${x.st !== 'lock' ? `data-stop3="${i}"` : 'disabled'}><span class="b-fpic${/thumbs|context\//.test(stopArt(n)) ? ' cover' : ''}"><img src="${stopArt(n)}" alt="" loading="lazy"></span>
+      groups[groups.length - 1].rows.push(`<button class="b-frow is-${x.st}" ${x.st !== 'lock' ? `data-stop3="${i}" data-ln="${L3.n}"` : 'disabled'}><span class="b-fpic${/thumbs|context\//.test(stopArt(n)) ? ' cover' : ''}"><img src="${stopArt(n)}" alt="" loading="lazy"></span>
         <span class="b-ftx"><b>${i + 1}. ${esc(n.name)}</b><small>${esc(g?.goal || n.sec || '')}</small></span>${right}</button>`);
     });
     const flow = groups.map(g => `<div class="b-fgroup"><h4 class="b-fsec">${esc(g.top)}</h4>${g.rows.join('')}</div>`).join('');
@@ -290,9 +298,10 @@ const PAGES = {
       ${head('For parents', '레슨 목표와 진행 순서, 옆에서 도와주는 방법을 한곳에 모았어요.', `<span class="b-picon sm" data-fly>${PARENT}</span>`,
         `<button class="b-gjump" data-gjump>${LINE.book}<span>사용 가이드</span></button>`)}
       <button class="b-gjump b-gjump-p" data-gjump data-i>${LINE.book}<span>사용 가이드 · 앱은 이렇게 써요</span>${LINE.next}</button>
+      <div class="b-plchips" data-i>${chipsL}</div>
       <div class="b-pgrid">
         <article class="b-pcard b-pgoal" data-i>
-          <small class="b-pover">Lesson 3 · Ss · 이번 레슨 목표</small><h2>${esc(LG.title)}</h2><p>${esc(LG.summary)}</p>
+          <small class="b-pover">Lesson ${L3.n} · ${L3.up}${L3.letter} · 이번 레슨 목표</small><h2>${esc(LG.title)}</h2><p>${esc(LG.summary)}</p>
           <ol class="b-goals">${goals}</ol>
         </article>
         <div class="b-pside">
@@ -303,7 +312,7 @@ const PAGES = {
           </article>
           <article class="b-pcard b-phelp" data-i><small class="b-pover">지금 이 칸 · ${esc(cur.it.n.name)}</small>
             ${cg ? `<p class="b-pgoal-l">${esc(cg.goal)}</p><div class="b-tip"><b>이렇게 도와주세요</b><p>${esc(cg.how)}</p></div>` : ''}
-            ${cur.st !== 'lock' ? `<button class="b-btn or" data-stop3="${L3.stops.indexOf(cur)}">${LINE.play}${cur.st === 'done' ? 'Play again' : 'Start this step'}</button>` : ''}
+            ${cur.st !== 'lock' ? `<button class="b-btn or" data-stop3="${L3.stops.indexOf(cur)}" data-ln="${L3.n}">${LINE.play}${cur.st === 'done' ? 'Play again' : 'Start this step'}</button>` : ''}
           </article>
         </div>
       </div>
@@ -314,9 +323,9 @@ const PAGES = {
           <div class="b-psents">${LG.sentences.map(x => `<button data-say="${x.key}">${LINE.play}<span>${esc(x.text)}</span></button>`).join('')}</div></article>
         <article class="b-pcard b-ptips" data-i><small class="b-pover">늘 기억하면 좋은 것</small>
           <ul><li>하루 10~15분, 한두 칸이면 충분해요.</li><li>정답을 말해 주기보다 <b>Listen again</b>을 눌러 다시 듣게 해 주세요.</li>
-          <li>글자 이름(에스)보다 소리(/s/)로 말해 주세요.</li><li>학습 화면의 <b>For parents</b> 버튼에서 지금 활동의 도움말을 볼 수 있어요.</li></ul></article>
+          <li>글자 이름(${LETTER_NAME[L3.n] || '에스'})보다 소리(/${L3.letter}/)로 말해 주세요.</li><li>학습 화면의 <b>For parents</b> 버튼에서 지금 활동의 도움말을 볼 수 있어요.</li></ul></article>
       </div>
-      <h3 class="b-sec" data-i>레슨 3 학습 순서 · ${L3.total}칸</h3>
+      <h3 class="b-sec" data-i>레슨 ${L3.n} 학습 순서 · ${L3.total}칸</h3>
       <div class="b-flow">${flow}</div>
       ${guidePart()}
     </section>`;
@@ -415,7 +424,8 @@ function bind(main) {
     const x = lessons(api).find(l => l.n === lessonN).stops[+el.dataset.stop];
     api.A.unlock(); api.A.sfx.tap(); el.closest('.b-card')?.classList.add('press'); api.startLesson(x.it);
   });
-  main.querySelectorAll('[data-stop3]').forEach(el => el.onclick = () => { const x = lessons(api).find(l => l.n === 3).stops[+el.dataset.stop3]; lessonN = 3; api.A.unlock(); api.A.sfx.tap(); api.startLesson(x.it); });
+  main.querySelectorAll('[data-plesson]').forEach(el => el.onclick = () => { api.A.sfx.tap(); pLesson = +el.dataset.plesson; render(true); });
+  main.querySelectorAll('[data-stop3]').forEach(el => el.onclick = () => { const ln = +(el.dataset.ln || 3), x = lessons(api).find(l => l.n === ln).stops[+el.dataset.stop3]; lessonN = ln; api.A.unlock(); api.A.sfx.tap(); api.startLesson(x.it); });
   main.querySelectorAll('[data-say]').forEach(el => el.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.sfx.tap(); api.A.say(el.dataset.say); });
   main.querySelectorAll('[data-gjump]').forEach(el => el.onclick = () => { api.A.sfx.tap(); main.querySelector('#bGuide')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   main.querySelectorAll('[data-guide]').forEach(el => el.onclick = () => {   // the start guide again (startflow.js ?at=guide), then back into the app
