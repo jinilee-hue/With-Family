@@ -148,7 +148,7 @@ ui.innerHTML = `
       <button class="rb hint" id="btnHint" aria-label="Hint">${I.bulb}</button>
     </footer>
   </main>
-</div></section>
+</div><button class="jumpdemo" id="btnJump" aria-label="Skip to the next activity">${I.next}<span>Skip</span></button></section>
 <section class="result on-result" id="result"><div class="rstage" id="rstage">
   <div class="res-card">
     <div class="res-char"><div class="tata big" id="rtata">${TATA}</div></div>
@@ -401,6 +401,14 @@ function mainReady(on) {
   else if (!on) btnMain.classList.add('off');
 }
 function onMain(fn) { btnMain.onclick = () => { if (btnMain.classList.contains('off')) return; A.unlock(); A.sfx.tap(); fn(); }; }
+/** DEMO skip (user 2026-12-09: "시연해야하니까 일단은 다음 활동으로 넘어갈수 있게 점프 버튼"): ends the current activity / video / game shelf /
+    plan screen and moves on, without answering. A step being answered is cut short; anything waiting on the main button gets it pressed. */
+function jumpNext() {
+  A.unlock(); A.stopVoice(); hideFb(); A.sfx.tap();
+  if (L.jumpTo) { const f = L.jumpTo; L.jumpTo = null; f(); return; }
+  if (btnMain.onclick) { btnMain.classList.remove('off'); btnMain.onclick(); }
+}
+$('#btnJump').addEventListener('click', jumpNext);
 function waitMain(label, icon) {
   return new Promise(res => { mainBtn(label, icon, false); mainReady(true); onMain(() => { btnMain.onclick = null; mainReady(false); res(); }); });
 }
@@ -1127,14 +1135,15 @@ async function runQuiz(p, tok) {
     const st = L.queue.shift(); L.cur = st;
     if (st.again && !L.review) { L.review = true; await A.say('t:review'); if (!alive(tok)) return; }
     L.stepN++; restPose = 'stand'; tata('stand');
-    const r = await STEPS[st.t](st, tok);
+    const r = await Promise.race([STEPS[st.t](st, tok), new Promise(ok => { L.jumpTo = () => ok({ ok: true, skipped: true, jumped: true }); })]);
+    L.jumpTo = null;
     if (!alive(tok)) return;
     if (!st.again && !r.skipped) { L.asked++; if (r.ok) L.firstOk++; }
     if (!st.again && r.ok && !r.miss && !r.skipped && !L.learn) { const w = r.w || st.w || st.word; if (w && /^[a-z]+$/i.test(w)) S.good = [...(S.good || []).filter(x => x !== w), w.toLowerCase()].slice(-20); }
     if (r.miss && !st.again && !L.learn) { L.queue.push({ ...st, again: true }); L.total++; L.allTotal++; if (r.w) L.missed.push(r.w); }
     if (st.again && r.ok && r.w) L.missed = L.missed.filter(x => x !== r.w);
     if (r.tried && r.w) L.missed.push(r.w);
-    if (!r.hidden) {
+    if (!r.hidden && !r.jumped) {
       if (firstOf('tapnext')) A.say('t:next');
       await waitMain(r.next || 'Next', I.next);
       if (!alive(tok)) return;

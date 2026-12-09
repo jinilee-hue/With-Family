@@ -878,3 +878,11 @@ body.phone-portrait #lesson[data-mode="frame"] .vers { grid-area: 2 / 1 / 3 / 5;
 body.phone-portrait #lesson[data-mode="frame"] #btnParent { grid-area: 1 / 3; width: 44px; height: 44px; padding: 0; justify-content: center; }
 body.phone-portrait #lesson[data-mode="frame"] #btnMain { grid-area: 1 / 4; margin-right: 12px; min-width: 0; height: 46px; padding: 0 16px; font-size: 16px; }
 body.phone-portrait #lesson[data-mode="frame"] .fz-box { grid-area: 3 / 1 / 4 / 5; }
+
+/* DEMO skip tab — fixed on the right edge, outside the stage, on every learning screen (incl. full-screen videos / games) */
+.jumpdemo { position: fixed; right: 0; top: 50%; translate: 0 -50%; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  width: 52px; padding: 12px 0 10px; border: 0; border-radius: 16px 0 0 16px; background: rgba(28, 32, 50, .78); color: #fff; font: 800 12px/1 'Nunito', sans-serif;
+  letter-spacing: .03em; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); backdrop-filter: blur(6px); }
+.jumpdemo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.jumpdemo:active { background: rgba(28, 32, 50, .92); }
+body[data-screen="result"] .jumpdemo { display: none; }
