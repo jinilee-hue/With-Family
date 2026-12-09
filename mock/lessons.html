@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>레슨 선택 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* Mock (2026-12-09, user: "앞으로 lesson도 많아지고 unit 단위로도 계속 생길텐데" + "콘스텔라에 Lesson Plan봐도 되는데").
+   Constella Lesson Plan: 교재 FP → 레벨 K → Unit 1–6 × L1–L5 + Review (30 lessons, numbered L1–L30 in the 학사일정);
+   학사일정 (ECP5 · 2026-2) puts 12/9(수) at L22 C4 · SB p.284–285. The chip row (Mm · Aa · Ss) cannot hold this. */
+:root { --page: #f1f2f6; --ink: #1c2032; --ink2: #5b6178; --soft: #9ba1b5; --line: #e8ebf2; --chip: #f2f4f8; --go: #2db37a; --go-l: #e3f6ec;
+  --sel: #7a5cf0; --sel-l: #efebff; --gold: #ffc531; --gold-l: #fff6d8; --mark: #ff3d7f; --f: 'Outfit', 'Pretendard', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: 'Pretendard', 'Outfit', system-ui, sans-serif; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 40px 28px 90px; }
+h1 { margin: 0; font-size: 32px; letter-spacing: -.02em; }
+.lead { margin: 10px 0 0; color: var(--ink2); font-size: 15.5px; line-height: 1.75; max-width: 1000px; }
+h2 { margin: 52px 0 8px; font-size: 22px; display: flex; align-items: baseline; gap: 12px; } h2 small { font-size: 13.5px; color: var(--soft); font-weight: 600; }
+.desc { margin: 0 0 16px; color: var(--ink2); font-size: 14.5px; line-height: 1.75; max-width: 1120px; } .desc b { color: var(--ink); }
+svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+.fact { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 1px 0 var(--line); font-size: 14.5px; line-height: 1.7; color: var(--ink2); }
+.fact b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+.fact code { font-family: var(--f); font-weight: 800; color: var(--ink); background: var(--chip); padding: 1px 7px; border-radius: 6px; }
+.row { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+.frame { position: relative; width: calc(var(--W) * var(--k)); height: calc(var(--H) * var(--k)); border-radius: calc(26px * var(--k) + 6px); overflow: hidden; flex: none;
+  box-shadow: 0 0 0 1px var(--line), 0 12px 30px rgba(30, 34, 60, .1); background: #fff; --W: 1280px; --H: 800px; }
+.frame > .sc { position: absolute; left: 0; top: 0; width: var(--W); height: var(--H); transform: scale(var(--k)); transform-origin: 0 0; }
+.frame.ph { --W: 390px; --H: 844px; border-radius: calc(46px * var(--k)); box-shadow: 0 0 0 calc(10px * var(--k)) #1c2032, 0 14px 30px rgba(30, 34, 60, .2); }
+.k80 { --k: .8; } .k62 { --k: .62; } .k75 { --k: .75; }
+.note { flex: 1; min-width: 280px; background: #fff; border-radius: 18px; padding: 18px 20px; font-size: 14px; line-height: 1.75; color: var(--ink2); box-shadow: 0 1px 0 var(--line); }
+.note b { color: var(--ink); } .note ul { margin: 6px 0 0; padding-left: 18px; } .note h4 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+.tagrec { display: inline-block; font: 800 12px var(--f); color: #fff; background: var(--ink); padding: 3px 9px; border-radius: 7px; margin-left: 8px; vertical-align: 3px; }
+
+/* ===== inside frames ===== */
+.sc { font-family: 'Pretendard', 'Outfit', sans-serif; color: var(--ink); }
+.bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f6f9ff, #fff); }
+.home-dim { position: absolute; inset: 0; background: url('../assets/flows/d-04.webp') center / cover; filter: blur(2px) saturate(.85); opacity: .55; }
+.scrim { position: absolute; inset: 0; background: rgba(20, 24, 40, .32); }
+/* the lesson button (replaces the chip row) */
+.lbtn { display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 18px 0 8px; border-radius: 32px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 10px 24px -14px rgba(20, 24, 40, .35); }
+.lbtn .gl { width: 48px; height: 48px; border-radius: 16px; background: var(--sel); color: #fff; display: grid; place-items: center; font: 900 22px var(--f); }
+.lbtn b { font: 800 19px var(--f); display: block; } .lbtn small { font-size: 13.5px; color: var(--ink2); font-weight: 600; }
+.lbtn svg { color: var(--ink2); }
+.today { display: inline-flex; align-items: center; gap: 10px; height: 64px; padding: 0 18px; border-radius: 32px; background: var(--gold-l); font-weight: 700; font-size: 15.5px; }
+.today b { font: 900 16px var(--f); }
+.mark { position: absolute; border: 3px dashed var(--mark); border-radius: 40px; pointer-events: none; }
+.mark i { position: absolute; left: 14px; top: -16px; font: 800 14px 'Pretendard'; font-style: normal; background: var(--mark); color: #fff; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+/* the picker sheet */
+.sheet { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 1100px; height: 690px; background: #fff; border-radius: 34px; box-shadow: 0 40px 80px -30px rgba(20, 24, 40, .55); padding: 26px 30px; display: flex; flex-direction: column; }
+.sh-top { display: flex; align-items: center; gap: 14px; }
+.sh-top h3 { margin: 0; font: 900 30px var(--f); }
+.lvl { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--chip); }
+.lvl span { height: 38px; padding: 0 14px; border-radius: 12px; display: grid; place-items: center; font: 800 15px var(--f); color: var(--ink2); } .lvl span.on { background: var(--ink); color: #fff; }
+.sh-top .x { margin-left: auto; width: 48px; height: 48px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; }
+.cls { margin-top: 16px; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 16px; background: var(--gold-l); font-size: 15.5px; font-weight: 600; }
+.cls b { font: 900 17px var(--f); } .cls .go { margin-left: auto; height: 40px; padding: 0 16px; border-radius: 20px; background: var(--ink); color: #fff; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14.5px; }
+.units { margin-top: 16px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; flex: 1; min-height: 0; }
+.ulist { display: flex; flex-direction: column; gap: 8px; }
+.u { height: 64px; border-radius: 16px; padding: 0 14px; display: flex; align-items: center; gap: 12px; background: var(--chip); }
+.u b { font: 800 17px var(--f); } .u small { display: block; font-size: 12.5px; color: var(--ink2); font-weight: 600; }
+.u .ring { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(var(--go) calc(var(--p) * 1%), #dfe3ec 0); display: grid; place-items: center; }
+.u .ring::after { content: ''; width: 24px; height: 24px; border-radius: 50%; background: var(--chip); }
+.u.on { background: var(--ink); color: #fff; } .u.on small { color: rgba(255, 255, 255, .7); } .u.on .ring::after { background: var(--ink); }
+.u.lock { opacity: .55; }
+.lgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: start; }
+.lt { position: relative; height: 150px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); padding: 16px 18px; display: flex; flex-direction: column; }
+.lt .no { font: 800 14px var(--f); color: var(--soft); }
+.lt .gl { font: 900 46px var(--f); letter-spacing: -.02em; line-height: 1; margin-top: 8px; }
+.lt .lb { font-size: 14.5px; font-weight: 700; color: var(--ink2); margin-top: auto; display: flex; align-items: center; gap: 8px; }
+.lt .st { position: absolute; right: 16px; top: 14px; display: flex; gap: 2px; } .lt .st svg { width: 20px; height: 20px; }
+.lt.done { background: #fbfcff; } .lt.cur { box-shadow: 0 0 0 3px var(--sel); background: var(--sel-l); }
+.lt.cur .badge { position: absolute; right: 14px; top: 14px; height: 28px; padding: 0 10px; border-radius: 14px; background: var(--sel); color: #fff; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; }
+.lt.lock { background: #f7f8fb; box-shadow: none; } .lt.lock .gl { color: #c3c8d6; } .lt.lock .lb { color: var(--soft); }
+.lt.lock .lk { position: absolute; right: 16px; top: 16px; color: var(--soft); }
+.lt.rev .gl { font-size: 30px; margin-top: 14px; }
+.prog { height: 8px; border-radius: 4px; background: var(--chip); overflow: hidden; margin-top: 8px; } .prog i { display: block; height: 100%; background: var(--go); border-radius: 4px; }
+/* option B row */
+.brow { position: absolute; left: 40px; right: 40px; top: 36px; display: flex; align-items: center; gap: 10px; }
+.udrop { height: 56px; padding: 0 16px; border-radius: 28px; background: var(--ink); color: #fff; display: flex; align-items: center; gap: 8px; font: 800 17px var(--f); }
+.lchips { display: flex; gap: 4px; padding: 5px; border-radius: 30px; background: var(--chip); }
+.lchips span { height: 46px; min-width: 62px; padding: 0 14px; border-radius: 23px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 800 18px var(--f); color: var(--ink2); }
+.lchips span.on { background: #fff; color: var(--ink); box-shadow: 0 4px 10px -4px rgba(20, 24, 40, .25); }
+.lchips span.lock { color: #c3c8d6; } .lchips span svg { width: 15px; height: 15px; }
+.lchips span.cur::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--sel); margin-left: 2px; }
+/* phone sheet */
+.ph .sheet { left: 0; right: 0; top: auto; bottom: 0; translate: none; width: auto; height: 720px; border-radius: 30px 30px 0 0; padding: 18px 16px; }
+.ph .sh-top h3 { font-size: 22px; } .ph .lvl span { height: 32px; padding: 0 10px; font-size: 13px; } .ph .sh-top .x { width: 40px; height: 40px; }
+.ph .cls { height: auto; padding: 10px 12px; flex-wrap: wrap; gap: 6px; font-size: 13.5px; } .ph .cls .go { margin-left: 0; height: 34px; font-size: 13px; }
+.ph .utabs { display: flex; gap: 6px; overflow: hidden; margin-top: 12px; }
+.ph .utabs span { flex: none; height: 40px; padding: 0 14px; border-radius: 20px; background: var(--chip); display: flex; align-items: center; font: 800 14.5px var(--f); color: var(--ink2); }
+.ph .utabs span.on { background: var(--ink); color: #fff; } .ph .utabs span.lock { opacity: .5; }
+.ph .lgrid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.ph .lt { height: 112px; padding: 12px 14px; border-radius: 18px; } .ph .lt .gl { font-size: 34px; } .ph .lt .lb { font-size: 12.5px; } .ph .lt.cur .badge { height: 24px; font-size: 11px; right: 10px; top: 10px; }
+.ph .lt.rev .gl { font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>레슨 선택 · 시안</h1>
+  <p class="lead">지금 칩 한 줄(<b>Mm · Aa · Ss</b>)은 레슨 3개까지만 버팁니다. Constella Lesson Plan 구조 그대로 <b>레벨 → 유닛 → 레슨</b>으로 고르고,
+    <b>학사일정</b>이 알려 주는 “이번 주 수업 레슨”을 기준으로 열고 잠급니다. 아이 화면 글은 영어, 부모·안내 글은 한국어.</p>
+  <div class="facts">
+    <div class="fact"><b>교재 목차 (Constella · 목차·매핑)</b>FP → 레벨 <code>K</code> · <code>A</code> · <code>B</code> → 레벨마다 <code>Unit 1–6</code> × <code>L1–L5</code> + 유닛 <code>Review</code> = 30레슨</div>
+    <div class="fact"><b>레슨 이름</b>Unit 1: m · short a · s · t · p / Unit 2: n · short i · c · f · d / … / Unit 6: z · short vowel review · long vowels · final e (a_e) · final e (o_e, i_e)</div>
+    <div class="fact"><b>학사일정 (ECP5 · 2026-2)</b>레슨은 1–30 통번호. 한 레슨 = 수업 6번(C1–C6). 오늘 <code>12/9(수)</code> = <code>L22 C4</code> · SB p.284–285 = Unit 5 · L2 (short u)</div>
+  </div>
+
+  <h2>A · 레슨 버튼 + 고르기 창 <span class="tagrec">추천</span> <small>칩 줄 대신 지금 레슨 버튼 하나 → 누르면 유닛·레슨 전체</small></h2>
+  <p class="desc">홈 위에는 <b>지금 레슨 버튼 하나</b>(글자 + Unit · Lesson)와 <b>오늘 수업</b>만. 누르면 고르기 창: 왼쪽 유닛 1–6(진행 원), 오른쪽 그 유닛의 레슨 5개 + Review.
+    레슨 카드 상태 = <b>끝냄(별)</b> · <b>이번 주 수업</b>(학사일정) · <b>열림</b>(지난 수업) · <b>잠김</b>(아직 안 배운 수업). 레슨이 30개, 레벨이 늘어도 화면 구조는 그대로.</p>
+  <div class="row"><div class="frame k62"><div class="sc" id="aHome"></div></div><div class="frame k62"><div class="sc" id="aSheet"></div></div></div>
+
+  <h2>B · 유닛 고르기 + 그 유닛 레슨 칩 <small>지금 칩 줄을 살리는 방법 — 유닛마다 칩 최대 6개</small></h2>
+  <p class="desc">왼쪽 <b>Unit 5 ▾</b>로 유닛을 바꾸고, 오른쪽 칩은 그 유닛의 5레슨 + Review만. 칩 줄 길이가 늘지 않아 지금 홈 배치를 거의 그대로 쓸 수 있지만,
+    다른 유닛 레슨을 보려면 두 번 눌러야 하고 “어디까지 했는지” 전체가 한눈에 안 보입니다.</p>
+  <div class="row"><div class="frame k62"><div class="sc" id="bHome"></div></div>
+    <div class="note"><h4>A와 B 비교</h4><ul><li><b>A</b> 한눈에 전체 진도(유닛 진행 원) · 홈이 깔끔 · 폰은 아래에서 올라오는 창</li><li><b>B</b> 지금 화면과 가장 비슷 · 유닛 안에서는 한 번에 이동 · 레벨이 바뀌면 유닛 목록만 바뀜</li>
+      <li>둘 다 <b>열림 규칙</b> = 학사일정의 이번 주 수업 레슨까지 열림, 그 뒤는 잠김(지금 데모: L3까지)</li><li>둘 다 <b>오늘 수업</b>(L22 C4 · SB p.284–285)을 누르면 그날 배운 활동으로 바로</li></ul></div></div>
+
+  <h2>폰 세로 <small>A의 고르기 창 — 아래에서 올라옴, 유닛은 가로 탭</small></h2>
+  <div class="row"><div class="frame ph k75"><div class="sc" id="aPh"></div></div>
+    <div class="note"><h4>바뀌는 곳</h4><ul><li>여섯 시안 홈 · 레슨 길 · 학부모 · 리포트 · 워크시트의 레슨 칩 → 같은 레슨 버튼 + 고르기 창(공통 부품, 색만 시안별)</li>
+      <li>데이터: Constella 목차(<code style="font-family:Outfit;font-weight:800">/toc?book=FP&amp;level=K</code>) + 학사일정(과정 · 학기) → 열림/잠김 · 이번 주 수업 · 오늘 수업</li>
+      <li>내용이 아직 없는 레슨(지금은 U1 L1–L3만 만들어 둠)은 카드에 “준비 중”</li></ul></div></div>
+</div>
+<script>
+const IC = {
+  down: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', x: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  cal: '<svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  lock: '<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+  next: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', rev: '<svg class="ic" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>',
+};
+const STAR = (on = true) => `<svg viewBox="0 0 24 24"><path fill="${on ? '#ffc531' : '#e3e6ef'}" d="M12 3.2c.4 0 .8.2 1 .6l2.2 4.5 4.9.7c.9.1 1.3 1.2.6 1.9l-3.6 3.5.9 4.9c.2.9-.8 1.6-1.6 1.2L12 18.2l-4.4 2.3c-.8.4-1.8-.3-1.6-1.2l.9-4.9-3.6-3.5c-.7-.7-.3-1.8.6-1.9l4.9-.7L11 3.8c.2-.4.6-.6 1-.6z"/></svg>`;
+const UNITS = [
+  ['m', 'short a', 's', 't', 'p'], ['n', 'short i', 'c', 'f', 'd'], ['h', 'short o', 'r', 'b', 'l'],
+  ['k', 'short e', 'g', 'w', 'x'], ['v', 'short u', 'j', 'q', 'y'], ['z', 'short vowel review', 'long vowels e, i, o', 'final e (a_e)', 'final e (o_e, i_e)']];
+const glyph = l => l.startsWith('short') && l.length === 7 ? l.slice(-1).toUpperCase() + l.slice(-1) : l.length === 1 ? l.toUpperCase() + l : l.includes('a_e') ? 'a_e' : l.includes('o_e') ? 'o_e' : l.includes('long') ? 'ē ī ō' : l.includes('review') ? 'ă ĭ ŏ' : l;
+// the demo of the real class: L22 = Unit 5 · L2 (short u) is this week's class
+const CUR = 22, stateOf = n => n < CUR ? 'done' : n === CUR ? 'cur' : 'lock';
+const unitPct = u => Math.max(0, Math.min(100, Math.round(100 * (CUR - 1 - u * 5) / 5)));
+const lessonCard = (u, i, l, ph) => { const n = u * 5 + i + 1, st = stateOf(n);
+  return `<div class="lt ${st}"><span class="no">L${i + 1} · ${n}</span><span class="gl">${glyph(l)}</span><span class="lb">${l}</span>
+    ${st === 'done' ? `<span class="st">${STAR()}${STAR()}${STAR(n % 3 !== 0)}</span>` : st === 'cur' ? `<span class="badge">이번 주 수업</span>` : `<span class="lk">${IC.lock}</span>`}
+    ${st === 'cur' ? '<div class="prog"><i style="width:40%"></i></div>' : ''}</div>`; };
+const reviewCard = (u) => `<div class="lt rev ${u < 4 ? 'done' : 'lock'}"><span class="no">Unit ${u + 1}</span><span class="gl">${IC.rev}</span><span class="lb">Review</span>${u < 4 ? `<span class="st">${STAR()}${STAR()}${STAR()}</span>` : `<span class="lk">${IC.lock}</span>`}</div>`;
+const sheet = (ph) => `<div class="sheet"><div class="sh-top"><h3>Lessons</h3><div class="lvl"><span class="on">K</span><span>A</span><span>B</span></div><span class="x">${IC.x}</span></div>
+  <div class="cls">${IC.cal}<span>오늘 수업 <b>12/9(수) · L22 C4</b> · SB p.284–285</span><span class="go">오늘 배운 것 하기${IC.next}</span></div>
+  ${ph ? `<div class="utabs">${UNITS.map((_, u) => `<span class="${u === 4 ? 'on' : u > 4 ? 'lock' : ''}">Unit ${u + 1}</span>`).join('')}</div>` : ''}
+  <div class="${ph ? '' : 'units'}">${ph ? '' : `<div class="ulist">${UNITS.map((ls, u) => `<div class="u ${u === 4 ? 'on' : u > 4 ? 'lock' : ''}"><div><b>Unit ${u + 1}</b><small>${ls.slice(0, 5).map(glyph).join(' · ').slice(0, 26)}</small></div><span class="ring" style="--p:${unitPct(u)}"></span></div>`).join('')}</div>`}
+  <div class="lgrid">${UNITS[4].map((l, i) => lessonCard(4, i, l, ph)).join('')}${reviewCard(4)}</div></div></div>`;
+document.getElementById('aHome').innerHTML = `<div class="home-dim"></div><div style="position:absolute;left:40px;top:34px;display:flex;gap:12px">
+  <span class="lbtn"><span class="gl">Uu</span><span><b>Unit 5 · Lesson 2</b><small>short u · 22 / 30</small></span>${IC.down}</span>
+  <span class="today">${IC.cal}오늘 수업 <b>L22 C4</b> · SB p.284–285</span></div>
+  <span class="mark" style="left:28px;top:22px;width:720px;height:88px"><i>칩 줄 → 레슨 버튼 + 오늘 수업</i></span>`;
+document.getElementById('aSheet').innerHTML = `<div class="home-dim"></div><div class="scrim"></div>${sheet(false)}`;
+document.getElementById('aPh').innerHTML = `<div class="home-dim"></div><div class="scrim"></div>${sheet(true)}`;
+document.getElementById('bHome').innerHTML = `<div class="home-dim"></div><div class="brow"><span class="udrop">Unit 5${IC.down}</span>
+  <div class="lchips"><span>Vv</span><span class="on cur">Uu</span><span class="lock">${IC.lock}Jj</span><span class="lock">${IC.lock}Qq</span><span class="lock">${IC.lock}Yy</span><span class="lock">${IC.lock}Review</span></div>
+  <span class="today" style="margin-left:auto;height:56px">${IC.cal}오늘 <b>L22 C4</b></span></div>
+  <span class="mark" style="left:28px;top:24px;width:1224px;height:80px"><i>유닛 ▾ + 그 유닛 레슨 칩 (최대 6개)</i></span>`;
+</script>
+</body>
+</html>
