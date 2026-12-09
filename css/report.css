@@ -9,13 +9,13 @@
   font-family: var(--rp-ko); color: var(--rp-ink);
 }
 body.skin-a { --rp-acc: #14a39a; --rp-tint: #e0f5f2; --rp-tint-ink: #0f7d75; }
-body.skin-b { --rp-acc: #ef7d22; --rp-tint: #fff0e0; --rp-tint-ink: #b4570c; }
+body.skin-b { --rp-acc: #ef7d22; --rp-tint: #fff0e0; --rp-tint-ink: #e06a10; }   /* orange, not brown (user 2026-12-09) */
 body.skin-c { --rp-acc: #5b3fd6; --rp-tint: #efeaff; --rp-tint-ink: #4a31b8; }
 body.skin-d { --rp-acc: #1c2032; --rp-tint: #efebff; --rp-tint-ink: #5a3fd6; }
 body.skin-e { --rp-acc: #8b3cff; --rp-tint: #f3eaff; --rp-tint-ink: #7a2fe6; }
 body.skin-f { --rp-acc: #138577; --rp-tint: #e1f6f2; --rp-tint-ink: #0e6a5f; }
 :is(body.skin-a, body.skin-b, body.skin-c, body.skin-d, body.skin-e, body.skin-f) :is(.rp-ov, .rp-root, #rpPrint, :is(.rp-ov, .rp-root) .rp-toast) { --rp-acc: inherit; --rp-tint: inherit; --rp-tint-ink: inherit; }
-:is(.rp-ov, .rp-root) .rp-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:is(.rp-ov, .rp-root) .rp-ic { color: var(--rp-acc); width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 :is(.rp-ov, .rp-root) .rp-star { width: 20px; height: 20px; fill: var(--rp-gold); flex: none; } :is(.rp-ov, .rp-root) .rp-star.off { fill: #e3e6ef; }
 :is(.rp-ov, .rp-root) .rp-tri { width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; margin-left: 2px; flex: none; }
 :is(.rp-ov, .rp-root) .rp-s { color: var(--rp-s); }
@@ -163,7 +163,7 @@ body.skin-e .rp-msgs button.on { background: linear-gradient(90deg, #7b3cff, #ff
 :is(.rp-ov, .rp-root) .rp-wsr > span:first-child { flex: 1; min-width: 0; }
 :is(.rp-ov, .rp-root) .rp-st2 { display: flex; gap: 1px; } :is(.rp-ov, .rp-root) .rp-st2 .rp-star { width: 17px; height: 17px; }
 :is(.rp-ov, .rp-root) .rp-wsr em { font-style: normal; font: 800 12.5px var(--rp-ko); padding: 4px 10px; border-radius: 99px; background: var(--rp-tint); color: var(--rp-tint-ink); }
-:is(.rp-ov, .rp-root) .rp-wsr em.doing { background: var(--rp-gold-l); color: #9a6400; }
+:is(.rp-ov, .rp-root) .rp-wsr em.doing { background: var(--rp-tint); color: var(--rp-tint-ink); }
 :is(.rp-ov, .rp-root) .rp-tip { display: flex; gap: 10px; align-items: flex-start; padding: 13px 15px; border-radius: 15px; background: var(--rp-mint-l); font-size: 15px; line-height: 1.6; color: var(--rp-ink); }
 :is(.rp-ov, .rp-root) .rp-tip .rp-ic { color: var(--rp-mint); margin-top: 2px; }
 :is(.rp-ov, .rp-root) .rp-tip + .rp-tip { margin-top: 8px; }

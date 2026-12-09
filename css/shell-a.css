@@ -108,7 +108,7 @@ body.shell-a { background: #fff; }
 .a-quiz .qi svg { fill: #ffd34d; stroke: #e3a400; }
 .a-quiz b { font-weight: 900; font-size: 24px; }
 .a-quiz p { margin: 0; color: #7a6a45; font-weight: 700; font-size: 15px; max-width: 170px; line-height: 1.35; }
-.a-quiz .a-mini-cta { margin-top: auto; color: #b07a00; }
+.a-quiz .a-mini-cta { margin-top: auto; color: var(--rp-acc, #14a39a); }
 .a-quiz img { position: absolute; right: -10px; bottom: -14px; height: 200px; }
 
 /* ---------------------------------------------------------------- lessons (② "Alphabet" page) */
@@ -326,7 +326,7 @@ body.shell-a { background: #fff; }
 /* the Parents tab */
 .a-parents { display: flex; flex-direction: column; gap: 18px; }
 .pp-head { margin-bottom: 0; }
-.pp-ic { width: 56px; height: 56px; border-radius: 18px; background: var(--pa); border: 1.5px solid var(--pa-line); color: #c28a00; display: grid; place-items: center; flex: none; }
+.pp-ic { width: 56px; height: 56px; border-radius: 18px; background: var(--pa); border: 1.5px solid var(--pa-line); color: var(--rp-acc, #14a39a); display: grid; place-items: center; flex: none; }
 .pp-ic svg { width: 30px; height: 30px; }
 .a-parents .a-head p { font-family: var(--ko); }
 .pp-k { display: block; font-family: var(--ko); font-weight: 800; font-size: 13px; color: var(--teal-d); letter-spacing: .02em; margin-bottom: 8px; }

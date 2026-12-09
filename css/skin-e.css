@@ -200,7 +200,7 @@ body.skin-e .res-next.open .pi { background: #fff; color: var(--sel-d); }
 body.skin-e .res-next.open .lk { background: var(--pillg); }
 body.skin-e .res-parent { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); }
 body.skin-e .res-parent b { color: #c9cbe0; } body.skin-e .res-parent p { color: #e7e8fb; }
-body.skin-e .rp-ic { background: rgba(255, 255, 255, .12); color: #c9cbe0; }
+body.skin-e .res-parent .rp-ic { background: rgba(255, 255, 255, .12); color: #c9cbe0; }
 body.skin-e .res-btns .ghostbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #fff; }
 
 /* ================================================================ the way in: the neon night with a moving grid floor */

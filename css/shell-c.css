@@ -394,7 +394,7 @@ body.shell-c { background: #1d1850; }
 .p-help { background: #fffaea; box-shadow: 0 12px 30px rgba(8, 4, 40, .3), inset 0 0 0 1.5px #ffeab0; }
 .p-help h4 { color: #8a6100; }
 .p-help .now { margin: 0; display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; line-height: 1.5; color: var(--ink); padding: 10px 12px; border-radius: 14px; background: #fff; }
-.p-help .now span { font-weight: 900; font-size: 12.5px; color: #a87400; }
+.p-help .now span { font-weight: 900; font-size: 12.5px; color: var(--rp-acc, #5b3fd6); }
 .p-help ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45; color: #5a4a20; }
 .p-week ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .p-week li { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px; font-size: 13.5px; color: #4a4470; }
