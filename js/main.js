@@ -1344,7 +1344,17 @@ $('#btnContinue').addEventListener('click', () => { A.sfx.tap(); A.stopVoice(); 
 
 // ---------------------------------------------------------------- start
 await fontsReady;
-const API = { S, save, items, statesOf, COURSE, PLAN, lessonByN, startLesson, playItem, weekHtml, weekDays, todayIdx, day, I, ICON, A, TATA,
+/** DEMO: skip a whole stop from its start card (user 2026-12-09: "활동 통으로 skip 할수 있게") — it counts as done (3 stars) and the
+    home plays its usual "done → next opens" moment */
+function skipStop(it) {
+  if (!it || !it.key) return;
+  A.unlock(); A.stopVoice(); A.sfx.pop();
+  S.done[it.key] = Math.max(S.done[it.key] || 0, 3);
+  if (!S.days.includes(day())) S.days = [...S.days, day()].slice(-30);
+  save();
+  fadeTo(async () => goHome({ just: it.key, lessonN: it.L?.n }));
+}
+const API = { S, save, items, statesOf, COURSE, PLAN, lessonByN, startLesson, playItem, weekHtml, weekDays, todayIdx, day, I, ICON, A, TATA, skipStop,
   learner, switchLearner: async () => { await runFlow('who'); goHome(); }, signOut: async () => { localStorage.removeItem('pp.auth'); localStorage.removeItem('pp.who'); await runFlow('login'); goHome(); },
   get focusN() { return focusN; }, set focusN(v) { focusN = v; }, openMap: (n) => { focusN = n; fadeTo(async () => openHome({ lessonN: n })); }, goHome };
 document.body.classList.add('ready');

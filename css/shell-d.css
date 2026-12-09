@@ -408,3 +408,11 @@
 html[data-bgp] body.skin-d { --d-bg: var(--bgp-page); --d-canvas: var(--bgp); }
 html[data-bgp] body.skin-d .d-canvas { --d-chip: color-mix(in srgb, #fff 68%, var(--bgp)); }
 html[data-bgp] body.skin-d #dSheet { --d-chip: #f2f4f8; }   /* the white parent panel keeps its neutral chips */
+
+/* demo: skip the whole step from its detail (next to START) */
+.d-drow { gap: 12px; align-items: center; }
+.d-skip { flex: none; height: 76px; padding: 0 22px; border: 0; border-radius: 38px; background: var(--d-chip); color: var(--d-ink2); display: inline-flex; align-items: center; gap: 8px;
+  font: 700 18px var(--d-font); cursor: pointer; }
+.d-skip svg { width: 22px; height: 22px; fill: currentColor; stroke: none; }
+.dstage.pp .d-skip { height: 64px; padding: 0 16px; font-size: 16px; }
+.dstage.pl .d-skip { height: 64px; }

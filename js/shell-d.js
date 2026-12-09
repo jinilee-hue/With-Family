@@ -21,6 +21,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const EASE = 'cubic-bezier(.2, .8, .2, 1)';
 const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
 const IC = {
+  skipd: '<svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM13 6l7 6-7 6z"/></svg>',
   ...LINE,
   left: svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>'), right: svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>'),
   back: svg('<path d="M19 12H5.5M11 5.5 4.5 12l6.5 6.5"/>'), x: svg('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
@@ -411,6 +412,7 @@ function openDetail(main, k) {
   setTimeout(() => { busy = false; }, 650);
   right.querySelector('[data-start]')?.addEventListener('click', () => { api.A.unlock(); api.A.sfx.tap(); bf.classList.add('press'); api.startLesson(o.x.it); });
   right.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.say(b.dataset.say); });
+  right.querySelector('[data-skip]')?.addEventListener('click', () => { api.A.sfx.tap(); openI = -1; api.skipStop(o.x.it); });   // demo: the whole step counts as done
 }
 function detailRight(o, c, l) {
   const n = o.x.it.n, st = o.x.st, today = todayOf(l).findIndex(t => t.i === o.i);
@@ -425,7 +427,7 @@ function detailRight(o, c, l) {
   return `<div class="d-dhead">${tag}<span class="d-dchip">Lesson ${l.n} · ${l.up}${l.letter}</span><span class="d-dchip">${IC.layers}${np} ${np === 1 ? 'part' : 'parts'}</span>${st === 'done' ? `<span class="d-dchip">${starRow(o.x.stars, 'sm')}</span>` : ''}</div>
     <h2 class="d-dname">${esc(n.name)}</h2>${n.sec ? `<p class="d-dsec">${esc(n.sec)}</p>` : ''}
     <ol class="d-parts">${parts}</ol>
-    <div class="d-drow">${btn}</div>`;
+    <div class="d-drow">${btn}${st === 'lock' ? '' : `<button class="d-skip" data-skip aria-label="Skip this step (demo)">${IC.skipd}<span>Skip</span></button>`}</div>`;
 }
 function closeDetail() {
   if (openI < 0 || busy) return;
