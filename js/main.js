@@ -757,7 +757,7 @@ const STEPS = {
     const mic = $('#smic'), jumpB = $('#sayJump'), card = area.querySelector('.pc');
     let jumped = false;
     jumpB.onclick = () => { if (jumped) return; A.sfx.tap(); jumped = true; A.stopVoice(); };
-    $('#sayListen').onclick = () => { if (!A.voiceBusy() && !mic.classList.contains('listen')) { A.sfx.tap(); chant(w); } };
+    $('#sayListen').onclick = () => { if (!A.voiceBusy() && !mic.classList.contains('hearing')) { A.sfx.tap(); chant(w); } };
     $('#bubble').onclick = $('#sayListen').onclick;
     jumpB.classList.add('in');
     await chant(w); if (!alive(tok)) return {};
@@ -1033,7 +1033,7 @@ const STEPS = {
 };
 const canSpeak = () => fakes.length || qs.has('fake') || (window.Mic && Mic.state === 'on' && ((window.PhonicsAPI && PhonicsAPI.usable()) || (window.STT && STT.state !== 'error')));
 async function listenOnce(w, t, mic, stop) {
-  mic.className = 'smic listen'; A.sfx.listen(); A.setListening(true);
+  mic.className = 'smic hearing'; A.sfx.listen(); A.setListening(true);
   try {
     if (qs.has('fake')) { await wait(900); mic.className = 'smic think'; await wait(400); return fakes.length ? fakes.shift() : 'ok'; }
     await wait(250);
@@ -1308,7 +1308,7 @@ async function finishLesson(tok) {
     if (i < stars) { A.sfx.star(i); confetti(ss[i], 14); }
   }
   if (firstToday) setTimeout(() => { const t = $('#resWeek .stamp'); if (t) { t.classList.add('on'); A.sfx.pop(); } }, 400);
-  A.say('t:done');
+  A.say('t:' + pick(['done', 'done2', 'done3']));   // "잘했어! 우리 다음 학습 해 볼까?" and two more takes (user 2026-12-09)
   L.justKey = key;
   // up next: the stop this one opened — its lock pops open
   const list = items(), states = statesOf(list);

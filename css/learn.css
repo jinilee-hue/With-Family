@@ -269,7 +269,8 @@ em.s { font-style: normal; color: var(--s); }
 .smic { position: relative; width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; --lv: 0; background: var(--sel-l); border: 2px solid #ddd5ff; }
 .smic svg { position: relative; z-index: 1; width: 48px; height: 48px; fill: none; stroke: var(--sel); stroke-width: 2.2; stroke-linecap: round; }
 .smic .lv { position: absolute; inset: -4px; border-radius: 50%; background: var(--sel); opacity: 0; transform: scale(calc(1 + var(--lv) * .45)); transition: transform .08s; }
-.smic.listen { background: var(--sel); border-color: var(--sel); } .smic.listen svg { stroke: #fff; } .smic.listen .lv { opacity: .2; }
+/* 'hearing', not 'listen': .listen is the Listen-again button's class and stretched the mic into a pill (user 2026-12-09) */
+.smic.hearing { background: var(--sel); border-color: var(--sel); } .smic.hearing svg { stroke: #fff; } .smic.hearing .lv { opacity: .2; }
 .smic.think { animation: hint .6s infinite; }
 .smic.ok { background: var(--go); border-color: var(--go); } .smic.ok svg { stroke: #fff; }
 /* blend */

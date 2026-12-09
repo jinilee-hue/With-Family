@@ -145,7 +145,7 @@ body.skin-d .lesson, body.skin-d .result, body.skin-d .flow {
 .skin-d .fs-top { left: 48px; right: 48px; top: 30px; font-family: var(--d-ko); }
 .skin-d .fs-top .hi { font-weight: 600; } .skin-d .fs-top .link { height: 44px; padding: 0 16px; border-radius: 22px; background: var(--d-chip); color: var(--d-ink); }
 .skin-d .whos { margin-top: 120px; gap: 36px; align-items: flex-end; }
-.skin-d .wcard2 { --c: var(--kid-tata); position: relative; width: 250px; height: 264px; padding: 0; border: 0; border-radius: 9% / 8.6%; container-type: inline-size;
+.skin-d .wcard2 { --c: var(--kid-tata); position: relative; width: 250px; height: 264px; padding: 0; border: 0; border-radius: 24px; container-type: inline-size;
   justify-content: flex-end; align-items: flex-start; gap: 0; text-align: left; color: color-mix(in srgb, #fff8dc 84%, var(--c));
   background: radial-gradient(120% 80% at 12% 0%, color-mix(in srgb, #fff 30%, var(--c)) 0%, transparent 58%),
     linear-gradient(160deg, color-mix(in srgb, #fff 8%, var(--c)) 0%, var(--c) 46%, color-mix(in srgb, #000 24%, var(--c)) 100%);
@@ -177,7 +177,7 @@ body.skin-d .lesson, body.skin-d .result, body.skin-d .flow {
 .skin-d .buddy.on .bimg { box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--d-ink); transform: scale(1.04); }
 
 /* loading: the learner's friend jumps on a card */
-.skin-d .ld-char { width: 230px; height: 242px; border-radius: 9% / 8.6%; place-items: end center;
+.skin-d .ld-char { width: 230px; height: 242px; border-radius: 22px; place-items: end center;
   background: linear-gradient(160deg, color-mix(in srgb, #fff 8%, var(--k-learn1)), var(--k-learn1) 46%, color-mix(in srgb, #000 24%, var(--k-learn1))); margin-top: 110px; }
 .skin-d .ld-char .blob { display: none; }
 .skin-d .ld-char img { position: absolute; left: 50%; bottom: 26%; translate: -50% 0; height: 250px; }
@@ -234,7 +234,7 @@ body.skin-d .lesson .guide {   /* body.… beats the shared body.tk-card .guide 
   background: radial-gradient(120% 70% at 12% 0%, color-mix(in srgb, #fff 30%, var(--d-kc)) 0%, transparent 58%),
     linear-gradient(165deg, color-mix(in srgb, #fff 8%, var(--d-kc)) 0%, var(--d-kc) 46%, color-mix(in srgb, #000 24%, var(--d-kc)) 100%);
   box-shadow: 0 18px 30px -14px color-mix(in srgb, var(--d-kc) 75%, transparent), inset 0 1px 0 rgba(255, 255, 255, .35);
-  border-radius: 9% / 6.4%; color: #fff; font-family: var(--d-font); transition: background .4s; }
+  border-radius: 30px; color: #fff; font-family: var(--d-font); transition: background .4s; }   /* fixed px: a % radius stretched into ovals on the tall card (user 2026-12-09) */
 .skin-d .lesson:has(#tkKind[data-k="chant"]) { --d-kc: var(--k-chant); } .skin-d .lesson:has(#tkKind[data-k="song"]) { --d-kc: var(--k-song); }
 .skin-d .lesson:has(#tkKind[data-k="story"]) { --d-kc: var(--k-story); } .skin-d .lesson:has(#tkKind[data-k="check"]) { --d-kc: var(--k-check); }
 .skin-d .lesson:has(#tkKind[data-k="game"]) { --d-kc: var(--k-game); }
@@ -287,7 +287,7 @@ body.skin-d #lesson[data-mode="frame"] #btnMain:not(.off) { background: #fff; co
 .skin-d .plan.card { background: none; border: 0; box-shadow: none; border-radius: 0; }
 .skin-d .plan { width: auto; max-width: 100%; flex-direction: row; justify-content: center; gap: 22px; padding: 56px 10px 10px; }
 .skin-d .prow { --c: var(--k-learn1); position: relative; width: 196px; height: 220px; flex: none; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px;
-  padding: 0 18px 18px; border-radius: 9% / 8.6%; color: color-mix(in srgb, #fff8dc 84%, var(--c));
+  padding: 0 18px 18px; border-radius: 20px; color: color-mix(in srgb, #fff8dc 84%, var(--c));
   background: radial-gradient(120% 80% at 12% 0%, color-mix(in srgb, #fff 30%, var(--c)) 0%, transparent 58%),
     linear-gradient(160deg, color-mix(in srgb, #fff 8%, var(--c)) 0%, var(--c) 46%, color-mix(in srgb, #000 24%, var(--c)) 100%);
   box-shadow: 0 18px 28px -16px color-mix(in srgb, var(--c) 80%, transparent); transition: transform .4s var(--d-ease), filter .3s, opacity .3s; }
