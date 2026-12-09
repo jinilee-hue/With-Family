@@ -887,7 +887,3 @@ body.phone-portrait #lesson[data-mode="frame"] .fz-box { grid-area: 3 / 1 / 4 / 
 .jumpdemo:active { background: rgba(28, 32, 50, .92); }
 body[data-screen="result"] .jumpdemo { display: none; }
 
-/* demo: "Skip this step" on a step's start list (plan intro) — the whole step counts as done */
-.plan-skip { margin-top: 4px; height: 46px; padding: 0 18px 0 14px; border: 0; border-radius: 23px; background: var(--rp-tint, #efebff); color: var(--rp-tint-ink, #5a3fd6);
-  display: inline-flex; align-items: center; gap: 8px; font: 800 15px 'Nunito', sans-serif; cursor: pointer; flex: none; }
-.plan-skip svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
