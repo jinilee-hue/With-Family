@@ -8,7 +8,7 @@
 .rw-star { width: 20px; height: 20px; fill: var(--rw-gold); stroke: none; flex: none; }
 
 /* ---------------------------------------------------------------- hub */
-.rw { display: flex; flex-direction: column; gap: 16px; font-family: var(--rw-en); color: var(--rw-ink); }
+.rw-root { display: flex; flex-direction: column; gap: 16px; font-family: var(--rw-en); color: var(--rw-ink); }   /* not .rw: that is the sentence word chip (css/learn.css) */
 .rw-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
 .rw-card { background: #fff; border-radius: 26px; padding: 20px 22px; box-shadow: 0 1px 0 var(--rw-line), 0 14px 30px -18px rgba(28, 32, 50, .25); min-width: 0; border: 0; text-align: left; font: inherit; color: inherit; }
 .rw-card header { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }

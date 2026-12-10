@@ -101,7 +101,7 @@ function drawHub(el, api) {
     ? `<button class="rw-card rw-packcard ready" data-rw-open>${PACK()}<span><b>Open a sticker pack!</b><small>${left > 1 ? `${left} packs waiting` : '1 pack waiting'}</small></span><em>${left}</em></button>`
     : `<article class="rw-card rw-packcard">${PACK()}<span><b>Next sticker pack</b><small>${have.length >= total ? 'You have every sticker!' : `${toNext} more ${toNext === 1 ? 'star' : 'stars'}`}</small>
         ${have.length >= total ? '' : `<span class="rw-mini"><i style="width:${Math.round(100 * (PER_PACK - toNext) / PER_PACK)}%"></i></span>`}</span></article>`;
-  el.innerHTML = `<div class="rw">
+  el.innerHTML = `<div class="rw-root">
     <div class="rw-two">${promise}${pack}</div>
     <article class="rw-card rw-book"><header>${RW.book}<h3>Sticker Book</h3><span class="rw-cnt">${have.length} / ${total}</span></header>
       <nav class="rw-pages">${ps.map(p => { const c = p.words.filter(w => hs.has(p.n + ':' + w)).length, full = c === p.words.length;
