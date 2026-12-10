@@ -86,6 +86,10 @@ const day = (d = new Date()) => d.toLocaleDateString('sv');
 function weekDays() { const t = new Date(), k = (t.getDay() + 6) % 7, mon = new Date(t); mon.setDate(t.getDate() - k); return [0, 1, 2, 3, 4].map(i => { const d = new Date(mon); d.setDate(mon.getDate() + i); return day(d); }); }
 const todayIdx = () => { const k = (new Date().getDay() + 6) % 7; return k < 5 ? k : -1; };
 const weekHtml = (stamp) => weekDays().map((d, i) => `<span class="wd${S.days.includes(d) && !(stamp && i === todayIdx()) ? ' on' : ''}${i === todayIdx() ? ' today' : ''}${stamp && i === todayIdx() ? ' stamp' : ''}"><small>${'MTWTF'[i]}</small></span>`).join('');
+// a demo link opened on a fresh device: a signed-in guest with the demo learners (Mina · Joon), so the screens show a child's name
+if (qs.has('demo') && !learner()) { try { localStorage.setItem('pp.auth', localStorage.getItem('pp.auth') || JSON.stringify({ id: 'Guest', via: 'demo', at: Date.now() }));
+  localStorage.setItem('pp.learners', JSON.stringify([{ id: 'demo1', name: 'Mina', buddy: 'bobo' }, { id: 'demo2', name: 'Joon', buddy: 'nunu' }]));
+  localStorage.setItem('pp.who', JSON.stringify('demo1')); localStorage.setItem('pp.guided', JSON.stringify({ demo1: 1, demo2: 1 })); } catch (e) { /* private mode */ } }
 if (qs.has('reset') || qs.has('demo')) {
   S = fresh();
   const n = +qs.get('demo') || 0;

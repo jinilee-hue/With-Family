@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>With Family D 흐름</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* D's whole flow on one page (user 2026-12-10: "d안만 학습 흐름 전체 볼수 있는 화면 만들어줘"). Screens + text: tools/dflow.py → assets/dflow/dflow.json.
+   Prints as A4 landscape: the cover is page 1, then one section after another. */
+:root {
+  --bg: #f4f4f8; --card: #fff; --ink: #1c2032; --ink2: #5b6178; --soft: #9196ab; --line: #e6e7ef; --chip: #eef0f6;
+  --acc: #7a5cf0; --acc-l: #efebff; --acc-d: #5a3fd6;
+  --s-start: #3fa8ff; --s-home: #7a5cf0; --s-learn: #ff7a3d; --s-parents: #23a86e; --s-ws: #ff5f8f; --s-phone: #1c2032;
+  --en: 'Outfit', 'Pretendard', system-ui, sans-serif; --ko: 'Pretendard', 'Outfit', system-ui, sans-serif;
+  --shadow: 0 1px 0 var(--line), 0 12px 30px -12px rgba(28, 32, 50, .16);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ko); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---- cover (full height — doubles as the PDF cover) */
+.cover { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; padding: 56px max(24px, calc((100vw - 1320px) / 2)); background: #fff; position: relative; overflow: hidden; }
+.cover::before { content: ''; position: absolute; right: -14vw; top: -18vw; width: 52vw; height: 52vw; border-radius: 50%; background: var(--acc-l); }
+.cover > * { position: relative; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 800 18px var(--en); }
+.brand img { width: 40px; height: 40px; object-fit: contain; }
+.brand span { color: var(--acc); }
+.cover h1 { margin: 26px 0 14px; font: 900 clamp(34px, 4.4vw, 60px)/1.08 var(--en); letter-spacing: -.025em; }
+.cover h1 em { font-style: normal; color: var(--acc); }
+.cover .lead { margin: 0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.75; color: var(--ink2); max-width: 560px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.facts span { height: 34px; padding: 0 14px; border-radius: 17px; background: var(--chip); display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink2); }
+.facts b { font-family: var(--en); color: var(--ink); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn { height: 50px; padding: 0 22px; border-radius: 25px; display: inline-flex; align-items: center; gap: 8px; font: 800 15px var(--ko); text-decoration: none; background: var(--ink); color: #fff; }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.hero { border-radius: 26px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(28, 32, 50, .45), 0 0 0 8px #fff, 0 0 0 9px var(--line); aspect-ratio: 16 / 10; background: var(--chip); }
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cue { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; font-size: 13px; font-weight: 700; color: var(--soft); display: flex; align-items: center; gap: 6px; }
+
+/* ---- section nav */
+.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav-in { max-width: 1320px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.nav-in::-webkit-scrollbar { display: none; }
+.nav a { flex: none; height: 44px; padding: 0 14px 0 8px; border-radius: 22px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14.5px; color: var(--ink2); background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+.nav a i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 800 13px var(--en); color: #fff; background: var(--c); }
+.nav a small { font: 700 12px var(--en); color: var(--soft); }
+.nav a.on { color: var(--ink); box-shadow: inset 0 0 0 2px var(--c); }
+
+/* ---- sections + screen cards */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 8px 24px 80px; }
+.sec { padding-top: 40px; }
+.sec-h { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.sec-h > i { font-style: normal; flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font: 900 20px var(--en); color: #fff; background: var(--c); }
+.sec-h h2 { margin: 2px 0 4px; font-size: 24px; letter-spacing: -.01em; }
+.sec-h p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--ink2); max-width: 900px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid.phones { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+.card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.shot { position: relative; display: block; width: 100%; border: 0; padding: 0; background: var(--chip); cursor: zoom-in; aspect-ratio: 16 / 10; overflow: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .35s; }
+.shot:hover img { transform: scale(1.02); }
+.grid.phones .shot { aspect-ratio: auto; background: var(--ink); padding: 10px; }
+.grid.phones .shot img { border-radius: 16px; object-fit: contain; height: auto; }
+.grid.phones .card.l { grid-column: span 2; }
+.no { position: absolute; left: 12px; top: 12px; min-width: 34px; height: 34px; padding: 0 10px; border-radius: 17px; display: grid; place-items: center; font: 800 15px var(--en); color: #fff; background: var(--c); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .4); }
+.body { padding: 15px 18px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.body h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+.body p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink2); flex: 1; }
+.open { align-self: flex-start; margin-top: 4px; height: 36px; padding: 0 13px; border-radius: 18px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; text-decoration: none; background: var(--chip); color: var(--ink); }
+.open:hover { background: var(--acc-l); color: var(--acc-d); }
+.foot { margin-top: 48px; padding: 22px 0 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--soft); }
+
+/* ---- lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(14, 16, 28, .88); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 24px; }
+.lb.on { display: flex; }
+.lb img { max-width: min(1280px, 100%); max-height: calc(100vh - 150px); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); background: #fff; }
+.lb .cap { color: #fff; text-align: center; max-width: 900px; }
+.lb .cap b { font-size: 17px; display: block; margin-bottom: 4px; } .lb .cap span { font-size: 14px; color: rgba(255, 255, 255, .75); line-height: 1.6; }
+.lb button { position: absolute; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.lb button svg { width: 24px; height: 24px; }
+.lb .x { right: 20px; top: 20px; } .lb .pv { left: 20px; top: 50%; translate: 0 -50%; } .lb .nx { right: 20px; top: 50%; translate: 0 -50%; }
+
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid.phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) {
+  .cover { grid-template-columns: 1fr; padding: 40px 16px 72px; gap: 28px; }
+  .wrap, .nav-in { padding-left: 16px; padding-right: 16px; }
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .grid.phones { grid-template-columns: 1fr 1fr; } .grid.phones .card.l { grid-column: 1 / -1; }
+  .lb .pv, .lb .nx { top: auto; bottom: 18px; translate: none; } .lb .pv { left: calc(50% - 64px); } .lb .nx { right: calc(50% - 64px); }
+}
+/* print: A4 landscape, cover on page 1 */
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+  html { scroll-behavior: auto; } body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nav, .cue, .ctas, .open, .lb { display: none !important; }
+  .cover { min-height: 0; height: 186mm; padding: 0 6mm; break-after: page; }
+  .sec { break-before: page; padding-top: 0; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .grid.phones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card { break-inside: avoid; box-shadow: 0 0 0 1px var(--line); }
+  .body p { font-size: 11.5px; } .body h3 { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div>
+    <span class="brand"><img src="assets/img/chars/bobo-jump.webp" alt="">With <span>Family</span></span>
+    <h1>D안 <em>전체 흐름</em><br>한눈에 보기</h1>
+    <p class="lead">수업 시간에 배운 레슨을 집에서 아이 혼자 또는 부모님과 함께 이어 하는 파닉스 가정학습 앱이에요.
+      처음 들어오는 순간부터 홈 · 학습 · 부모님 · 워크시트까지 실제 화면을 순서대로 모았어요. 화면을 누르면 크게 보고, '이 화면 열기'로 바로 해 볼 수 있어요.</p>
+    <div class="facts" id="facts"></div>
+    <div class="ctas">
+      <a class="btn" href="d.html?login" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>앱 처음부터 열기</a>
+      <a class="btn ghost" href="d.html?demo=4&amp;lesson=3" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>진행된 상태로 열기</a>
+    </div>
+  </div>
+  <div class="hero"><img src="assets/dflow/home.webp" alt="D안 홈 화면"></div>
+  <span class="cue"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>아래로 내려 흐름 보기</span>
+</header>
+<nav class="nav"><div class="nav-in" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="화면 크게 보기">
+  <button class="x" id="lbX" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="pv" id="lbP" aria-label="이전 화면"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="nx" id="lbN" aria-label="다음 화면"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <img id="lbImg" alt=""><div class="cap" id="lbCap"></div>
+</div>
+<script>
+const SEC = {
+  start: ['시작하기', '앱을 처음 열 때의 흐름이에요. 로그인 → 아이 선택·등록 → 부모님용 사용 가이드를 거쳐 홈으로 가요. 다음부터는 바로 홈이 열려요.'],
+  home: ['홈', '아이가 매일 보는 화면이에요. 레슨의 18칸이 카드로 보이고, 종류별로 골라 보거나 다른 레슨으로 옮길 수 있어요. 수업한 레슨까지만 열려요.'],
+  learn: ['학습', '한 칸은 배우기 → 챈트/노래 → 확인 문제 순서로 진행해요. 과제 카드(활동 이름 · 단계 · 지시문 · 다시 듣기)와 튜터 음성이 안내하고, 부모님 가이드가 학습 화면에 함께 붙어 있어요.'],
+  parents: ['부모님', '오른쪽 위 Parents로 들어가는 부모님 센터예요. 주간 리포트, 레슨 목표와 흐름, 도와주는 법, 말하기 녹음 확인과 아이에게 남기는 한마디가 있어요.'],
+  ws: ['워크시트', '선생님이 수업 레슨에 맞춰 보낸 아이별 워크시트를 앱에서 바로 풀고, 채점 결과를 선생님께 보내요. 종이로 풀 수 있게 인쇄(A4 가로)도 돼요.'],
+  phone: ['폰', '같은 화면이 폰 세로 · 가로에서도 맞게 바뀌어요. 부모 화면은 폰 세로, 아이 학습은 태블릿·폰 가로를 기준으로 맞췄어요.'],
+};
+const COL = { start: 'var(--s-start)', home: 'var(--s-home)', learn: 'var(--s-learn)', parents: 'var(--s-parents)', ws: 'var(--s-ws)', phone: 'var(--s-phone)' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const OPEN = '<svg class="ic" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+let ALL = [];
+fetch('assets/dflow/dflow.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  ALL = m.steps.map((s, i) => ({ ...s, no: i + 1 }));
+  const secs = Object.keys(SEC).filter(k => ALL.some(s => s.sec === k));
+  document.getElementById('facts').innerHTML = `<span>화면 <b>${ALL.length}</b>개</span><span>구역 <b>${secs.length}</b>개</span><span>레슨 <b>3</b>개 (Unit 1 · Mm · Aa · Ss)</span><span>레슨당 <b>18</b>칸</span>`;
+  document.getElementById('nav').innerHTML = secs.map((k, i) => `<a href="#${k}" data-sec="${k}" style="--c:${COL[k]}"><i>${i + 1}</i>${SEC[k][0]}<small>${ALL.filter(s => s.sec === k).length}</small></a>`).join('');
+  document.getElementById('main').innerHTML = secs.map((k, i) => {
+    const list = ALL.filter(s => s.sec === k);
+    return `<section class="sec" id="${k}" style="--c:${COL[k]}"><div class="sec-h"><i>${i + 1}</i><div><h2>${SEC[k][0]}</h2><p>${SEC[k][1]}</p></div></div>
+      <div class="grid${k === 'phone' ? ' phones' : ''}">${list.map(s => `<article class="card ${s.phone}">
+        <button class="shot" data-no="${s.no}" aria-label="${esc(s.title)} 크게 보기"><img src="${s.img}" alt="${esc(s.title)}" loading="lazy"><span class="no">${s.no}</span></button>
+        <div class="body"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><a class="open" href="${esc(s.link)}" target="_blank" rel="noopener">${OPEN}이 화면 열기</a></div></article>`).join('')}</div></section>`;
+  }).join('') + `<p class="foot">프로토타입 안내 · 로그인과 아이 등록은 화면 흐름만 있고 실제 계정과 연동하지 않았어요. 학습 기록 · 녹음 · 설정은 해당 기기에만 저장돼요.
+    워크시트의 선생님 배정(Ms. Kim)은 예시 데이터예요. 학습 화면 오른쪽 가장자리의 Skip 탭은 시연용이에요.</p>`;
+  bind();
+});
+function bind() {
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  let cur = 0;
+  const show = n => { cur = (n + ALL.length) % ALL.length; const s = ALL[cur]; img.src = s.img; img.alt = s.title; cap.innerHTML = `<b>${s.no}. ${esc(s.title)}</b><span>${esc(s.desc)}</span>`; lb.classList.add('on'); };
+  document.querySelectorAll('.shot').forEach(b => b.onclick = () => show(+b.dataset.no - 1));
+  document.getElementById('lbX').onclick = () => lb.classList.remove('on');
+  document.getElementById('lbP').onclick = e => { e.stopPropagation(); show(cur - 1); };
+  document.getElementById('lbN').onclick = e => { e.stopPropagation(); show(cur + 1); };
+  lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
+  addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  // highlight the section in view
+  const links = [...document.querySelectorAll('.nav a')];
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.sec === en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
