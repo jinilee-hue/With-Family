@@ -421,8 +421,10 @@ html[data-bgp] body.skin-d #dSheet { --d-chip: #f2f4f8; }   /* the white parent 
 
 /* ---------------------------------------------------------------- rewards on My cards (js/rewards.js, user 2026-12-10) */
 .d-kid { position: relative; }
-.d-me { overflow: hidden; }
-.d-mecol { align-self: stretch; max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: 2px 6px 28px 2px; margin: -2px -6px 0 -2px; }
+.d-me { overflow: visible; }   /* not hidden: it cut the kid's head and the card shadow; .d-mecol scrolls on its own */
+.d-me .d-face { box-shadow: 0 16px 28px -14px color-mix(in srgb, var(--c) 60%, transparent), inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(0, 0, 0, .08); }   /* card-sized; the cqw shadow resolved against the stage (114px blur) */
+.d-mecol { align-self: stretch; max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: 2px 6px 56px 2px; margin: -2px -6px 0 -2px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }   /* soft fade at the scroll edge instead of a hard cut; the 56px padding lets the last row clear it */
 .d-mecol::-webkit-scrollbar { display: none; }
 .d-me .rw-card { background: var(--d-chip); box-shadow: none; border-radius: 26px; }
 .d-me .rw-packcard.ready { background: var(--rp-tint); box-shadow: inset 0 0 0 3px var(--rp-ring); }
@@ -432,5 +434,5 @@ html[data-bgp] body.skin-d #dSheet { --d-chip: #f2f4f8; }   /* the white parent 
 .d-me .rw-slot i { background: #fff; }
 .dstage.pp .rw-two { grid-template-columns: 1fr; }
 .dstage.pp .rw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.dstage.pp .d-mecol { max-height: none; overflow: visible; margin: 0; padding: 0; }
-.dstage.pl .d-mecol { max-height: none; overflow: visible; }
+.dstage.pp .d-mecol { max-height: none; overflow: visible; margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
+.dstage.pl .d-mecol { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
