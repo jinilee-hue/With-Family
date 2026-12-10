@@ -8,6 +8,7 @@ import { lessons, stats, badges, featured, esc, LINE, stopArt } from './shell-co
 import { LESSON_GOALS, STOP_GOALS, GOAL_STOPS } from './goals.js';
 import { mountReports, RI } from './report.js';
 import { mountBg } from './bgpick.js';   // 화면 색 (parent setting)
+import { rewardsInit, mountRewards, mountPromiseParent, rewardState, RW } from './rewards.js';   // 낱말 스티커북 + 가족 약속 (user 2026-12-10)
 import { DAY_FLOW, APP_STEPS, FAQ } from './guide.js';
 import { newCount, wsHref } from './ws-data.js';
 import { lessonButton, mountLessonPick, infoFromApi } from './lessonpick.js';
@@ -169,6 +170,7 @@ window.SHELL = {
     if (PAGES[at] || at === 'parents') page = at;
     if (q.get('tab')) ptab = q.get('tab');
     lessonN = featured(api).n;
+    rewardsInit(api, { onChange: refreshKid, hero: () => bud(api.learner()).jump });
     addEventListener('resize', () => { fit(); car?.measure(); });
     fit();
     new MutationObserver(markPage).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
@@ -214,8 +216,13 @@ function render() {
 }
 
 // ---------------------------------------------------------------- top bar (per page) — brand · chips · learner · Parents
-const kidChip = () => { const l = api.learner(), b = bud(l), s = stats(api);
-  return `<button class="d-kid" data-go="me" style="--c:${b.c}" aria-label="Me"><span class="d-kav"><img src="${b.jump}" alt=""></span><b>${esc(l?.name || 'Friend')}</b><em>${IC.star}${s.stars}</em></button>`; };
+const kidChip = () => { const l = api.learner(), b = bud(l), s = stats(api), rw = rewardState(api), pr = rw.promise, dot = rw.packs > 0 || (pr && pr.reached);
+  return `<button class="d-kid" data-go="me" style="--c:${b.c}" aria-label="Me${rw.packs ? ' — a sticker pack is waiting' : ''}"><span class="d-kav${pr ? ' rw-ring' : ''}"${pr ? ` style="--p:${pr.pct}"` : ''}><img src="${b.jump}" alt=""></span><b>${esc(l?.name || 'Friend')}</b><em>${IC.star}${s.stars}</em>${dot ? '<i class="rw-dot"></i>' : ''}</button>`; };
+/** after a pack is opened or the promise changes: redraw just the learner chip (rebinding the whole canvas would add a second back button) */
+function refreshKid() {
+  root.querySelectorAll('.d-kid').forEach(el => { const t = document.createElement('div'); t.innerHTML = kidChip(); const n = t.firstElementChild; el.replaceWith(n);
+    n.onclick = () => { api.A.unlock(); api.A.sfx.tap(); page = 'me'; render(); }; });
+}
 const parBtn = '<button class="d-par" data-parents><span>Parents</span>' + IC.dots + '</button>';
 const backBtn = '<button class="d-back" data-go="home" aria-label="Back">' + IC.back + '</button>';
 function TOP(v) {
@@ -285,6 +292,7 @@ const PAGES = {
       <div class="d-mecol">
         <div class="d-stats">${[[IC.star, s.stars, 'Stars'], [IC.flame, s.streak, 'Days this week'], [IC.layers, s.stops, 'Steps'], [IC.note, s.songs, 'Songs'], [IC.game, s.games, 'Games']]
           .map(([ic, v, t], i) => `<div class="d-stat" style="--i:${i}"><i>${ic}</i><b>${v}</b><small>${t}</small></div>`).join('')}</div>
+        <div class="d-rwhub" data-rw></div>
         <h3 class="d-h3">${IC.calendar}This week</h3>
         <div class="d-week">${s.week.map((d, i) => { const on = api.S.days.includes(d); return `<div class="d-wd${on ? ' on' : ''}${i === ti ? ' today' : ''}"><b>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'][i]}</b><span>${on ? IC.star : ''}</span></div>`; }).join('')}</div>
         <h3 class="d-h3">${IC.target}Badges</h3>
@@ -378,6 +386,7 @@ const AFTER = {
         prev.disabled = k <= 0; next.disabled = k >= mx; const f = cards[k]?.querySelector('.d-face'); if (f) wash.style.setProperty('--wc', f.style.getPropertyValue('--c')); } });
     prev.onclick = () => { api.A.sfx.tap(); car.goTo(car.idx - 1); }; next.onclick = () => { api.A.sfx.tap(); car.goTo(car.idx + 1); };
   },
+  me(main) { mountRewards(main, api); },
   path(main) { main.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.sfx.tap(); filter = 'all'; openAfter = +b.dataset.open; page = 'home'; render(); }); },
 };
 let openAfter = -1;
@@ -439,7 +448,7 @@ function closeDetail() {
 }
 
 // ---------------------------------------------------------------- parent center (PF A: a centred white panel with tabs)
-const PTABS = [['report', RI.report, '리포트'], ['goals', IC.target, '학습 목표'], ['flow', IC.list, '학습 흐름'], ['week', IC.calendar, '이번 주'], ['help', IC.bulb, '도와주는 법'], ['guide', IC.book, '사용 가이드'], ['faq', IC.help, '자주 묻는 질문'], ['settings', LINE.gear, '설정']];
+const PTABS = [['report', RI.report, '리포트'], ['goals', IC.target, '학습 목표'], ['flow', IC.list, '학습 흐름'], ['week', IC.calendar, '이번 주'], ['help', IC.bulb, '도와주는 법'], ['guide', IC.book, '사용 가이드'], ['faq', IC.help, '자주 묻는 질문'], ['promise', RW.heart, '가족 약속'], ['settings', LINE.gear, '설정']];
 function sheet(on) {
   const sc = root.querySelector('#dScrim'), sh = root.querySelector('#dSheet');
   sc.hidden = !on; sh.hidden = !on; root.querySelector('#dCanvas').classList.toggle('is-sheet', on);
@@ -463,6 +472,7 @@ function setTab(t, first) {
   pb.innerHTML = PT[ptab](); pb.scrollTop = 0;
   if (ptab === 'report') mountReports(pb, api, L3().n, { switch: false });
   if (ptab === 'settings') mountBg(pb, 'd', { tap: () => api.A.sfx.tap() });
+  if (ptab === 'promise') mountPromiseParent(pb, api, { tap: () => api.A.sfx.tap() });
   if (!first) { pb.classList.remove('swap'); void pb.offsetWidth; pb.classList.add('swap'); }
   pb.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.stopVoice?.(); api.A.sfx.tap(); api.A.say(b.dataset.say); });
   pb.querySelectorAll('[data-stop3]').forEach(b => b.onclick = () => { const x = L3().stops[+b.dataset.stop3]; lessonN = L3().n; api.A.unlock(); api.A.sfx.tap(); page = 'home'; sheet(false); api.startLesson(x.it); });
@@ -476,6 +486,7 @@ const miniFace = (x, i, l) => { const c = stopCard(x, i, l.stops); return `<span
 const PT = {
   report() { return '<div class="d-rp" data-rp></div>'; },
   settings() { return '<div class="d-set" data-bgp-ui></div>'; },
+  promise() { return '<div class="d-set" data-rwp></div>'; },
   goals() {
     const l = L3(), LG = LGo(), s = stats(api), byId = Object.fromEntries(l.stops.map(x => [x.it.n.id, x])), weak = [...new Set(api.S.weak || [])].slice(0, 8);
     const goals = LG.goals.map((g, i) => { const ids = (GOAL_STOPS[l.n] || [])[i] || [], dn = ids.filter(id => byId[id]?.st === 'done').length, st = ids.length && dn === ids.length ? 'done' : dn ? 'part' : '';

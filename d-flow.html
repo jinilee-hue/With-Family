@@ -14,7 +14,7 @@
 :root {
   --bg: #f4f4f8; --card: #fff; --ink: #1c2032; --ink2: #5b6178; --soft: #9196ab; --line: #e6e7ef; --chip: #eef0f6;
   --acc: #7a5cf0; --acc-l: #efebff; --acc-d: #5a3fd6;
-  --s-start: #3fa8ff; --s-home: #7a5cf0; --s-learn: #ff7a3d; --s-parents: #23a86e; --s-ws: #ff5f8f; --s-phone: #1c2032;
+  --s-start: #3fa8ff; --s-home: #7a5cf0; --s-learn: #ff7a3d; --s-reward: #e08a00; --s-parents: #23a86e; --s-ws: #ff5f8f; --s-phone: #1c2032;
   --en: 'Outfit', 'Pretendard', system-ui, sans-serif; --ko: 'Pretendard', 'Outfit', system-ui, sans-serif;
   --shadow: 0 1px 0 var(--line), 0 12px 30px -12px rgba(28, 32, 50, .16);
 }
@@ -114,7 +114,7 @@ svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wid
     <span class="brand"><img src="assets/img/chars/bobo-jump.webp" alt="">With <span>Family</span></span>
     <h1>D안 <em>전체 흐름</em><br>한눈에 보기</h1>
     <p class="lead">수업 시간에 배운 레슨을 집에서 아이 혼자 또는 부모님과 함께 이어 하는 파닉스 가정학습 앱이에요.
-      처음 들어오는 순간부터 홈 · 학습 · 부모님 · 워크시트까지 실제 화면을 순서대로 모았어요. 화면을 누르면 크게 보고, '이 화면 열기'로 바로 해 볼 수 있어요.</p>
+      처음 들어오는 순간부터 홈 · 학습 · 보상 · 부모님 · 워크시트까지 실제 화면을 순서대로 모았어요. 화면을 누르면 크게 보고, '이 화면 열기'로 바로 해 볼 수 있어요.</p>
     <div class="facts" id="facts"></div>
     <div class="ctas">
       <a class="btn" href="d.html?login" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>앱 처음부터 열기</a>
@@ -137,11 +137,12 @@ const SEC = {
   start: ['시작하기', '앱을 처음 열 때의 흐름이에요. 로그인 → 아이 선택·등록 → 부모님용 사용 가이드를 거쳐 홈으로 가요. 다음부터는 바로 홈이 열려요.'],
   home: ['홈', '아이가 매일 보는 화면이에요. 레슨의 18칸이 카드로 보이고, 종류별로 골라 보거나 다른 레슨으로 옮길 수 있어요. 수업한 레슨까지만 열려요.'],
   learn: ['학습', '한 칸은 배우기 → 챈트/노래 → 확인 문제 순서로 진행해요. 과제 카드(활동 이름 · 단계 · 지시문 · 다시 듣기)와 튜터 음성이 안내하고, 부모님 가이드가 학습 화면에 함께 붙어 있어요.'],
+  reward: ['보상', '별은 써도 줄지 않아요. 별 10개마다 낱말 스티커 팩이 열리고(레슨에서 배운 낱말 그림), 부모님이 정한 가족 약속은 별을 모으면 게이지가 차서 다 차면 아이가 부모님께 보여 줘요.'],
   parents: ['부모님', '오른쪽 위 Parents로 들어가는 부모님 센터예요. 주간 리포트, 레슨 목표와 흐름, 도와주는 법, 말하기 녹음 확인과 아이에게 남기는 한마디가 있어요.'],
   ws: ['워크시트', '선생님이 수업 레슨에 맞춰 보낸 아이별 워크시트를 앱에서 바로 풀고, 채점 결과를 선생님께 보내요. 종이로 풀 수 있게 인쇄(A4 가로)도 돼요.'],
   phone: ['폰', '같은 화면이 폰 세로 · 가로에서도 맞게 바뀌어요. 부모 화면은 폰 세로, 아이 학습은 태블릿·폰 가로를 기준으로 맞췄어요.'],
 };
-const COL = { start: 'var(--s-start)', home: 'var(--s-home)', learn: 'var(--s-learn)', parents: 'var(--s-parents)', ws: 'var(--s-ws)', phone: 'var(--s-phone)' };
+const COL = { start: 'var(--s-start)', home: 'var(--s-home)', learn: 'var(--s-learn)', reward: 'var(--s-reward)', parents: 'var(--s-parents)', ws: 'var(--s-ws)', phone: 'var(--s-phone)' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const OPEN = '<svg class="ic" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 let ALL = [];

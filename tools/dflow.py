@@ -30,6 +30,14 @@ WS_DONE = """async () => { const w = ms => new Promise(r => setTimeout(r, ms));
 DETAIL = 'CLICK_CENTER_CARD'   # the carousel opens a card on a real pointer tap (pointerdown/up), not on .click()
 FILTER = "() => document.querySelector('[data-filter=\"learn\"]')?.click()"
 HINT = "() => document.getElementById('btnHint')?.click()"
+W = 'const w = ms => new Promise(r => setTimeout(r, ms));'
+RW_OPEN = "() => document.querySelector('[data-rw-open]')?.click()"
+RW_NEW = "async () => { " + W + " document.querySelector('[data-rw-open]')?.click(); await w(700); document.querySelector('[data-tear]')?.click(); }"
+RW_BOOK = RW_NEW[:-1] + " await w(1500); document.querySelector('[data-put]')?.click(); await w(500); document.querySelector('.rw-stk.fresh')?.scrollIntoView({ block: 'center' }); }"
+SKIP1 = "() => { const it = PP.items().find(x => x.kind === 'node' && x.L.n === 3 && !PP.S.done[x.key]); PP.API.skipStop(it); }"
+RW_NOTICE = "async () => { " + W + " const sk = " + SKIP1 + "; sk(); await w(2600); sk(); }"
+RW_DONE = ("async () => { " + W + " const k = 'pp.promise.' + PP.API.learner().id, p = JSON.parse(localStorage.getItem(k)); p.goal = 10; p.base = PP.API.S ? 0 : 0;"
+  " p.base = Object.values(PP.S.done).reduce((a, b) => a + b, 0) - 8; p.shown = false; localStorage.setItem(k, JSON.stringify(p)); (" + SKIP1 + ")(); }")
 PPANEL = "() => document.getElementById('btnParent').click()"
 TAB = 1280, 800
 PH, PL = (390, 844), (844, 390)
@@ -56,6 +64,13 @@ S = [
  ('learn', 'chant', '챈트 · 노래 (전체 화면)', '챈트와 노래 영상은 화면 전체로 재생해요. 다 보면 Next로 넘어가요.', 'd', f'{Q}&stop=lsc', 2400, MAIN, 3800, TAB),
  ('learn', 'shelf', '게임 고르기', '게임 칸에서는 POLY 파닉스 게임과 G-Learning 중 하나를 골라 전체 화면으로 해요.', 'd', f'{Q}&stop=g-chest', 2800, MAIN, 2600, TAB),
  ('learn', 'complete', '칸 완료', '받은 별과 이번 주 기록, 다음 칸을 보여 줘요. 부모님께는 오늘 배운 것을 한 줄로 알려 줘요.', 'd', f'{Q}&stop=song-dance', 3600, MAIN, 5200, TAB),
+ ('reward', 'rwme', 'My cards · 보상', '아이 칩(이름 · 별)을 누르면 나와요. 가족 약속 게이지, 스티커 팩, 낱말 스티커북이 있어요. 별은 써도 줄지 않아요.', 'd', f'at=me&{Q}', 2800, None, 0, TAB),
+ ('reward', 'rwpack', '스티커 팩 열기', '별 10개마다 스티커 팩이 하나씩 생겨요. 팩을 누르면 흔들리며 열 준비를 해요.', 'd', f'at=me&{Q}', 2800, RW_OPEN, 900, TAB),
+ ('reward', 'rwnew', '새 스티커', '팩이 열리면 이번 레슨에서 배운 낱말 그림 스티커가 나오고, 낱말 소리를 들려줘요. 스티커를 누르면 다시 들려줘요.', 'd', f'at=me&{Q}', 2800, RW_NEW, 1700, TAB),
+ ('reward', 'rwbook', '낱말 스티커북', '레슨마다 한 페이지예요. 모은 스티커를 누르면 낱말 소리가 나요. 페이지를 다 채우면 완성 표시가 붙어요.', 'd', f'at=me&{Q}', 2800, RW_BOOK, 1200, TAB),
+ ('reward', 'rwnotice', '학습 후 새 팩 알림', '칸을 마치고 홈으로 돌아왔을 때 새 팩이 생겼으면 알려 줘요(Later로 미룰 수 있어요). 아이 칩에도 빨간 점이 떠요.', 'd', 'demo=6&lesson=3&nohint', 2800, RW_NOTICE, 3200, TAB),
+ ('reward', 'rwdone', '가족 약속 달성', '부모님이 정한 별 목표를 채우면 "엄마 아빠한테 보여 줘" 화면이 한 번 떠요. 부모님은 부모 화면에서 "약속 지켰어요"로 마무리해요.', 'd', f'at=home&{Q}', 2800, RW_DONE, 3000, TAB),
+ ('reward', 'rwparent', '가족 약속 정하기 (부모)', '부모님 센터 › 가족 약속에서 보상(예시 칩 또는 직접 쓰기)과 별 목표(10 · 20 · 30 · 50개)를 정해요. 진행 상황과 지킨 약속 기록도 여기 있어요.', 'd', f'at=parents&tab=promise&{Q}', 2800, None, 0, TAB),
  ('parents', 'report', '부모님 센터 · 리포트', '이번 주 요약(학습한 날 · 끝낸 칸 · 별 · 공부 시간), 목표별 진행, 말하기 확인, 낱말, 워크시트, 도와주는 법. 복사 · PDF(A4 가로) · 선생님께 보내기.', 'd', f'at=parents&{Q}', 2800, None, 0, TAB),
  ('parents', 'goals', '학습 목표', '이 레슨에서 무엇을 배우는지 목표별로 설명하고, 목표마다 끝낸 칸 수를 보여 줘요.', 'd', f'at=parents&tab=goals&{Q}', 2800, None, 0, TAB),
  ('parents', 'flow', '학습 흐름', '18칸이 어떤 순서로 이어지는지(노래 → 배우기 → 챈트 → 확인 → 게임) 보여 주고, 칸을 누르면 바로 시작해요.', 'd', f'at=parents&tab=flow&{Q}', 2800, None, 0, TAB),
@@ -63,7 +78,6 @@ S = [
  ('parents', 'pcheck', '부모님 확인 (말하기)', '아이가 녹음한 뒤 "엄마 아빠 불러요"를 누르면 열려요. 문장마다 아이 녹음과 원어민 음성을 듣고 얼굴 3단계로 평가하고 한마디를 남겨요.', 'd', f'at=home&{Q}', 2800, PCHECK, 1200, TAB),
  ('parents', 'arrive', '한마디 도착', '부모님이 남긴 한마디는 아이가 다음에 앱을 열 때 홈에 한 번 나타나요.', 'd', f'at=home&{Q}', 2800, ARRIVE, 1200, TAB),
  ('parents', 'settings', '설정 · 화면 색', '홈과 레슨 길의 바탕색을 바꿔요. 학습 화면은 흰색 그대로예요.', 'd', f'at=parents&tab=settings&{Q}', 2800, None, 0, TAB),
- ('parents', 'me', 'My cards (아이)', '아이 칩을 누르면 나오는 아이 화면이에요. 모은 별 · 이번 주 · 배지를 보여 줘요.', 'd', f'at=me&{Q}', 2600, None, 0, TAB),
  ('ws', 'wslist', '워크시트 목록', '선생님이 수업 레슨에 맞춰 보낸 아이별 워크시트예요(레슨마다 5장). 새 장 · 하는 중 · 끝낸 장이 표시돼요.', 'worksheets', f'from=d&lesson=3', 2000, None, 0, TAB),
  ('ws', 'wssheet', '워크시트 풀기', '화면에서 손가락으로 바로 풀어요. 듣기 버튼으로 지시문을 들을 수 있고, 인쇄(A4 가로)도 돼요.', 'worksheets', f'from=d&lesson=3&sheet=L3-circle', 2000, None, 0, TAB),
  ('ws', 'wsdone', '채점 · 선생님께 보내기', 'Done을 누르면 채점돼 별을 받고, 틀린 곳은 "다시 보기"로 표시돼요. 선생님께 보내기로 제출해요.', 'worksheets', f'from=d&lesson=3&sheet=L3-circle', 2000, WS_DONE, 1600, TAB),
@@ -72,7 +86,7 @@ S = [
  ('phone', 'p-ws', '폰 세로 · 워크시트', '워크시트도 폰 세로에서 한 열로 풀 수 있어요.', 'worksheets', 'from=d&lesson=3&sheet=L3-circle', 2000, None, 0, PH),
  ('phone', 'p-learn', '폰 가로 · 학습', '아이 학습은 폰 가로에서도 돼요.', 'd', f'{Q}&stop=build', 3600, TILES, 800, PL),
 ]
-SECS = {'start': '시작하기', 'home': '홈', 'learn': '학습', 'parents': '부모님', 'ws': '워크시트', 'phone': '폰'}
+SECS = {'start': '시작하기', 'home': '홈', 'learn': '학습', 'reward': '보상', 'parents': '부모님', 'ws': '워크시트', 'phone': '폰'}
 if a.only: S = [s for s in S if s[1] in a.only.split(',')]
 shells = sorted(pathlib.Path.home().glob('Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell'))
 meta = json.loads((OUT / 'dflow.json').read_text()) if (OUT / 'dflow.json').exists() and a.only else {'secs': SECS, 'steps': []}

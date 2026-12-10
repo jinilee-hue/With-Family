@@ -17,6 +17,7 @@ import { VOICE } from './voice.js';
 import { needsStart, startFlow, learner } from './startflow.js';
 import { LESSON_GOALS, STOP_GOALS, STEP_TIPS, STEP_TIPS_BY_LESSON, MODE_TIPS } from './goals.js';
 import { openCheck, addPending, maybeArrival, seedDemo } from './report.js';
+import { maybeRewards } from './rewards.js';   // only concepts that call rewardsInit (D) show anything
 import { takeId, putTake, playTake, stopTake, silentWav, recordTake, purgeTakes } from './takes.js';
 
 const qs = new URLSearchParams(location.search);
@@ -1285,7 +1286,7 @@ function runShelf(p, tok) {
 $('#btnExit').addEventListener('click', () => { A.sfx.tap(); A.stopVoice(); closeFrame(); L.tok++; hideFb(); fadeTo(async () => goHome()); });
 const SHELL = window.SHELL || null;
 function goHome(opts = {}) {
-  if (SHELL) { if (H) H.active = false; setActive(null); document.getElementById('gl').style.visibility = 'hidden'; scr('shell'); SHELL.show(opts); setTimeout(() => maybeArrival(API), 700); return; }
+  if (SHELL) { if (H) H.active = false; setActive(null); document.getElementById('gl').style.visibility = 'hidden'; scr('shell'); SHELL.show(opts); setTimeout(() => { maybeArrival(API); setTimeout(() => maybeRewards(API), 300); }, 700); return; }
   openHome(opts);
 }
 /** free play (Songs / Games): one content in the frame, Back to where it came from; counted for the Me tab */

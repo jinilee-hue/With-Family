@@ -1,7 +1,7 @@
 """Re-voice chosen tutor lines (EN t:<key> + KO k:<key>) in place, keeping every other clip in js/voice.js.
 2026-12-09 user: "다했다 정말 잘했어 이런거 어색하니까 다른표현 없어? 잘했어~ 우리 다음학습 해볼까? 라던가 좀더 자연스럽게 tts가 나오면 좋을거 같아"
 — same tutor voices as before (phonics-kit tts_voice / tutor_takes, every take read back and the best one kept).
-uv run --with numpy python tools/voice_lines.py [--dry]"""
+uv run --with numpy python tools/voice_lines.py [--dry] [--only=pack,promise]"""
 import json, pathlib, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path.home() / 'Documents/Jini/2026/Phonics/phonics-kit/tools'))
@@ -19,6 +19,9 @@ LINES = {
     'hear':  ("Listen. Do you hear this sound?", '이 소리가 들리는지 잘 들어 볼까?'),
     'notthis':    ("Hmm, that one starts with a different sound. Listen!", '음, 그건 다른 소리로 시작해. 잘 들어 볼까?'),
     'notthis_in': ("Hmm, that one doesn't have this sound. Listen!", '음, 그건 이 소리가 안 나. 잘 들어 볼까?'),
+    # rewards (user 2026-12-10: 낱말 스티커북 + 가족 약속)
+    'pack':    ("You have a new sticker pack! Shall we open it?", '새 스티커 팩이 생겼어! 열어 볼까?'),
+    'promise': ("You did it! Let's show Mom and Dad!", '약속한 별을 다 모았어! 엄마 아빠한테 보여 줄까?'),
 }
 SR, FR, LEAD, TAIL = 24000, 240, .10, .25
 
@@ -51,6 +54,8 @@ clips, lines, lines_ko = block('clips'), block('lines'), block('lines_ko')
 print('parsed', len(clips), 'clips')
 if '--dry' in sys.argv:
     sys.exit()
+ONLY = next((a.split('=', 1)[1].split(',') for a in sys.argv if a.startswith('--only=')), None)   # re-voice just these keys
+if ONLY: LINES = {k: v for k, v in LINES.items() if k in ONLY}
 jobs = [(f't:{k}', en, 'en') for k, (en, ko) in LINES.items()] + [(f'k:{k}', ko, 'ko') for k, (en, ko) in LINES.items()]
 got, never = tutor_takes.best(jobs)
 if never:

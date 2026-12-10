@@ -190,7 +190,11 @@ export const VOICE = {
     "t:done2": ["t_done2.mp3", 0.0, 1.203, 2.63],
     "t:done3": ["t_done3.mp3", 0.0, 0.895, 2.61],
     "k:done2": ["k_done2.mp3", 0.0, 1.441, 3.325],
-    "k:done3": ["k_done3.mp3", 0.0, 2.046, 3.167]
+    "k:done3": ["k_done3.mp3", 0.0, 2.046, 3.167],
+    "t:pack": ["t_pack.mp3", 0.0, 0.954, 2.91],
+    "t:promise": ["t_promise.mp3", 0.0, 1.004, 2.35],
+    "k:pack": ["k_pack.mp3", 0.0, 1.626, 2.756],
+    "k:promise": ["k_promise.mp3", 0.0, 1.553, 3.701]
   },
   lines: {
     "hello": "Hi! Let's play with sounds today!",
@@ -233,7 +237,9 @@ export const VOICE = {
     "findall_in": "Find all the pictures with this sound!",
     "notthis_in": "Hmm, that one doesn't have this sound. Listen!",
     "done2": "You did it! Let's try the next one together!",
-    "done3": "Well done! Shall we go on to the next one?"
+    "done3": "Well done! Shall we go on to the next one?",
+    "pack": "You have a new sticker pack! Shall we open it?",
+    "promise": "You did it! Let's show Mom and Dad!"
   },
   lines_ko: {
     "hello": "안녕! 오늘도 소리 놀이 해 볼까?",
@@ -276,6 +282,8 @@ export const VOICE = {
     "findall_in": "이 소리가 나는 그림을 모두 찾아 볼까?",
     "notthis_in": "음, 그건 이 소리가 안 나. 잘 들어 볼까?",
     "done2": "끝까지 잘 해냈어! 다음 것도 같이 해 볼까?",
-    "done3": "오늘도 잘했어! 이제 다음으로 가 볼까?"
+    "done3": "오늘도 잘했어! 이제 다음으로 가 볼까?",
+    "pack": "새 스티커 팩이 생겼어! 열어 볼까?",
+    "promise": "약속한 별을 다 모았어! 엄마 아빠한테 보여 줄까?"
   },
 };

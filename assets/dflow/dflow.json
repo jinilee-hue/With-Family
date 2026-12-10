@@ -3,6 +3,7 @@
   "start": "시작하기",
   "home": "홈",
   "learn": "학습",
+  "reward": "보상",
   "parents": "부모님",
   "ws": "워크시트",
   "phone": "폰"
@@ -198,6 +199,69 @@
    "phone": ""
   },
   {
+   "sec": "reward",
+   "id": "rwme",
+   "title": "My cards · 보상",
+   "desc": "아이 칩(이름 · 별)을 누르면 나와요. 가족 약속 게이지, 스티커 팩, 낱말 스티커북이 있어요. 별은 써도 줄지 않아요.",
+   "img": "assets/dflow/rwme.webp",
+   "link": "d.html?at=me&demo=4&lesson=3",
+   "phone": ""
+  },
+  {
+   "sec": "reward",
+   "id": "rwpack",
+   "title": "스티커 팩 열기",
+   "desc": "별 10개마다 스티커 팩이 하나씩 생겨요. 팩을 누르면 흔들리며 열 준비를 해요.",
+   "img": "assets/dflow/rwpack.webp",
+   "link": "d.html?at=me&demo=4&lesson=3",
+   "phone": ""
+  },
+  {
+   "sec": "reward",
+   "id": "rwnew",
+   "title": "새 스티커",
+   "desc": "팩이 열리면 이번 레슨에서 배운 낱말 그림 스티커가 나오고, 낱말 소리를 들려줘요. 스티커를 누르면 다시 들려줘요.",
+   "img": "assets/dflow/rwnew.webp",
+   "link": "d.html?at=me&demo=4&lesson=3",
+   "phone": ""
+  },
+  {
+   "sec": "reward",
+   "id": "rwbook",
+   "title": "낱말 스티커북",
+   "desc": "레슨마다 한 페이지예요. 모은 스티커를 누르면 낱말 소리가 나요. 페이지를 다 채우면 완성 표시가 붙어요.",
+   "img": "assets/dflow/rwbook.webp",
+   "link": "d.html?at=me&demo=4&lesson=3",
+   "phone": ""
+  },
+  {
+   "sec": "reward",
+   "id": "rwnotice",
+   "title": "학습 후 새 팩 알림",
+   "desc": "칸을 마치고 홈으로 돌아왔을 때 새 팩이 생겼으면 알려 줘요(Later로 미룰 수 있어요). 아이 칩에도 빨간 점이 떠요.",
+   "img": "assets/dflow/rwnotice.webp",
+   "link": "d.html?demo=6&lesson=3",
+   "phone": ""
+  },
+  {
+   "sec": "reward",
+   "id": "rwdone",
+   "title": "가족 약속 달성",
+   "desc": "부모님이 정한 별 목표를 채우면 \"엄마 아빠한테 보여 줘\" 화면이 한 번 떠요. 부모님은 부모 화면에서 \"약속 지켰어요\"로 마무리해요.",
+   "img": "assets/dflow/rwdone.webp",
+   "link": "d.html?at=home&demo=4&lesson=3",
+   "phone": ""
+  },
+  {
+   "sec": "reward",
+   "id": "rwparent",
+   "title": "가족 약속 정하기 (부모)",
+   "desc": "부모님 센터 › 가족 약속에서 보상(예시 칩 또는 직접 쓰기)과 별 목표(10 · 20 · 30 · 50개)를 정해요. 진행 상황과 지킨 약속 기록도 여기 있어요.",
+   "img": "assets/dflow/rwparent.webp",
+   "link": "d.html?at=parents&tab=promise&demo=4&lesson=3",
+   "phone": ""
+  },
+  {
    "sec": "parents",
    "id": "report",
    "title": "부모님 센터 · 리포트",
@@ -258,15 +322,6 @@
    "desc": "홈과 레슨 길의 바탕색을 바꿔요. 학습 화면은 흰색 그대로예요.",
    "img": "assets/dflow/settings.webp",
    "link": "d.html?at=parents&tab=settings&demo=4&lesson=3",
-   "phone": ""
-  },
-  {
-   "sec": "parents",
-   "id": "me",
-   "title": "My cards (아이)",
-   "desc": "아이 칩을 누르면 나오는 아이 화면이에요. 모은 별 · 이번 주 · 배지를 보여 줘요.",
-   "img": "assets/dflow/me.webp",
-   "link": "d.html?at=me&demo=4&lesson=3",
    "phone": ""
   },
   {

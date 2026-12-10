@@ -418,3 +418,19 @@ html[data-bgp] body.skin-d #dSheet { --d-chip: #f2f4f8; }   /* the white parent 
 .d-skip svg { width: 22px; height: 22px; fill: currentColor; stroke: none; }
 .dstage.pp .d-skip { height: 64px; padding: 0 16px; font-size: 16px; }
 .dstage.pl .d-skip { height: 64px; }
+
+/* ---------------------------------------------------------------- rewards on My cards (js/rewards.js, user 2026-12-10) */
+.d-kid { position: relative; }
+.d-me { overflow: hidden; }
+.d-mecol { align-self: stretch; max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: 2px 6px 28px 2px; margin: -2px -6px 0 -2px; }
+.d-mecol::-webkit-scrollbar { display: none; }
+.d-me .rw-card { background: var(--d-chip); box-shadow: none; border-radius: 26px; }
+.d-me .rw-packcard.ready { background: var(--rp-tint); box-shadow: inset 0 0 0 3px var(--rp-ring); }
+.d-me .rw-prom.done { background: var(--rp-tint); box-shadow: inset 0 0 0 3px var(--rp-ring); }
+.d-me .rw-pg { background: #fff; } .d-me .rw-pg b { background: var(--d-chip); }
+.d-me .rw-pg.on b { background: var(--rp-ring); }
+.d-me .rw-slot i { background: #fff; }
+.dstage.pp .rw-two { grid-template-columns: 1fr; }
+.dstage.pp .rw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dstage.pp .d-mecol { max-height: none; overflow: visible; margin: 0; padding: 0; }
+.dstage.pl .d-mecol { max-height: none; overflow: visible; }
