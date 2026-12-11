@@ -17,7 +17,8 @@ import { VOICE } from './voice.js';
 import { needsStart, startFlow, learner } from './startflow.js';
 import { LESSON_GOALS, STOP_GOALS, STEP_TIPS, STEP_TIPS_BY_LESSON, MODE_TIPS } from './goals.js';
 import { openCheck, addPending, maybeArrival, seedDemo } from './report.js';
-import { maybeRewards } from './rewards.js';   // only concepts that call rewardsInit (D) show anything
+import { maybeRewards } from './rewards.js';
+import { CLASSES, progress as wsProgress, saveProgress as wsSave } from './ws-data.js';   // only concepts that call rewardsInit (D) show anything
 import { takeId, putTake, playTake, stopTake, silentWav, recordTake, purgeTakes } from './takes.js';
 
 const qs = new URLSearchParams(location.search);
@@ -97,6 +98,15 @@ if (qs.has('reset') || qs.has('demo')) {
   const dl = +(qs.get('lesson') || 3);
   PLAN.lessons[`FP.K.U1L${dl}`].stops.slice(0, n).forEach((st, i) => { S.done[`L${dl}.${st.id}`] = [3, 2, 3, 3, 2, 3][i % 6]; });
   if (qs.get('lesson') === '1' || qs.has('demo1')) PLAN.lessons['FP.K.U1L1'].stops.forEach((st, i) => { S.done[`L1.${st.id}`] = [3, 2, 3][i % 3]; });
+  // ?demo: the lessons before the class lesson are finished — every stop, and their worksheets done and sent (user 2026-12-11:
+  // "lesson3 빼고 일단 lesson2까지는 다 진행한걸로")
+  if (qs.has('demo')) {
+    for (let k = 1; k < dl; k++) PLAN.lessons[`FP.K.U1L${k}`]?.stops.forEach((st, i) => { S.done[`L${k}.${st.id}`] = [3, 3, 2, 3, 3, 3, 2][i % 7]; });
+    const wl = (learner() || { id: 'guest' }).id, wp = wsProgress(wl);
+    CLASSES.filter(c => c.n < dl).forEach(c => c.sheets.forEach(k => { const id = `L${c.n}-${k}`;
+      if (!wp[id] || wp[id].demo) wp[id] = { st: 'done', stars: 3, at: Date.now() - (dl - c.n) * 6 * 864e5, sent: true, demo: true }; }));
+    wsSave(wl, wp);
+  }
   if (n) S.days = weekDays().slice(0, Math.max(0, Math.min(n, todayIdx() + 1)));
   save();
   if (qs.has('demo')) { if (n) { S.good = (LESSON_GOALS[dl]?.words || []).slice(0, Math.min(5, n)); save(); } seedDemo((learner() || { id: 'guest' }).id, weekDays(), S.days); }

@@ -35,7 +35,7 @@ RW_OPEN = "() => document.querySelector('[data-rw-open]')?.click()"
 RW_NEW = "async () => { " + W + " document.querySelector('[data-rw-open]')?.click(); await w(700); document.querySelector('[data-tear]')?.click(); }"
 RW_BOOK = RW_NEW[:-1] + " await w(1500); document.querySelector('[data-put]')?.click(); await w(500); document.querySelector('.rw-stk.fresh')?.scrollIntoView({ block: 'center' }); }"
 SKIP1 = "() => { const it = PP.items().find(x => x.kind === 'node' && x.L.n === 3 && !PP.S.done[x.key]); PP.API.skipStop(it); }"
-RW_NOTICE = "async () => { " + W + " const sk = " + SKIP1 + "; sk(); await w(2600); sk(); }"
+RW_NOTICE = "async () => { " + W + " const sk = " + SKIP1 + "; for (let k = 0; k < 4 && !document.querySelector('.rw-ov'); k++) { sk(); await w(2600); } }"   # until a pack is earned
 RW_DONE = ("async () => { " + W + " const k = 'pp.promise.' + PP.API.learner().id, p = JSON.parse(localStorage.getItem(k)); p.goal = 10; p.base = PP.API.S ? 0 : 0;"
   " p.base = Object.values(PP.S.done).reduce((a, b) => a + b, 0) - 8; p.shown = false; localStorage.setItem(k, JSON.stringify(p)); (" + SKIP1 + ")(); }")
 PPANEL = "() => document.getElementById('btnParent').click()"
@@ -99,6 +99,7 @@ with sync_playwright() as p:
         pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:120]))
         pg.goto(f'{BASE}/d.html?reset'); pg.wait_for_timeout(400); pg.evaluate('() => localStorage.clear()')
         if sid not in ('splash', 'login'): pg.evaluate(SEED)
+        if page == 'worksheets': pg.goto(f'{BASE}/d.html?{Q}'); pg.wait_for_timeout(2200)   # the demo link seeds the finished lessons' worksheets first
         pg.goto(f'{BASE}/{page}.html?{q}'); pg.wait_for_timeout(ms)
         if js == DETAIL:
             xy = pg.evaluate("() => { const n = +(document.getElementById('dNow')?.textContent || 1) - 1, c = document.querySelectorAll('.d-card')[n].getBoundingClientRect();"

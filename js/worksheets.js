@@ -41,6 +41,17 @@ const WORD_IMG = w => `assets/words/${w}.webp`;
 const stars = n => [0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}">${IC.star}</i>`).join('');
 
 /* ------------------------------------------------------------------ items of one sheet (deterministic per learner) */
+/** the answers that make every item right — for finished sheets seeded by ?demo (they carry no saved answers) */
+function keyAns(s) {
+  const it = items(s);
+  if (s.kind === 'trace') return { cells: Array.from({ length: it.rows.reduce((t, r) => t + r.n, 0) }, () => true) };
+  if (s.kind === 'circle' || s.kind === 'hunt') return { on: it.list.map((x, i) => (x.yes ? i : -1)).filter(i => i >= 0) };
+  if (s.kind === 'match') return { pairs: Object.fromEntries(it.pics.map((w, i) => [i, it.words.indexOf(w)])) };
+  if (s.kind === 'first') return { fill: Object.fromEntries(it.list.map((x, i) => [i, x.a])) };
+  if (s.kind === 'read') return { pick: Object.fromEntries(it.rows.map((r, i) => [i, r.opts.indexOf(r.right)])) };
+  return {};
+}
+const ansOf = (s, r) => r.ans || (r.st === 'done' && r.demo ? keyAns(s) : undefined);
 function items(s) {
   const c = s.c, lid = s.lid;
   if (s.kind === 'trace') return { rows: [{ ch: c.up, n: 4 }, { ch: c.letter, n: 4 }] };
@@ -262,7 +273,7 @@ function renderList() {
       <div class="cards">${list.map((s, k) => {
         const st = statusOf(p, s.id), r = p[s.id] || {}, K = KINDS[s.kind];
         return `<article class="card st-${st}" data-id="${s.id}">
-          <div class="pv" data-open role="button" tabindex="0" aria-label="${esc(K.t(s.c))}"><div class="pv-in" inert>${sheetHTML(s, { ans: r.ans, idx: k + 1, total: list.length })}</div>
+          <div class="pv" data-open role="button" tabindex="0" aria-label="${esc(K.t(s.c))}"><div class="pv-in" inert>${sheetHTML(s, { ans: ansOf(s, r), idx: k + 1, total: list.length })}</div>
             <span class="stc">${st === 'done' ? `<span class="mini">${stars(r.stars || 0)}</span>` : ''}${st === 'done' && r.sent ? '보냄' : ST_LABEL[st]}</span></div>
           <div class="cb"><div class="cb-k"><span class="kind">${typeof K.ko === 'function' ? K.ko(c) : K.ko}</span>${s.personal ? `<span class="me">${esc(learner.name)} 맞춤</span>` : ''}</div>
             <h3>${esc(K.t(s.c))}</h3><p class="tip">${esc(K.tip(s.c))}</p>
@@ -295,7 +306,7 @@ let cur = null;   // { s, ans, el }
 function openSheet(s) {
   setURL(s.id); A.stopVoice();
   const c = s.c, K = KINDS[s.kind], list = classSheets(c), idx = list.findIndex(x => x.id === s.id);
-  const p = progress(learner.id), rec = p[s.id] || {}, ans = JSON.parse(JSON.stringify(rec.ans || {}));
+  const p = progress(learner.id), rec = p[s.id] || {}, ans = JSON.parse(JSON.stringify(ansOf(s, rec) || {}));
   document.body.dataset.view = 'sheet';
   app.innerHTML = `
   <header class="vtop"><button class="back" id="toList">${IC.back}<span>목록</span></button>

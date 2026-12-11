@@ -78,6 +78,10 @@ export function rewardsInit(api, opts = {}) {
   if (new URLSearchParams(location.search).has('demo') && localStorage.getItem('pp.promise.' + lidOf(api)) === null) {
     put('pp.promise.' + lidOf(api), { text: '놀이터 가기', goal: 20, base: stats(api).stars - 12, at: Date.now() - 3 * 864e5, shown: false, demo: true });
   }
+  if (new URLSearchParams(location.search).has('demo') && localStorage.getItem('pp.stk.' + lidOf(api)) === null) {
+    const focus = api.focusN || 3, words = pages(api).filter(p => p.n < focus).flatMap(p => p.words.map(w => ({ w, n: p.n })));
+    put('pp.stk.' + lidOf(api), words.slice(0, Math.max(0, earned(api) - 1)).map((s, i) => ({ ...s, at: Date.now() - (words.length - i) * 864e5 })));
+  }
 }
 const changed = api => { document.querySelectorAll('[data-rw]').forEach(el => drawHub(el, api)); OPTS.onChange?.(); };
 
