@@ -42,7 +42,8 @@ body.skin-d .lesson, body.skin-d .result, body.skin-d .flow {
 .d-face .d-ctext { position: absolute; left: 8cqw; right: 8cqw; bottom: 7.4cqw; }
 .d-face .d-ctext small { display: block; font-size: 4.2cqw; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; opacity: .84; margin-bottom: .8cqw;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.d-face .d-ctext > b { display: block; font-size: var(--fs, 12cqw); font-weight: 700; line-height: 1.04; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+.d-face .d-ctext > b { display: block; font-size: var(--fs, 12cqw); font-weight: 700; line-height: 1.04; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff;
+  padding-bottom: .14em; margin-bottom: -.14em; }   /* room for g/y/p tails inside the ellipsis clip (G-Learning's "g" was cut, 2026-12-11) */
 .d-face .d-meta { display: flex; align-items: center; gap: 3.6cqw; margin-top: 2.6cqw; font-size: 4.6cqw; font-weight: 500; min-height: 6cqw; }
 .d-face .d-meta > span { display: inline-flex; align-items: center; gap: 1.2cqw; }
 .d-face .d-meta b { font-weight: 700; }

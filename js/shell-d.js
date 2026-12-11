@@ -302,7 +302,7 @@ const PAGES = {
 };
 
 // ---------------------------------------------------------------- the carousel (PF A: focused card on the left, the rest lean in)
-function carousel(main, { count, start, onOpen, onFocus }) {
+function carousel(main, { count, start, onOpen, onPick, onFocus }) {
   const row = main.querySelector('#dRow'), cards = [...row.querySelectorAll('.d-card')];
   if (!cards.length) return { stop() {}, measure() {}, goTo() {}, get idx() { return 0; }, cards };
   let pos = start, target = start, dirty = true, alive = true, CW = 300, CHt = 316, STEP = 336, X0 = 56, BOT = 0, hide = -1;
@@ -345,7 +345,7 @@ function carousel(main, { count, start, onOpen, onFocus }) {
     if (d.moved > 6) { const fl = Math.max(-2.5, Math.min(2.5, -d.v * 140 / STEP)); target = clamp(Math.round(pos + fl)); return; }
     const c = d.card; if (!c) { target = clamp(Math.round(pos)); return; }
     const k = cards.indexOf(c); api.A.unlock(); api.A.sfx.tap();
-    if (k === clamp(Math.round(pos))) onOpen?.(k, c); else target = k; };
+    if (k === clamp(Math.round(pos))) onOpen?.(k, c); else if (onPick) onPick(k); else target = k; };
   row.addEventListener('pointerup', up); row.addEventListener('pointercancel', () => { drag = null; target = clamp(Math.round(pos)); });
   row.addEventListener('wheel', e => { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (Math.abs(d) < 8) return; e.preventDefault();
     clearTimeout(row._w); row._w = setTimeout(() => {}, 0); if (!row._lock) { row._lock = 1; target = clamp(target + Math.sign(d)); setTimeout(() => row._lock = 0, 260); } }, { passive: false });
@@ -359,14 +359,17 @@ const AFTER = {
     const curK = Math.max(0, list.findIndex(o => o.x.st === 'cur'));
     const jk = justKey ? list.findIndex(o => o.x.it.key === justKey) : -1; justKey = null;
     const now = main.querySelector('#dNow'), th = main.querySelector('#dThumb'), prev = main.querySelector('#dPrev'), next = main.querySelector('#dNext'), wash = root.querySelector('#dWash');
+    // one tap on ANY card opens it: a card off to the side slides to the front and grows into the detail in one go
+    // (user 2026-12-11: "G-Learning 선택했는데 우측에 내용은 한번 더 눌러야 나오는데? 바로 나오게")
     car = carousel(main, { count: list.length, start: jk >= 0 ? jk : curK,
-      onOpen: k => openDetail(main, k),
+      onOpen: k => openDetail(main, k), onPick: k => openSoon(main, k),
       onFocus: (k, pos) => { now.textContent = pad(k + 1); const w = 100 / Math.max(1, list.length), mx = list.length - 1;
         th.style.width = w + '%'; th.style.left = (mx > 0 ? Math.max(0, Math.min(1, pos / mx)) * (100 - w) : 0) + '%';
         prev.disabled = k <= 0; next.disabled = k >= mx; const f = cards[k]?.querySelector('.d-face'); if (f) wash.style.setProperty('--wc', f.style.getPropertyValue('--c')); } });
     prev.onclick = () => { api.A.sfx.tap(); car.goTo(car.idx - 1); }; next.onclick = () => { api.A.sfx.tap(); car.goTo(car.idx + 1); };
-    main.querySelectorAll('[data-today]').forEach(b => b.onclick = () => { api.A.sfx.tap(); const k = list.findIndex(o => o.i === +b.dataset.today);
-      if (k < 0) { filter = 'all'; render(); setTimeout(() => car?.goTo(+b.dataset.today), 60); } else car.goTo(k); });
+    // a today face opens its step's detail too (same one-tap rule as the cards)
+    main.querySelectorAll('[data-today]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.sfx.tap(); const i = +b.dataset.today, k = list.findIndex(o => o.i === i);
+      if (k < 0) { filter = 'all'; openAfter = i; render(); } else openSoon(main, k); });
     if (jk >= 0) {
       // back from a finished step: its stars pop on its card, then the row slides on to the step it opened, which unlocks
       cards[jk]?.querySelector('.d-face')?.classList.add('just');
@@ -374,7 +377,7 @@ const AFTER = {
         car.goTo(curK); api.A.sfx.pop?.();
         setTimeout(() => cards[curK]?.querySelector('.d-face')?.classList.add('unlock'), 520); }, 1500);
     }
-    if (openAfter >= 0) { const k = list.findIndex(o => o.i === openAfter); openAfter = -1; if (k >= 0) { car.goTo(k); setTimeout(() => openDetail(main, k), 380); } }
+    if (openAfter >= 0) { const k = list.findIndex(o => o.i === openAfter); openAfter = -1; if (k >= 0) openSoon(main, k); }
   },
   songs(main) {
     const list = songList(), cards = [...main.querySelectorAll('.d-card')];
@@ -390,18 +393,28 @@ const AFTER = {
   path(main) { main.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { api.A.unlock(); api.A.sfx.tap(); filter = 'all'; openAfter = +b.dataset.open; page = 'home'; render(); }); },
 };
 let openAfter = -1;
+/** slide card k to the front, then open its detail (at once when it is already in front) */
+function openSoon(main, k) {
+  const c0 = car; if (!c0) return; const there = k === c0.idx; c0.goTo(k);
+  setTimeout(() => { if (car === c0 && page === 'home') openDetail(main, k); }, there ? 60 : 380);
+}
 
 // ---------------------------------------------------------------- detail: the focused card grows into the big card on the left
 function rel(el) { const a = el.getBoundingClientRect(), c = root.querySelector('#dCanvas').getBoundingClientRect(), k = stageK();
   return { left: (a.left - c.left) / k, top: (a.top - c.top) / k, width: a.width / k, height: a.height / k }; }
 const setRect = (el, r) => { for (const p of ['left', 'top', 'width', 'height']) el.style[p] = r[p] + 'px'; };
 const DCOL = 600;
-function bigRect() {
+function bigRect(c) {
   const cv = root.querySelector('#dCanvas'), W = cv.clientWidth, H = cv.clientHeight, pp = W < 520;
-  if (pp) { const w = Math.min(W - 150, 250); return { left: (W - w) / 2, top: 150, width: w, height: w * 38 / 36 }; }
-  const h = Math.min(H - 250, 470), w = h * 36 / 38;
+  if (pp) { const w = Math.min(W - 150, 250); return { left: (W - w) / 2, top: 150, width: w, height: w * 38 / 36, gap: 0 }; }
+  // a photo card's friend leans ~15% of the card past its right edge (fist and all) — the info column starts after it, so the
+  // title is never under the friend (user 2026-12-11: G-Learning's "G" was hidden behind Bobo's fist — "글씨 안짤리게");
+  // on a narrow canvas the card gets a little smaller instead, so the column keeps its 64 px from the right edge
+  const lean = c && !c.obj ? .17 : 0;
+  const h = Math.min(H - 250, 470, (W - 128 - 56 - DCOL) / (1 + lean) * 38 / 36), w = h * 36 / 38;
+  const gap = 56 + Math.round(w * lean);
   // the big card + the 600-wide info column sit centred as one group (user 2026-12-09: "콘텐츠가 왼쪽으로 쏠려 보이는데?")
-  return { left: Math.max(64, (W - (w + 56 + DCOL)) / 2), top: (H - h) / 2 + 40, width: w, height: h };
+  return { left: Math.max(64, (W - (w + gap + DCOL)) / 2), top: (H - h) / 2 + 40, width: w, height: h, gap };
 }
 function openDetail(main, k) {
   if (openI >= 0 || busy) return;
@@ -414,7 +427,7 @@ function openDetail(main, k) {
   right.innerHTML = detailRight(o, c, l);
   det.hidden = false; det.classList.remove('open', 'closing');
   root.querySelector('#dCanvas').classList.add('is-detail');
-  const to = bigRect(); right.style.left = (root.querySelector('#dCanvas').clientWidth < 520 ? 24 : to.left + to.width + 56) + 'px';
+  const to = bigRect(c); right.style.left = (root.querySelector('#dCanvas').clientWidth < 520 ? 24 : to.left + to.width + to.gap) + 'px';
   if (root.querySelector('#dCanvas').clientWidth < 520) right.style.top = (to.top + to.height + 22) + 'px'; else right.style.top = '';
   void big.offsetWidth; big.style.transition = '';
   requestAnimationFrame(() => { setRect(big, to); bf.classList.add('settled'); det.classList.add('open'); });
