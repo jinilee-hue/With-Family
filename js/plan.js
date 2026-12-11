@@ -287,10 +287,10 @@ export const PLAN = {
       {
        "type": "frame",
        "label": "Croco Phonics",
-       "title": "In Class · Learn and Say · GL Croco Phonics",
-       "url": "https://jinilee-hue.github.io/Croco-Phonics/",
-       "thumb": "assets/thumbs/d01da6620813.webp",
-       "src": "FP.K.U1L1 · IN · Learn and Say"
+       "title": "G-Learning · Croco Phonics · L1 Mm",
+       "url": "https://jinilee-hue.github.io/Croco-Phonics/?lesson=1",
+       "thumb": "assets/thumbs/9a2f6ab14ced.webp",
+       "src": "FP.K.U1L1 · Lesson · other"
       }
      ]
     },
@@ -648,27 +648,43 @@ export const PLAN = {
         },
         {
          "type": "frame",
-         "label": "Phonics Run",
-         "title": "GL_Phonics Run",
-         "url": "https://jinilee-hue.github.io/Phonics-Run/",
-         "thumb": "assets/thumbs/681c004c5b86.webp",
-         "src": "FP.K.U1L1 · LR · Lesson Review"
-        },
-        {
-         "type": "frame",
-         "label": "Phonics Puzzle",
-         "title": "GL_Phonics Puzzle",
-         "url": "https://jinilee-hue.github.io/Phonics-Puzzle/",
-         "thumb": "assets/thumbs/42f992379d5a.webp",
-         "src": "FP.K.U1L1 · LR · Lesson Review"
+         "label": "Croco Phonics",
+         "title": "G-Learning · Croco Phonics · L1 Mm",
+         "url": "https://jinilee-hue.github.io/Croco-Phonics/?lesson=1",
+         "thumb": "assets/thumbs/9a2f6ab14ced.webp",
+         "src": "FP.K.U1L1 · Lesson · other"
         },
         {
          "type": "frame",
          "label": "Eye Catch",
-         "title": "GL_Eye Catch",
-         "url": "https://jinilee-hue.github.io/Eye-Catch/",
-         "thumb": "assets/thumbs/10598c1c366d.webp",
-         "src": "FP.K.U1L1 · LR · Lesson Review"
+         "title": "G-Learning · Eye Catch · L1 Mm",
+         "url": "https://jinilee-hue.github.io/Eye-Catch/?lesson=1",
+         "thumb": "assets/thumbs/a520f0997246.webp",
+         "src": "FP.K.U1L1 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Magic Block",
+         "title": "G-Learning · Magic Block · L1 Mm",
+         "url": "https://jinilee-hue.github.io/Magic-Block/?lesson=1",
+         "thumb": "assets/thumbs/e2c98c8c1c8a.webp",
+         "src": "FP.K.U1L1 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Phonics Puzzle",
+         "title": "G-Learning · Phonics Puzzle · L1 Mm",
+         "url": "https://jinilee-hue.github.io/Phonics-Puzzle/?lesson=1",
+         "thumb": "assets/thumbs/1a1f36dc4818.webp",
+         "src": "FP.K.U1L1 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Phonics Run",
+         "title": "G-Learning · Phonics Run · L1 Mm",
+         "url": "https://jinilee-hue.github.io/Phonics-Run/?lesson=1",
+         "thumb": "assets/thumbs/45636cde525f.webp",
+         "src": "FP.K.U1L1 · Lesson · other"
         },
         {
          "type": "frame",
@@ -1141,6 +1157,46 @@ export const PLAN = {
          "title": "GL_Toy Catch",
          "url": "https://jinilee-hue.github.io/Toy-Catch/",
          "thumb": "assets/thumbs/996aded9a9d1.webp",
+         "src": "FP.K.U1L2 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Croco Phonics",
+         "title": "G-Learning · Croco Phonics · L2 Short a",
+         "url": "https://jinilee-hue.github.io/Croco-Phonics/?lesson=2",
+         "thumb": "assets/thumbs/ffb315a10951.webp",
+         "src": "FP.K.U1L2 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Eye Catch",
+         "title": "G-Learning · Eye Catch · L2 Short a",
+         "url": "https://jinilee-hue.github.io/Eye-Catch/?lesson=2",
+         "thumb": "assets/thumbs/c56312d5b26f.webp",
+         "src": "FP.K.U1L2 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Magic Block",
+         "title": "G-Learning · Magic Block · L2 Short a",
+         "url": "https://jinilee-hue.github.io/Magic-Block/?lesson=2",
+         "thumb": "assets/thumbs/20dd13cddb3b.webp",
+         "src": "FP.K.U1L2 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Phonics Puzzle",
+         "title": "G-Learning · Phonics Puzzle · L2 Short a",
+         "url": "https://jinilee-hue.github.io/Phonics-Puzzle/?lesson=2",
+         "thumb": "assets/thumbs/6574f8b6081d.webp",
+         "src": "FP.K.U1L2 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Phonics Run",
+         "title": "G-Learning · Phonics Run · L2 Short a",
+         "url": "https://jinilee-hue.github.io/Phonics-Run/?lesson=2",
+         "thumb": "assets/thumbs/b93d64b5a720.webp",
          "src": "FP.K.U1L2 · Lesson · other"
         },
         {
@@ -1638,6 +1694,46 @@ export const PLAN = {
          "url": "https://jinilee-hue.github.io/Toy-Catch/",
          "thumb": "assets/thumbs/996aded9a9d1.webp",
          "src": "FP.K.U1L3 · Lesson · G-Learning"
+        },
+        {
+         "type": "frame",
+         "label": "Croco Phonics",
+         "title": "G-Learning · Croco Phonics · L3 Ss",
+         "url": "https://jinilee-hue.github.io/Croco-Phonics/?lesson=3",
+         "thumb": "assets/thumbs/6f92ab943476.webp",
+         "src": "FP.K.U1L3 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Eye Catch",
+         "title": "G-Learning · Eye Catch · L3 Ss",
+         "url": "https://jinilee-hue.github.io/Eye-Catch/?lesson=3",
+         "thumb": "assets/thumbs/555f48dac0a0.webp",
+         "src": "FP.K.U1L3 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Magic Block",
+         "title": "G-Learning · Magic Block · L3 Ss",
+         "url": "https://jinilee-hue.github.io/Magic-Block/?lesson=3",
+         "thumb": "assets/thumbs/631091c06975.webp",
+         "src": "FP.K.U1L3 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Phonics Puzzle",
+         "title": "G-Learning · Phonics Puzzle · L3 Ss",
+         "url": "https://jinilee-hue.github.io/Phonics-Puzzle/?lesson=3",
+         "thumb": "assets/thumbs/48c8c971cc0b.webp",
+         "src": "FP.K.U1L3 · Lesson · other"
+        },
+        {
+         "type": "frame",
+         "label": "Phonics Run",
+         "title": "G-Learning · Phonics Run · L3 Ss",
+         "url": "https://jinilee-hue.github.io/Phonics-Run/?lesson=3",
+         "thumb": "assets/thumbs/0d2d3648bfef.webp",
+         "src": "FP.K.U1L3 · Lesson · other"
         },
         {
          "type": "frame",
@@ -2147,7 +2243,7 @@ export const PLAN = {
     "label": "Lesson 3 · Line1 · Star Jelly All 2",
     "title": "Blend It INTRODUCE_L3_Line1_Chant_Star Jelly_All_2",
     "url": "https://devconstella-content.polarislabs.ai.kr/api/v1/content-files/969b9ccbb67abd0348ac6fcd3459957e/index.html",
-    "thumb": "assets/thumbs/8102d0aee681.webp",
+    "thumb": "assets/thumbs/c63637f131d2.webp",
     "tb": "FP.K.U1L3"
    },
    {
@@ -2203,31 +2299,38 @@ export const PLAN = {
    },
    {
     "label": "Croco Phonics",
-    "title": "In Class · Learn and Say · GL Croco Phonics",
-    "url": "https://jinilee-hue.github.io/Croco-Phonics/",
-    "thumb": "assets/thumbs/d01da6620813.webp",
-    "tb": "FP.K.U1L1"
+    "title": "G-Learning · Croco Phonics · L3 Ss",
+    "url": "https://jinilee-hue.github.io/Croco-Phonics/?lesson=3",
+    "thumb": "assets/thumbs/6f92ab943476.webp",
+    "tb": "FP.K.U1L3"
    },
    {
     "label": "Eye Catch",
-    "title": "GL_Eye Catch",
-    "url": "https://jinilee-hue.github.io/Eye-Catch/",
-    "thumb": "assets/thumbs/10598c1c366d.webp",
-    "tb": "FP.K.U1L1"
+    "title": "G-Learning · Eye Catch · L3 Ss",
+    "url": "https://jinilee-hue.github.io/Eye-Catch/?lesson=3",
+    "thumb": "assets/thumbs/555f48dac0a0.webp",
+    "tb": "FP.K.U1L3"
+   },
+   {
+    "label": "Magic Block",
+    "title": "G-Learning · Magic Block · L3 Ss",
+    "url": "https://jinilee-hue.github.io/Magic-Block/?lesson=3",
+    "thumb": "assets/thumbs/631091c06975.webp",
+    "tb": "FP.K.U1L3"
    },
    {
     "label": "Phonics Puzzle",
-    "title": "GL_Phonics Puzzle",
-    "url": "https://jinilee-hue.github.io/Phonics-Puzzle/",
-    "thumb": "assets/thumbs/42f992379d5a.webp",
-    "tb": "FP.K.U1L1"
+    "title": "G-Learning · Phonics Puzzle · L3 Ss",
+    "url": "https://jinilee-hue.github.io/Phonics-Puzzle/?lesson=3",
+    "thumb": "assets/thumbs/48c8c971cc0b.webp",
+    "tb": "FP.K.U1L3"
    },
    {
     "label": "Phonics Run",
-    "title": "GL_Phonics Run",
-    "url": "https://jinilee-hue.github.io/Phonics-Run/",
-    "thumb": "assets/thumbs/681c004c5b86.webp",
-    "tb": "FP.K.U1L1"
+    "title": "G-Learning · Phonics Run · L3 Ss",
+    "url": "https://jinilee-hue.github.io/Phonics-Run/?lesson=3",
+    "thumb": "assets/thumbs/0d2d3648bfef.webp",
+    "tb": "FP.K.U1L3"
    },
    {
     "label": "Phonics Match",

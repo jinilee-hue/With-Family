@@ -62,7 +62,7 @@ S = [
  ('learn', 'right', '확인 문제 · 정답', '확인 문제는 별 3개로 시작해 틀리면 하나씩 줄어요. 정답·오답은 가운데에 짧게 떴다 사라지고, 칭찬은 칸마다 한 번만 해요.', 'd', Q, 1800, CHECK, 1500, TAB),
  ('learn', 'ppanel', 'For parents 패널', '학습 중 오른쪽 위 For parents를 누르면 이 칸의 목표 · 지금 하는 활동 · 이렇게 도와주세요 · 낱말(누르면 소리)이 열려요.', 'd', f'{Q}&stop=build', 3200, PPANEL, 900, TAB),
  ('learn', 'chant', '챈트 · 노래 (전체 화면)', '챈트와 노래 영상은 화면 전체로 재생해요. 다 보면 Next로 넘어가요.', 'd', f'{Q}&stop=lsc', 2400, MAIN, 3800, TAB),
- ('learn', 'shelf', '게임 고르기', '게임 칸에서는 POLY 파닉스 게임과 G-Learning 중 하나를 골라 전체 화면으로 해요.', 'd', f'{Q}&stop=g-chest', 2800, MAIN, 2600, TAB),
+ ('learn', 'shelf', '게임 고르기', '게임 칸에서는 POLY 파닉스 게임과 G-Learning 중 하나를 골라 전체 화면으로 해요. POLY 게임 5종(Croco Phonics · Eye Catch · Magic Block · Phonics Puzzle · Phonics Run)은 콘스텔라에 레슨별로 등록돼 그 레슨 낱말로 열려요.', 'd', f'{Q}&stop=g-chest', 2800, MAIN, 2600, TAB),
  ('learn', 'complete', '칸 완료', '받은 별과 이번 주 기록, 다음 칸을 보여 줘요. 부모님께는 오늘 배운 것을 한 줄로 알려 줘요.', 'd', f'{Q}&stop=song-dance', 3600, MAIN, 5200, TAB),
  ('reward', 'rwme', 'My cards · 보상', '아이 칩(이름 · 별)을 누르면 나와요. 가족 약속 게이지, 스티커 팩, 낱말 스티커북이 있어요. 별은 써도 줄지 않아요.', 'd', f'at=me&{Q}', 2800, None, 0, TAB),
  ('reward', 'rwpack', '스티커 팩 열기', '별 10개마다 스티커 팩이 하나씩 생겨요. 팩을 누르면 흔들리며 열 준비를 해요.', 'd', f'at=me&{Q}', 2800, RW_OPEN, 900, TAB),

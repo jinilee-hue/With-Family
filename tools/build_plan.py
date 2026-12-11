@@ -83,8 +83,15 @@ def quiz(node, label='Check'):
 
 
 def nice(t):
+    t = re.sub(r'^G-Learning · (.+?) · L\d+ .*$', r'\1', t)   # 'G-Learning · Magic Block · L3 Ss' → 'Magic Block'
     t = t.replace('GL_', '').replace('In Class · Picture Game · ', '').replace('G-Learning · Lesson Review · GL ', '')
     return t.split(' 풍선')[0]
+
+
+# POLY phonics games registered per lesson in Constella (2026-12-11: each opens with that lesson's words, ?lesson=N)
+OURS = ['Croco Phonics', 'Eye Catch', 'Magic Block', 'Phonics Puzzle', 'Phonics Run']
+OURS_TAG = {'FP.K.U1L1': 'L1 Mm', 'FP.K.U1L2': 'L2 Short a', 'FP.K.U1L3': 'L3 Ss'}
+ours = lambda tb: [f'G-Learning · {g} · {OURS_TAG[tb]}' for g in OURS]
 
 
 def shelf(label, titles, tb='FP.K.U1L1'):
@@ -110,7 +117,7 @@ STOPS1 = [
     dict(id='say-it', kind='learn', name='Say It', sec='Introduction · p14',
          parts=[F1('L1-m-SayItMF_STEP1', 'Look & Listen'), F1('L1-m-SayItMF_STEP2', 'Look & Say'), F1('L1-m-SayItMF_STEP3', 'Listen & Find'),
                 F1('L1-m-IN-SI-SB', 'Student Book p14'), quiz('say')]),
-    dict(id='g-croco', kind='game', name='Croco Phonics', sec='G-Learning', parts=[F1('In Class · Learn and Say · GL Croco Phonics', 'Croco Phonics')]),
+    dict(id='g-croco', kind='game', name='Croco Phonics', sec='G-Learning', parts=[F1('G-Learning · Croco Phonics · L1 Mm', 'Croco Phonics')]),
     dict(id='sort', kind='learn', name='Sort It Out', sec='Sound Sort · p15',
          parts=[F1('MF_SO_PS_Step1', 'Look & Say'), F1('MF_SO_PS_Step2', 'Sort the Cards'), F1('MF_SO_SB_Step1', 'Student Book p15'), quiz('sort')]),
     dict(id='g-baskets', kind='game', name='Sort Baskets', sec='G-Learning', parts=[F1('Sort Baskets')]),
@@ -128,7 +135,7 @@ STOPS1 = [
         'In Class · Picture Game · Marble Munch', 'In Class · Picture Game · Hidden Picture', 'In Class · Picture Game · Picture Reveal', 'In Class · Picture Game · Missing Picture'], L1)]),
     dict(id='review', kind='review', name='Lesson Review', sec='Review · p18–20', parts=[quiz('chest', 'Review')]),
     dict(id='g-chest', kind='chest', name='G-Learning', sec='G-Learning', parts=[shelf('Pick a game', [
-        'GL_Toy Catch', 'GL_Phonics Run', 'GL_Phonics Puzzle', 'GL_Eye Catch', 'G-Learning · Lesson Review · GL Phonics Match'] + GAMES_GL, L1)]),
+        'GL_Toy Catch'] + ours(L1) + ['G-Learning · Lesson Review · GL Phonics Match'] + GAMES_GL, L1)]),
 ]
 
 # ------------------------------------------------------------------ Lesson 3 (s) — 본학습 by its Lesson Plan
@@ -174,7 +181,7 @@ STOPS3 = [
     dict(id='review', kind='review', name='Build Fluency', sec='Review · p46', parts=[learn('l3-mysent', 'My Sentences'), quiz('l3-review', 'Review')]),
     dict(id='song-dance', kind='song', name='Dance with ABC', sec='Song', parts=[F3('Dance with ABC · Disco Dance', 'Dance with ABC · Disco Dance')],
          more=[F3(t, t.split(' · ')[-1].replace('_', ' ')) for t in ('Dance with ABC · Action Song', 'Dance with ABC · Shape Song', 'Dance with ABC · Dance_Live', 'Dance with ABC · Body Shape Song')]),
-    dict(id='g-chest', kind='chest', name='G-Learning', sec='G-Learning', parts=[shelf('Pick a game', ['In Class · Picture Game · Picture Kart', 'GL_Toy Catch', 'Balloon Pop! 풍선 터뜨리기',
+    dict(id='g-chest', kind='chest', name='G-Learning', sec='G-Learning', parts=[shelf('Pick a game', ['In Class · Picture Game · Picture Kart', 'GL_Toy Catch'] + ours(L3) + ['Balloon Pop! 풍선 터뜨리기',
                                                                                                      'ABC Train', 'Rhythm Party', 'Sound Catcher 3D', 'Sparkle Rocket!', 'Speaking Quiz Show', 'Phonics Downhill'], L3)]),
 ]
 # Picture Kart for Lesson 3: the L3 route (its own course); the L1 entry's URL names FP.K.U1L1
@@ -221,7 +228,7 @@ STOPS2 = [
     dict(id='a-check', kind='review', name='Fluency Check', sec='Assessment · p34', parts=[learn('l2-fcheck', 'Fluency Check'), quiz('l2-review', 'Review')]),
     dict(id='a-dance', kind='song', name='Dance with ABC', sec='Song', parts=[F2('Dance with ABC · Stretch_Time', 'Dance with ABC · Stretch Time')],
          more=[F2(t, t.split(' · ')[-1].replace('_', ' ')) for t in DANCE_MORE]),
-    dict(id='a-games', kind='chest', name='G-Learning', sec='G-Learning', parts=[shelf('Pick a game', ['GL_Toy Catch', 'Heart Words', 'Word Blocks', 'Listen Post 3D', 'Dancing Robot',
+    dict(id='a-games', kind='chest', name='G-Learning', sec='G-Learning', parts=[shelf('Pick a game', ['GL_Toy Catch'] + ours(L2) + ['Heart Words', 'Word Blocks', 'Listen Post 3D', 'Dancing Robot',
                                                                                                      'Art Exhibition', STORY_HUT, 'Balloon Pop! 풍선 터뜨리기', 'ABC Train', 'Rhythm Party'], L2)]),
 ]
 
@@ -249,6 +256,12 @@ chants = catalog(lambda t, e: 'Star Jelly' in t or t.startswith('InContext · ch
                  lambda t: (t.replace('In Class · Learn and Say · ', 'Lesson 1 · ').replace(' · Star Jelly Chant', '').replace('Blend It INTRODUCE_L3_', 'Lesson 3 · ')
                             .replace('InContext · chant · SS_', 'Lesson 3 · In Context · ').replace('_Chant_', ' · ').replace('_', ' ')))
 games_ours = catalog(lambda t, e: 'jinilee-hue.github.io' in (e.get('url') or ''), lambda t: nice(t).replace('In Class · Learn and Say · GL ', ''))
+_by = {}
+for g in games_ours:   # a game registered for several lessons → keep Lesson 3's (the class lesson), else the first one seen
+    k = g['label']
+    if k not in _by or (g['tb'] == L3 and '?lesson=' in g['url']):
+        _by[k] = g
+games_ours = list(_by.values())
 games_gl = catalog(lambda t, e: (e.get('usage') == 'glearning' and 'koreapolyschool' in (e.get('url') or '')), nice)
 pics = catalog(lambda t, e: t.startswith('In Class · Picture Game · '), nice)
 pics.append({'label': 'Picture Kart · Lesson 3', 'title': 'Picture Kart L3', 'url': f'{PLAY}/play/picture-kart/{L3}', 'thumb': pics[0]['thumb'], 'tb': L3})

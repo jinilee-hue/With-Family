@@ -184,7 +184,7 @@
    "sec": "learn",
    "id": "shelf",
    "title": "게임 고르기",
-   "desc": "게임 칸에서는 POLY 파닉스 게임과 G-Learning 중 하나를 골라 전체 화면으로 해요.",
+   "desc": "게임 칸에서는 POLY 파닉스 게임과 G-Learning 중 하나를 골라 전체 화면으로 해요. POLY 게임 5종(Croco Phonics · Eye Catch · Magic Block · Phonics Puzzle · Phonics Run)은 콘스텔라에 레슨별로 등록돼 그 레슨 낱말로 열려요.",
    "img": "assets/dflow/shelf.webp",
    "link": "d.html?demo=4&lesson=3&stop=g-chest",
    "phone": ""
